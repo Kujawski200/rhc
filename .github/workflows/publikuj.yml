@@ -1,0 +1,57 @@
+name: Publikuj portal
+on:
+  schedule:
+    - cron: "23 6 * * 1,4"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: portal
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/cache@v6
+        with:
+          path: dane/cache
+          key: dane-${{ github.run_id }}
+          restore-keys: dane-
+      - run: pip install -r wymagania.txt
+      - run: python -m unittest discover testy
+      - name: Dane, posty i strona
+        id: portal
+        continue-on-error: true
+        run: python uruchom.py --auto
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Zapisz nowe posty w repozytorium
+        run: |
+          git config user.name "rhc-automat"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posty
+          git diff --cached --quiet || (git commit -m "Nowe posty" && git push)
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: strona
+      - uses: actions/deploy-pages@v5
+        id: pages
+      - name: Zgłoś błąd jako Issue
+        if: steps.portal.outcome == 'failure'
+        run: |
+          gh issue create --title "Portal: błąd pobierania danych" --body "Strona działa na poprzednich postach. Szczegóły: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
