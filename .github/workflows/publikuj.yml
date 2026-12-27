@@ -1,8 +1,12 @@
+# Poniedziałek i czwartek rano: pobierz dane, napisz posty, opublikuj stronę.
+# Po każdej wysłanej zmianie: tylko przebuduj stronę, bez zużywania limitów.
 name: Publikuj portal
 on:
   schedule:
-    - cron: "23 6 * * 1,4"
-  workflow_dispatch: {}
+    - cron: "23 6 * * 1,4"     # czas UTC, w Polsce 7:23 zimą i 8:23 latem
+  push:
+    branches: [main]
+  workflow_dispatch: {}        # przycisk „Run workflow” do ręcznego startu
 permissions:
   contents: write
   pages: write
@@ -32,7 +36,7 @@ jobs:
       - name: Dane, posty i strona
         id: portal
         continue-on-error: true
-        run: python uruchom.py --auto
+        run: python uruchom.py --auto ${{ github.event_name == 'push' && '--strona' || '' }}
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
