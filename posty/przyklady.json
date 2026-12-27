@@ -349,17 +349,6 @@
    "opis": "Barcelona gra w dziesięciu od 38. minuty i nie traci gola do końca. Real Sociedad zbiera w tym czasie 0,42 xG."
   },
   {
-   "mecz": "Brighton – Aston Villa 4:0",
-   "id": 209541,
-   "data": "2026-08-23",
-   "liga": "Premier League",
-   "dom": "Brighton",
-   "gosc": "Aston Villa",
-   "minuta": null,
-   "sila": 3.83,
-   "opis": "Aston Villa gra w dziesięciu od 40. minuty i nie traci gola do końca. Brighton zbiera w tym czasie 1,11 xG."
-  },
-  {
    "mecz": "Athletic Bilbao – Betis 2:1",
    "id": 215680,
    "data": "2026-12-21",
@@ -369,6 +358,17 @@
    "minuta": null,
    "sila": 3.7,
    "opis": "Athletic Bilbao gra w dziesięciu od 44. minuty i nie traci gola do końca. Betis zbiera w tym czasie 0,90 xG."
+  },
+  {
+   "mecz": "Osasuna – Villarreal 1:3",
+   "id": 215686,
+   "data": "2026-12-19",
+   "liga": "La Liga",
+   "dom": "Osasuna",
+   "gosc": "Villarreal",
+   "minuta": null,
+   "sila": 3.67,
+   "opis": "Osasuna gra w dziesięciu od 45. minuty i nie traci gola do końca. Villarreal zbiera w tym czasie 1,03 xG."
   }
  ],
  "zabezpieczenie": [
@@ -586,59 +586,6 @@
  ],
  "rozny": [
   {
-   "mecz": "Brighton – Leeds 1:1",
-   "id": 209557,
-   "data": "2026-09-05",
-   "liga": "Premier League",
-   "dom": "Brighton",
-   "gosc": "Leeds",
-   "minuta": 15,
-   "sila": 2.67,
-   "opis": "Rzut rożny wykonuje J. Bogle, przedłuża N. Elvedi, trafia Jayden Bogle.",
-   "druzyna": "Leeds",
-   "akcja": [
-    {
-     "e": "pass",
-     "x": 86.6,
-     "y": 19.2,
-     "kto": "J. Bogle",
-     "as": false,
-     "x2": 87.5,
-     "y2": 34.1
-    },
-    {
-     "e": "pass",
-     "x": 87.4,
-     "y": 34.7,
-     "kto": "N. Elvedi",
-     "as": false,
-     "x2": 92.7,
-     "y2": 54
-    },
-    {
-     "e": "miss",
-     "x": 97.4,
-     "y": 56.8,
-     "kto": "A. Tanaka",
-     "as": true
-    },
-    {
-     "e": "save",
-     "x": 92.7,
-     "y": 54,
-     "kto": "D. Calvert-Lewin",
-     "as": false
-    },
-    {
-     "e": "goal",
-     "x": 99.2,
-     "y": 46.6,
-     "kto": "J. Bogle",
-     "as": false
-    }
-   ]
-  },
-  {
    "mecz": "Barcelona – Getafe 3:0",
    "id": 213592,
    "data": "2026-10-10",
@@ -748,6 +695,43 @@
      "x": 89.4,
      "y": 60.7,
      "kto": "K. Mbappé",
+     "as": false
+    }
+   ]
+  },
+  {
+   "mecz": "Celta Vigo – Atlético Madryt 0:2",
+   "id": 215681,
+   "data": "2026-12-20",
+   "liga": "La Liga",
+   "dom": "Celta Vigo",
+   "gosc": "Atlético Madryt",
+   "minuta": 84,
+   "sila": 2.0,
+   "opis": "Rzut rożny wykonuje M.Pubill, trafia Dávid Hancko.",
+   "druzyna": "Atlético Madryt",
+   "akcja": [
+    {
+     "e": "ball-touch",
+     "x": 88.8,
+     "y": 51.9,
+     "kto": "M.Pubill",
+     "as": false
+    },
+    {
+     "e": "pass",
+     "x": 91.5,
+     "y": 55.3,
+     "kto": "J. David",
+     "as": true,
+     "x2": 90.2,
+     "y2": 57.9
+    },
+    {
+     "e": "goal",
+     "x": 91.1,
+     "y": 60.3,
+     "kto": "D. Hancko",
      "as": false
     }
    ]
@@ -953,72 +937,6 @@
  ],
  "przerzut": [
   {
-   "mecz": "Brighton – Aston Villa 4:0",
-   "id": 209541,
-   "data": "2026-08-23",
-   "liga": "Premier League",
-   "dom": "Brighton",
-   "gosc": "Aston Villa",
-   "minuta": 30,
-   "sila": 2.81,
-   "opis": "L. Vušković zmienia stronę podaniem na 49 m w poprzek boiska. Akcję kończy Jack Hinshelwood.",
-   "druzyna": "Brighton",
-   "akcja": [
-    {
-     "e": "pass",
-     "x": 41.7,
-     "y": 24.9,
-     "kto": "L. Vušković",
-     "as": false,
-     "x2": 36.7,
-     "y2": 53.7
-    },
-    {
-     "e": "pass",
-     "x": 36.6,
-     "y": 52.2,
-     "kto": "L. Dunk",
-     "as": false,
-     "x2": 44.4,
-     "y2": 19.7
-    },
-    {
-     "e": "pass",
-     "x": 52.1,
-     "y": 20.3,
-     "kto": "L. Vušković",
-     "as": false,
-     "x2": 73.2,
-     "y2": 92.6
-    },
-    {
-     "e": "cross",
-     "x": 74.3,
-     "y": 92.6,
-     "kto": "M. De Cuyper",
-     "as": false,
-     "x2": 92.2,
-     "y2": 38.8
-    },
-    {
-     "e": "pass",
-     "x": 92.2,
-     "y": 38.8,
-     "kto": "D. Gómez",
-     "as": true,
-     "x2": 97.5,
-     "y2": 52.2
-    },
-    {
-     "e": "goal",
-     "x": 97.5,
-     "y": 52.2,
-     "kto": "J. Hinshelwood",
-     "as": false
-    }
-   ]
-  },
-  {
    "mecz": "Aston Villa – Leeds 2:0",
    "id": 209695,
    "data": "2026-12-26",
@@ -1137,6 +1055,72 @@
      "x": 95.4,
      "y": 50.4,
      "kto": "G. Simeone",
+     "as": false
+    }
+   ]
+  },
+  {
+   "mecz": "Valencia – Espanyol 0:2",
+   "id": 215689,
+   "data": "2026-12-19",
+   "liga": "La Liga",
+   "dom": "Valencia",
+   "gosc": "Espanyol",
+   "minuta": 9,
+   "sila": 2.56,
+   "opis": "R. Hinojo zmienia stronę podaniem na 42 m w poprzek boiska. Akcję kończy Roberto Fernández.",
+   "druzyna": "Espanyol",
+   "akcja": [
+    {
+     "e": "pass",
+     "x": 42.3,
+     "y": 96.7,
+     "kto": "R. Hinojo",
+     "as": false,
+     "x2": 60.9,
+     "y2": 34.5
+    },
+    {
+     "e": "pass",
+     "x": 52.8,
+     "y": 39.5,
+     "kto": "C. Riedel",
+     "as": false,
+     "x2": 57.3,
+     "y2": 60.3
+    },
+    {
+     "e": "pass",
+     "x": 61.2,
+     "y": 61.3,
+     "kto": "E. Expósito",
+     "as": false,
+     "x2": 68.9,
+     "y2": 80.7
+    },
+    {
+     "e": "pass",
+     "x": 69.7,
+     "y": 85.3,
+     "kto": "R. Hinojo",
+     "as": false,
+     "x2": 78.4,
+     "y2": 96.6
+    },
+    {
+     "e": "cross",
+     "x": 88,
+     "y": 87.9,
+     "kto": "B. Zaragoza",
+     "as": true,
+     "x2": 92.3,
+     "y2": 51.9
+    },
+    {
+     "e": "goal",
+     "x": 93.1,
+     "y": 51.6,
+     "kto": "R. Fernández",
      "as": false
     }
    ]
@@ -1437,17 +1421,6 @@
  ],
  "obrona_pola": [
   {
-   "mecz": "Man City – Brighton 0:1",
-   "id": 209622,
-   "data": "2026-10-31",
-   "liga": "Premier League",
-   "dom": "Man City",
-   "gosc": "Brighton",
-   "minuta": null,
-   "sila": 3.1,
-   "opis": "Man City nie strzela gola mimo liczby kontaktów z piłką w polu karnym: 63. Wybicia po stronie Brighton: 32."
-  },
-  {
    "mecz": "Betis – Real Madryt 1:0",
    "id": 213557,
    "data": "2026-09-04",
@@ -1459,15 +1432,26 @@
    "opis": "Real Madryt nie strzela gola mimo liczby kontaktów z piłką w polu karnym: 51. Wybicia po stronie Betis: 21."
   },
   {
-   "mecz": "Bournemouth – Brighton 0:0",
-   "id": 209656,
-   "data": "2026-12-02",
-   "liga": "Premier League",
-   "dom": "Bournemouth",
-   "gosc": "Brighton",
+   "mecz": "VfB Stuttgart – Lille 0:1",
+   "id": 601145,
+   "data": "2026-12-09",
+   "liga": "Liga Mistrzów",
+   "dom": "VfB Stuttgart",
+   "gosc": "Lille",
    "minuta": null,
-   "sila": 2.47,
-   "opis": "Brighton nie strzela gola mimo liczby kontaktów z piłką w polu karnym: 44. Wybicia po stronie Bournemouth: 53."
+   "sila": 2.27,
+   "opis": "VfB Stuttgart nie strzela gola mimo liczby kontaktów z piłką w polu karnym: 38. Wybicia po stronie Lille: 27."
+  },
+  {
+   "mecz": "Ipswich – Brentford 0:0",
+   "id": 209701,
+   "data": "2026-12-26",
+   "liga": "Premier League",
+   "dom": "Ipswich",
+   "gosc": "Brentford",
+   "minuta": null,
+   "sila": 2.23,
+   "opis": "Brentford nie strzela gola mimo liczby kontaktów z piłką w polu karnym: 37. Wybicia po stronie Ipswich: 36."
   }
  ],
  "rozny_obrona": [
@@ -1573,70 +1557,6 @@
    ]
   },
   {
-   "mecz": "Man City – Brighton 0:1",
-   "id": 209622,
-   "data": "2026-10-31",
-   "liga": "Premier League",
-   "dom": "Man City",
-   "gosc": "Brighton",
-   "minuta": 11,
-   "sila": 3.0,
-   "opis": "Zagrywa L. Vušković, trafia Yasin Ayari.",
-   "druzyna": "Brighton",
-   "akcja": [
-    {
-     "e": "pass",
-     "x": 36.1,
-     "y": 46.6,
-     "kto": "L. Vušković",
-     "as": false,
-     "x2": 35.8,
-     "y2": 72.9
-    },
-    {
-     "e": "pass",
-     "x": 36.2,
-     "y": 74.2,
-     "kto": "L. Dunk",
-     "as": false,
-     "x2": 46.9,
-     "y2": 68.1
-    },
-    {
-     "e": "pass",
-     "x": 44.6,
-     "y": 68.8,
-     "kto": "L. Dunk",
-     "as": false,
-     "x2": 84.9,
-     "y2": 5.2
-    },
-    {
-     "e": "cross",
-     "x": 87.9,
-     "y": 5.8,
-     "kto": "D. Gómez",
-     "as": false,
-     "x2": 91.8,
-     "y2": 66.4
-    },
-    {
-     "e": "ball-touch",
-     "x": 91.4,
-     "y": 66.6,
-     "kto": "M. De Cuyper",
-     "as": true
-    },
-    {
-     "e": "goal",
-     "x": 92.7,
-     "y": 49.6,
-     "kto": "Y. Ayari",
-     "as": false
-    }
-   ]
-  },
-  {
    "mecz": "Aston Villa – PSG 1:1",
    "id": 601053,
    "data": "2026-12-08",
@@ -1689,6 +1609,34 @@
      "x": 92.4,
      "y": 52.4,
      "kto": "W. Pacho",
+     "as": false
+    }
+   ]
+  },
+  {
+   "mecz": "Venezia – Monza 1:2",
+   "id": 210216,
+   "data": "2026-12-20",
+   "liga": "Serie A",
+   "dom": "Venezia",
+   "gosc": "Monza",
+   "minuta": 28,
+   "sila": 1.67,
+   "opis": "Zagrywa M. Pessina, trafia Ebenezer Akinsanmiro.",
+   "druzyna": "Monza",
+   "akcja": [
+    {
+     "e": "miss",
+     "x": 85.9,
+     "y": 55.4,
+     "kto": "M. Pessina",
+     "as": true
+    },
+    {
+     "e": "goal",
+     "x": 86.9,
+     "y": 45.8,
+     "kto": "E. Akinsanmiro",
      "as": false
     }
    ]
