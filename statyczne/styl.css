@@ -1,0 +1,300 @@
+@font-face{font-family:Tekst;src:url(fonty/tekst-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Tekst;src:url(fonty/tekst-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020}
+@font-face{font-family:Liczby;src:url(fonty/liczby-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Liczby;src:url(fonty/liczby-latin-ext.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;unicode-range:U+0100-02BA}
+:root{--tlo:#000;--pole:#0a0a0a;--linia:#2b2b2b;--tekst:#f3f3f3;--cichy:#a3a3a3;--dom:#338ced;--gosc:#e76624;--trzeci:#00a888;--murawa:#0d0d0d;--murawa-linia:#4a4a4a;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--tlo);scroll-padding-top:1rem}
+body{margin:0;background:var(--tlo);color:var(--tekst);font:400 1.0625rem/1.6 Tekst,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.gora,main,.dol{width:min(100% - 2rem,76rem);margin-inline:auto}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#777}
+a:hover{text-decoration-color:var(--tekst)}
+:focus-visible{outline:3px solid var(--dom);outline-offset:3px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,5.2vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.l{font-family:Liczby,ui-monospace,monospace;font-stretch:75%;font-size:.88em;font-variant-numeric:tabular-nums}
+.pixel{display:block;height:auto}
+.ukryty,.pomin:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pomin:focus{position:fixed;top:1rem;left:1rem;background:#fff;color:#000;padding:.6rem 1rem;z-index:9}
+
+.gora{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding-block:1.25rem}
+.znak{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.dlon{width:1.75rem}
+.gora nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.gora nav a{text-decoration:none;color:var(--cichy);padding-block:.4rem}
+.gora nav a:hover{color:var(--tekst)}
+.gora nav a[aria-current]{color:var(--tekst);box-shadow:inset 0 -2px var(--tekst)}
+main{padding-block:1rem 5rem}
+main>h1{margin-block:2rem 1rem;max-width:18ch}
+.lead{font-size:1.2rem;line-height:1.5;color:#d0d0d0;max-width:60ch}
+
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--linia);border:1px solid var(--linia)}
+.pole{background:var(--tlo);padding:clamp(1.25rem,2.6vw,2.25rem);position:relative;grid-column:1/-1;min-width:0}
+.przykryj{position:absolute;inset:0;z-index:1}
+.pole:has(.przykryj:hover) h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.tablica-wynik{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(.75rem,4vw,3rem)}
+.tablica-wynik>div{display:grid;justify-items:center;gap:.6rem;text-align:center;line-height:1.2}
+.tablica-wynik .odznaka{width:clamp(3.4rem,11vw,6.5rem)}
+.tablica-wynik .tablica{height:clamp(3rem,9.5vw,6rem);width:auto}
+.xg-wiersz{text-align:center;color:var(--cichy);margin-block:1rem 2rem}
+.xg-wiersz .l{color:var(--tekst);margin-inline:.5rem;font-size:1.05rem}
+.hero h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:800;max-width:22ch}
+.hero h2+p{margin-top:.8rem;color:#cfcfcf;max-width:58ch}
+.lista-dziwnych ol{list-style:none;padding:0;margin:1.25rem 0}
+.lista-dziwnych li{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;padding-block:.7rem;border-top:1px solid var(--linia);line-height:1.35}
+.lista-dziwnych li>.l{grid-row:1;grid-column:2}
+.pasek{grid-column:1/-1;height:4px;background:linear-gradient(var(--tekst) 0 0) 0/var(--w) 100% no-repeat #242424}
+.karta{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+.karta p{color:#cfcfcf;margin-top:.7rem}
+.karta-znak{display:grid;gap:.6rem;justify-items:center;width:clamp(5rem,12vw,7.5rem)}
+.karta-znak .odznaka{width:100%}
+.karta-znak .koszulka{width:100%}
+.karta-znak .napis{height:.85rem;width:auto;max-width:100%}
+.wniosek{font-size:1.15rem;margin-block:.6rem 1.5rem;max-width:55ch;color:#d6d6d6}
+.starsze{margin-top:3.5rem}
+.spis{list-style:none;padding:0;margin:1rem 0}
+.spis li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;padding-block:.8rem;border-top:1px solid var(--linia)}
+.spis span,.meta{color:var(--cichy);font-size:.95rem}
+.pusto{padding:4rem 0}
+
+.post{max-width:60rem;margin-inline:auto}
+.post-gora{padding-block:2rem 2.5rem}
+.post-gora .tablica-wynik{margin-bottom:2.5rem;padding-block:2rem;border-block:1px solid var(--linia)}
+.post-gora h1{font-size:clamp(1.9rem,4.6vw,3.1rem);max-width:24ch}
+.post-gora .lead{margin-top:1rem}
+.post-znak{margin-bottom:1.75rem}
+.post-znak .odznaka{width:6rem}
+.post-znak .koszulka{width:8.5rem}
+.post-znak .napis{height:1.15rem;width:auto;margin-top:.9rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:1.2rem}
+.tekst h2,.trener h2,.inzynier h2,.zrodla h2{margin-block:3.2rem 1.2rem}
+.akapit{display:grid;grid-template-columns:6.5rem 1fr;gap:0 1.25rem;margin-block:1.1rem;max-width:46rem}
+.akapit>:last-child{padding-left:1.25rem;border-left:3px solid var(--tekst);max-width:62ch}
+.akapit.hipoteza>:last-child{border-left-style:dashed;border-color:#9a9a9a}
+.akapit.kontekst>:last-child{border-left-style:dotted;border-color:#9a9a9a}
+.etykieta{color:var(--cichy);font-size:.95rem;text-align:right}
+.akapit ul{margin:.4rem 0 0;padding-left:1.1rem}
+.zrodlo{color:var(--cichy);white-space:nowrap}
+.trener{border-top:3px solid var(--tekst);margin-top:4rem}
+.trener h2{margin-top:1.5rem}
+.kroki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1px;background:var(--linia);border:1px solid var(--linia);margin:0}
+.kroki>div{background:var(--tlo);padding:1.1rem 1.25rem}
+.kroki dt,.cwiczenie dt{color:var(--cichy);font-size:.95rem}
+.kroki dd,.cwiczenie dd{margin:.25rem 0 0}
+.pewnosc{margin-block:1rem 2rem;color:var(--cichy)}
+.inzynier,.zrodla{border-top:1px solid var(--linia);margin-top:3.5rem}
+.inzynier h2,.zrodla h2{margin-top:1.5rem}
+.inzynier h3{margin-block:1.5rem .5rem}
+.dwie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 2.5rem}
+.inzynier ul,.zrodla ul,.metodologia ul{padding-left:1.2rem;margin-block:.4rem}
+.inzynier li,.metodologia li{margin-block:.4rem}
+summary{cursor:pointer;padding-block:.5rem;color:#d0d0d0}
+pre{background:var(--pole);border:1px solid var(--linia);padding:1rem;overflow-x:auto;font:400 .8rem/1.6 Liczby,monospace;font-stretch:75%}
+.zrodla p{color:var(--cichy);margin-top:.8rem}
+.dalej{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--linia)}
+
+.wykres{margin:2.25rem 0 2.75rem;min-width:0}
+.wykres figcaption{display:grid;gap:.15rem;margin-bottom:.9rem}
+.wykres figcaption span{color:var(--cichy);max-width:62ch}
+.rysunek svg{display:block;width:100%;height:auto;overflow:visible}
+.rysunek text{paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;fill:#b4b4b4;font:400 12px Liczby,monospace;font-stretch:75%}
+.rysunek text.jasny{fill:var(--tekst)}
+.rysunek text.nazwa{font-family:Tekst,sans-serif;font-size:13px}
+.legenda{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-bottom:.7rem;font-size:.95rem}
+.legenda span::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.5rem;background:var(--k);vertical-align:-.05em}
+.legenda span.okrag::before{border-radius:50%}
+.pola{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.5rem}
+.pola h4{margin:0 0 .5rem;font-size:1rem;display:flex;justify-content:space-between;gap:1rem;font-weight:600}
+.pola h4 .l{color:var(--cichy);font-weight:400}
+.wykres details{margin-top:.6rem;font-size:.95rem}
+.wykres summary{color:var(--cichy)}
+.dymek{position:fixed;z-index:20;pointer-events:none;background:#fff;color:#000;padding:.45rem .7rem;font-size:.9rem;line-height:1.35;max-width:17rem;white-space:pre-line}
+.przewijaj{overflow-x:auto;margin-block:1.5rem}
+table.dane{border-collapse:collapse;width:100%;font-size:.98rem}
+.dane caption{text-align:left;font-weight:700;margin-bottom:.6rem}
+.dane th,.dane td{text-align:left;padding:.65rem 1rem .65rem 0;border-top:1px solid var(--linia);vertical-align:top}
+.dane thead th{color:var(--cichy);font-weight:400;border-top:0}
+.dane tbody th{font-weight:600}
+.dane td.l{white-space:nowrap}
+
+.cwiczenie{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem 2.25rem;align-items:start}
+.scena svg{display:block;width:100%;height:auto;background:var(--murawa);border:1px solid var(--linia)}
+.ster{display:flex;align-items:center;gap:1rem;margin-top:.75rem}
+button{font:inherit;color:var(--tekst);background:transparent;border:1px solid #6a6a6a;padding:.45rem 1rem;cursor:pointer;min-height:2.75rem}
+button:hover{border-color:var(--tekst)}
+button[aria-pressed=true]{background:var(--tekst);color:#000;border-color:var(--tekst)}
+.faza-nr{color:var(--cichy);font-size:.95rem}
+.cwiczenie-opis h3{font-size:1.3rem;margin-bottom:.5rem}
+.fazy{padding-left:1.4rem;margin-block:1rem}
+.fazy li{margin-block:.35rem;padding-left:.3rem;color:#b5b5b5}
+.fazy li.teraz{color:var(--tekst);font-weight:600}
+.cwiczenie dl{margin:1.2rem 0 0}
+.cwiczenie dt:not(:first-child){margin-top:.9rem}
+.cwiczenie dd ul{margin:0;padding-left:1.1rem}
+.pole-cwiczenia{border-top:1px solid var(--linia);padding-block:2.5rem}
+.pole-cwiczenia:first-of-type{margin-top:2rem}
+.skad{margin-top:1.2rem;color:var(--cichy)}
+.filtry{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1.5rem 2rem}
+.karty{list-style:none;padding:0;margin:0}
+.karty li{display:grid;grid-template-columns:7rem 1fr;gap:1.75rem;padding-block:1.75rem;border-top:1px solid var(--linia);align-items:center}
+.karty li[hidden]{display:none}
+.karty .karta-znak{width:7rem;grid-auto-flow:column;grid-auto-columns:minmax(0,4.2rem);justify-content:center}
+.karty p{color:#cfcfcf;margin-top:.5rem;max-width:62ch}
+.karty h2 a{text-decoration:none}
+.karty h2 a:hover{text-decoration:underline}
+.metodologia{max-width:52rem}
+.metodologia h1{margin-block:2rem 1rem}
+.metodologia h2{margin-block:3rem .8rem}
+.metodologia p{max-width:68ch;margin-block:.8rem}
+.metodologia .akapit{margin-block:1rem}
+.dol{border-top:1px solid var(--linia);padding-block:2rem 3rem;color:var(--cichy);font-size:.95rem;display:grid;gap:.5rem}
+.dol p{max-width:75ch}
+
+@media (min-width:60rem){
+  .hero{grid-column:span 8}
+  .lista-dziwnych{grid-column:span 4}
+  .karta{grid-column:span 6}
+}
+@media (max-width:48rem){
+  .cwiczenie{grid-template-columns:1fr}
+  .akapit{grid-template-columns:1fr;gap:.2rem}
+  .etykieta{text-align:left}
+  .karty li{grid-template-columns:1fr;gap:1rem}
+  .karty .karta-znak{justify-content:start}
+}
+@media (max-width:30rem){
+  .gora nav{gap:.1rem .95rem;font-size:.95rem}
+  .karta{grid-template-columns:4.5rem 1fr;gap:1.1rem;align-items:start}
+  .karta-znak{width:4.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.hero .wykres{margin:2rem 0 0;position:relative;z-index:2}
+.hero .wykres figcaption,.hero .wykres details{display:none}
+
+/* --- przyczyny i trener --- */
+.przyczyny{list-style:none;padding:0;margin:0 0 2.5rem;counter-reset:p}
+.przyczyny li{padding:1.2rem 0;border-top:1px solid var(--linia);max-width:46rem}
+.przyczyny h3{font-size:1.25rem;margin-bottom:.55rem}
+.waga{display:block;height:5px;background:linear-gradient(var(--tekst) 0 0) 0/var(--w) 100% no-repeat #242424;margin-bottom:.8rem;max-width:22rem}
+.wniosek-karta{border:1px solid var(--linia);padding:clamp(1.1rem,2.5vw,1.75rem);margin-bottom:1.25rem}
+.wniosek-karta h3{font-size:1.35rem}
+.wniosek-karta .dowod{margin:.6rem 0 1.2rem;color:#d0d0d0;max-width:62ch}
+.strony{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem 2rem}
+.strony>div:first-child{border-left:3px solid var(--dom);padding-left:1rem}
+.strony>div:last-child{border-left:3px solid var(--gosc);padding-left:1rem}
+h4{margin:0 0 .35rem;font-size:1rem;font-weight:700}
+.wniosek-karta dl{margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--linia);display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem}
+.wniosek-karta dt{color:var(--cichy)}
+.wniosek-karta dd{margin:0}
+.cw-tytul{margin:2.5rem 0 1.2rem}
+.inzynier .wstep{color:var(--cichy)}
+.cechy{display:grid;gap:0;margin:0}
+.cechy>div{display:grid;grid-template-columns:12rem 1fr;gap:.1rem 1.5rem;padding:.8rem 0;border-top:1px solid var(--linia)}
+.cechy dt{font-weight:600;grid-row:span 2}
+.cechy dd{margin:0}
+.cechy dd:last-child{color:#c4c4c4}
+/* --- trening w sekcjach --- */
+.kotwice a{border:1px solid #6a6a6a;padding:.45rem 1rem;text-decoration:none}
+.kotwice a:hover{border-color:var(--tekst)}
+.sekcja-cw{margin-top:4.5rem;scroll-margin-top:1rem}
+.sekcja-cw>h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:.5rem}
+.uzyte{margin:2rem 0 1rem;font-size:1.1rem}
+.przyklady{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem}
+.przyklad{margin:0;border-top:3px solid var(--tekst);padding-top:.9rem}
+.przyklad figcaption{display:grid;gap:.25rem}
+.przyklad .kiedy{color:var(--cichy);font-size:.95rem}
+.mini{margin:0 0 .9rem}
+.mini .rysunek svg,.akcje svg{background:var(--murawa);max-height:24rem;overflow:hidden}
+.akcje{align-items:start}
+.akcje h4{display:block;min-height:2.8em}
+.zagrania{margin:.6rem 0 0;padding-left:1.5rem;color:#c4c4c4;font-size:.95rem;columns:2}
+.legenda.drobna{color:var(--cichy);margin-top:.5rem}
+.legenda em{font-style:normal}
+/* --- jedenastka --- */
+.boisko-xi{display:grid;gap:clamp(.8rem,2.5vw,1.6rem);padding:clamp(1rem,3vw,2rem) .5rem;border:1px solid #4a4a4a;background:linear-gradient(#4a4a4a,#4a4a4a) 50% 50%/100% 1px no-repeat,var(--murawa);position:relative;isolation:isolate}
+.boisko-xi::before,.boisko-xi::after{content:"";position:absolute;z-index:-1;left:50%;translate:-50% 0;border:1px solid #4a4a4a}
+.boisko-xi::before{bottom:-1px;width:52%;height:15%}
+.boisko-xi::after{top:50%;width:26%;aspect-ratio:1;border-radius:50%;translate:-50% -50%}
+.linia{display:flex;justify-content:space-evenly;gap:.25rem}
+.gracz-xi{display:grid;justify-items:center;text-align:center;line-height:1.25;flex:1 1 0;min-width:0;max-width:9rem;font-size:.95rem}
+.gracz-xi .koszulka{width:clamp(2.6rem,8.5vw,4.6rem)}
+.gracz-xi b{margin-top:.35rem;overflow-wrap:anywhere}
+.gracz-xi .klub-nazwa{color:var(--cichy);font-size:.88rem}
+.maly .gracz-xi{font-size:.82rem}
+.maly .gracz-xi .koszulka{width:2.3rem}
+.boisko-xi.maly{margin-top:1.2rem;gap:.7rem;padding:.9rem .25rem}
+.xi-uklad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.5rem;margin-top:2rem}
+.xi-bok h2{margin-bottom:1rem}
+.xi-bok .spis{margin-bottom:2rem}
+.gwiazda{display:flex;gap:1.25rem;align-items:center;margin-bottom:2.5rem}
+.gwiazda .koszulka{width:7rem;flex:none}
+.gwiazda p{color:#cfcfcf}
+.jasny{color:var(--tekst)!important;font-size:1rem!important}
+.odstep{margin:3.5rem 0 1rem}
+.uwaga{color:var(--cichy);margin-top:1.2rem;max-width:68ch}
+/* --- Barca vs Real --- */
+.br-gora{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linia)}
+.br-gora>div{display:grid;justify-items:center;gap:.9rem;padding:2.5rem 1rem;text-align:center}
+.br-gora>div+div{border-left:1px solid var(--linia)}
+.br-gora .odznaka{width:clamp(4rem,12vw,6.5rem)}
+.br-gora .cyfry{height:clamp(4rem,13vw,8rem);width:auto;margin-top:.8rem}
+.br-gora b{font-size:1.25rem}
+.br-gora span,.opis{color:var(--cichy)}
+.br-sekcja{margin-top:4.5rem}
+.br-sekcja>h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;margin-bottom:.8rem}
+.br-sekcja h3{margin:1.5rem 0 .6rem;font-size:1.25rem}
+.br-sekcja h4{margin:1.4rem 0 .3rem}
+.br-sekcja .rada{color:#cfcfcf;margin-top:.5rem}
+.dwie-kol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem 3rem}
+.lustro{display:grid;gap:.55rem;margin-top:1.2rem}
+.lw{display:grid;grid-template-columns:3.4rem 1fr minmax(7.5rem,13rem) 1fr 3.4rem;gap:.7rem;align-items:center}
+.lw .l{text-align:right}
+.lw .l:last-child{text-align:left}
+.ln{text-align:center;line-height:1.25;font-size:.98rem}
+.la,.lb{display:block;height:14px;background:linear-gradient(var(--dom) 0 0) 100%/var(--w) 100% no-repeat #1d1d1d}
+.lb{background:linear-gradient(var(--gosc) 0 0) 0/var(--w) 100% no-repeat #1d1d1d}
+.power-liga{list-style:none;padding:0;display:grid;gap:.4rem;max-width:40rem}
+.power-liga li{display:grid;grid-template-columns:9rem 1fr 2rem;gap:1rem;align-items:center}
+.power-liga i,.licznik i{display:block;height:10px;background:linear-gradient(var(--tekst) 0 0) 0/var(--w) 100% no-repeat #242424}
+.kluczowy{display:flex;gap:1.1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--linia)}
+.kluczowy .koszulka{width:4rem;flex:none}
+.kluczowy div{display:grid;line-height:1.45}
+.kluczowy span{color:#c4c4c4}
+.duel{border-top:1px solid var(--linia);padding:2rem 0}
+.duel-kto{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+.duel-kto>div{display:grid;justify-items:center;text-align:center}
+.duel-kto .koszulka{width:5rem;margin-bottom:.5rem}
+.duel-kto span{color:var(--cichy)}
+.duel-wynik .l{font-size:1.6rem;color:var(--tekst)}
+.tablica-wynik.maly .odznaka{width:3.4rem}
+.tablica-wynik.maly .tablica{height:3.2rem}
+.tablica-wynik.maly+.xg-wiersz{margin-block:.8rem}
+.power-dwa{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-block:1.5rem}
+.power-dwa>div{display:grid;justify-items:center;gap:.5rem;text-align:center}
+.power-dwa .odznaka{width:4rem}
+.power-dwa .cyfry{height:4.2rem;width:auto;margin-block:.5rem .3rem}
+.power-dwa span,.kafel-xi>p,.kafel-br>p{color:var(--cichy)}
+.kafel-xi>p{margin-top:.4rem}
+/* --- licznik --- */
+.liczniki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1px;background:var(--linia);border:1px solid var(--linia);margin-top:2rem}
+.liczniki section{background:var(--tlo);padding:1.75rem}
+.licznik{margin:1.2rem 0}
+.licznik>div{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
+.licznik>span{color:var(--cichy);font-size:.95rem}
+@media (min-width:60rem){.kafel-xi{grid-column:span 7}.kafel-br{grid-column:span 5}}
+@media (max-width:60rem){.xi-uklad{grid-template-columns:1fr}}
+@media (max-width:40rem){
+  .wniosek-karta dl,.cechy>div{grid-template-columns:1fr;gap:.2rem}
+  .wniosek-karta dd{margin-bottom:.8rem}
+  .lw{grid-template-columns:2.8rem 1fr 1fr 2.8rem;gap:.15rem .5rem}
+  .ln{grid-column:1/-1;grid-row:1;text-align:left;color:#cfcfcf}
+  .gora nav{gap:.1rem 1rem}
+  .gracz-xi{font-size:.74rem}
+  .przewijaj table{min-width:34rem}
+  .gracz-xi .klub-nazwa{font-size:.75rem}
+  .power-liga li{grid-template-columns:6.5rem 1fr 2rem}
+}

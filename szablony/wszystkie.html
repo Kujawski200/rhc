@@ -1,0 +1,14 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Wszystkie analizy{% endblock %}
+{% block tresc %}
+<h1>Wszystkie analizy</h1>
+{% if posty %}
+<div class="filtry" role="group" aria-label="Filtruj po temacie"><button type="button" data-tag="" aria-pressed="true">Wszystko</button>{% for t in tagi %}<button type="button" data-tag="{{ t|slug }}" aria-pressed="false">{{ t }}</button>{% endfor %}</div>
+<ul class="karty">
+{% for p in posty %}
+  <li data-tagi="{% for t in p.tagi %}{{ t|slug }} {% endfor %}"><div class="karta-znak">{{ m.znak_posta(p) }}</div><div><h2><a href="posty/{{ p.id }}.html">{{ p.tytul }}</a></h2><p>{{ p.lead }}</p><p class="meta"><time datetime="{{ p.data }}">{{ p.data|data_pl }}</time><span>{{ typy[p.typ] }}</span></p></div></li>
+{% endfor %}
+</ul>
+{% else %}<p>Pierwsze analizy pojawią się po uruchomieniu programu z kluczem BSD.</p>{% endif %}
+{% endblock %}

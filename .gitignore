@@ -1,0 +1,8 @@
+.env
+.venv/
+dane/
+strona/
+strona_nowa/
+strona_stara/
+__pycache__/
+*.tmp

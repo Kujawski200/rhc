@@ -1,0 +1,31 @@
+{
+ "gemini": [
+  {
+   "dzien": "2026-12-27",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1462,
+   "wy": 6819,
+   "cel": "Liverpool – Porto 1:2: mecz odwrócony po 70. minucie"
+  },
+  {
+   "dzien": "2026-12-27",
+   "model": "gemini-helium",
+   "status": 503,
+   "we": 0,
+   "wy": 0,
+   "cel": "Brighton na 3. miejscu: skąd ten wynik?"
+  },
+  {
+   "dzien": "2026-12-27",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1547,
+   "wy": 8954,
+   "cel": "Brighton na 3. miejscu: skąd ten wynik?"
+  }
+ ],
+ "bsd": {
+  "2026-12-27": 153
+ }
+}

@@ -1,0 +1,22 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Ćwiczenia{% endblock %}
+{% block tresc %}
+<h1>Ćwiczenia z przykładami z meczów</h1>
+<p class="lead">Dla trenerów seniorów, amatorów i półzawodowców. Niebiescy realizują cel, pomarańczowi przeszkadzają. Pod każdym ćwiczeniem są mecze, w których ten schemat zadziałał.</p>
+<nav class="filtry kotwice" aria-label="Sekcje ćwiczeń">{% for s, (n, o) in sekcje.items() %}<a href="#{{ s }}">{{ n }}</a>{% endfor %}</nav>
+{% for s, (nazwa, opis) in sekcje.items() %}
+<section class="sekcja-cw" id="{{ s }}">
+  <h2>{{ nazwa }}</h2><p class="lead">{{ opis }}</p>
+  {% for klucz, c in cwiczenia.items() if c.sekcja == s %}
+  <div class="pole-cwiczenia" id="{{ klucz }}">
+    {{ m.cwiczenie(klucz, "") }}
+    {% set lista = przyklady.get(klucz) or [] %}
+    {% if lista %}<h4 class="uzyte">Użyte w meczu</h4>
+    <div class="przyklady">{% for x in lista %}{{ m.przyklad(x, "", klucz ~ loop.index) }}{% endfor %}</div>
+    {% else %}<p class="skad">W ostatniej kolejce program nie znalazł czystego przykładu. Szuka dalej przy każdym uruchomieniu.</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

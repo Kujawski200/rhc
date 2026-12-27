@@ -1,0 +1,638 @@
+{
+ "redakcja": "Gemini",
+ "id": "2026-12-27-brighton",
+ "typ": "druzyna",
+ "data": "2026-12-27",
+ "tytul": "Brighton na 3. miejscu: wynik pod lupą",
+ "lead": "Po 17 meczach Premier League: 33 punkty, bramki 36:11. Sprawdzamy, ile tu gry, a ile szczęścia.",
+ "tagi": [
+  "Premier League",
+  "pressing",
+  "niski blok",
+  "bramkarz"
+ ],
+ "druzyny": [
+  "Brighton"
+ ],
+ "klucz": "druzyna:Brighton",
+ "bloki": [
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Krótka odpowiedź"
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Dorobek pokrywa się z grą. Jakość sytuacji w 17 meczach daje 31,0 punktu oczekiwanego przy 33 zdobytych."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Atak to 1. miejsce w lidze pod względem xG na mecz. Obrona daje 6. miejsce pod względem xG oddanego rywalom."
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "rozrzut",
+   "tytul": "Brighton na tle ligi",
+   "opis": "Prawy górny róg to drużyny, które dużo tworzą i mało oddają.",
+   "dane": {
+    "os_x": "xG na mecz",
+    "os_y": "xG rywali na mecz",
+    "odwroc_y": true,
+    "punkty": [
+     {
+      "n": "Arsenal",
+      "s": "ARS",
+      "x": 1.73,
+      "y": 1.07,
+      "w": false
+     },
+     {
+      "n": "Man City",
+      "s": "MCI",
+      "x": 1.96,
+      "y": 1.22,
+      "w": false
+     },
+     {
+      "n": "Brighton",
+      "s": "BHA",
+      "x": 2.02,
+      "y": 1.32,
+      "w": true
+     },
+     {
+      "n": "Liverpool",
+      "s": "LIV",
+      "x": 1.81,
+      "y": 1.28,
+      "w": false
+     },
+     {
+      "n": "Aston Villa",
+      "s": "AVL",
+      "x": 1.55,
+      "y": 1.49,
+      "w": false
+     },
+     {
+      "n": "Leeds",
+      "s": "LEE",
+      "x": 1.52,
+      "y": 1.07,
+      "w": false
+     },
+     {
+      "n": "Brentford",
+      "s": "BRE",
+      "x": 1.64,
+      "y": 1.65,
+      "w": false
+     },
+     {
+      "n": "Hull",
+      "s": "HUL",
+      "x": 1.09,
+      "y": 1.52,
+      "w": false
+     },
+     {
+      "n": "Newcastle",
+      "s": "NEW",
+      "x": 1.21,
+      "y": 1.54,
+      "w": false
+     },
+     {
+      "n": "Chelsea",
+      "s": "CHE",
+      "x": 1.41,
+      "y": 1.68,
+      "w": false
+     },
+     {
+      "n": "Tottenham",
+      "s": "TOT",
+      "x": 1.35,
+      "y": 1.11,
+      "w": false
+     },
+     {
+      "n": "Bournemouth",
+      "s": "BOU",
+      "x": 1.82,
+      "y": 1.35,
+      "w": false
+     },
+     {
+      "n": "Nottingham Forest",
+      "s": "NFO",
+      "x": 1.57,
+      "y": 1.38,
+      "w": false
+     },
+     {
+      "n": "Everton",
+      "s": "EVE",
+      "x": 1.4,
+      "y": 1.61,
+      "w": false
+     },
+     {
+      "n": "Sunderland",
+      "s": "SUN",
+      "x": 1.36,
+      "y": 1.58,
+      "w": false
+     },
+     {
+      "n": "Coventry",
+      "s": "COV",
+      "x": 1.11,
+      "y": 1.8,
+      "w": false
+     },
+     {
+      "n": "Fulham",
+      "s": "FUL",
+      "x": 1.28,
+      "y": 1.65,
+      "w": false
+     },
+     {
+      "n": "Ipswich",
+      "s": "IPS",
+      "x": 1.15,
+      "y": 1.98,
+      "w": false
+     },
+     {
+      "n": "Crystal Palace",
+      "s": "CRY",
+      "x": 1.29,
+      "y": 1.97,
+      "w": false
+     },
+     {
+      "n": "Man United",
+      "s": "MUN",
+      "x": 1.84,
+      "y": 1.89,
+      "w": false
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Gra czy skuteczność"
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Z przodu padło 36 goli przy 34,6 xG. Z tyłu zespół stracił 11 bramek przy 22,1 xG rywali."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Największa nadwyżka dotyczy obrony. Rywale mogli pudłować częściej niż zwykle albo bramkarz mógł bronić ponad normę. Takie serie często słabną."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Na czym stoi ten wynik"
+  },
+  {
+   "rodzaj": "przyczyny",
+   "pozycje": [
+    {
+     "tytul": "Pressing mocniejszy niż u rywali",
+     "fakt": "Rywale wymieniają 9,8 podania na jedną próbę odbioru zespołu. Sam gra pod naciskiem 16,3. Mniej podań oznacza mocniejszy pressing.",
+     "sila": 0.73
+    },
+    {
+     "tytul": "Gra toczy się na połowie rywala",
+     "fakt": "Zespół notuje średnio 33 kontakty z piłką na mecz w polu karnym rywala, przy 23 po drugiej stronie. W ostatnią tercję wchodzi 65 razy na mecz.",
+     "sila": 0.57
+    },
+    {
+     "tytul": "Bart Verbruggen: gole uratowane",
+     "fakt": "Celne strzały rywali były warte 18,0 gola, a skończyło się na 10 trafieniach. W bramce daje to różnicę +8,0 gola w 17 meczach.",
+     "sila": 0.47
+    },
+    {
+     "tytul": "Stałe fragmenty jako stałe źródło goli",
+     "fakt": "Po stałych fragmentach drużyna strzeliła 6 goli i straciła 2. W ataku dają one 0,52 xG na mecz.",
+     "sila": 0.29
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Czy forma się utrzymuje"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "trend",
+   "tytul": "xG w kolejnych meczach",
+   "opis": "Średnia z ostatnich 5 meczów. Odstęp między liniami pokazuje przewagę.",
+   "dane": {
+    "etykiety": [
+     "mecz 5",
+     "mecz 6",
+     "mecz 7",
+     "mecz 8",
+     "mecz 9",
+     "mecz 10",
+     "mecz 11",
+     "mecz 12",
+     "mecz 13",
+     "mecz 14",
+     "mecz 15",
+     "mecz 16",
+     "mecz 17"
+    ],
+    "serie": [
+     {
+      "n": "Brighton",
+      "w": [
+       2.22,
+       1.71,
+       1.84,
+       1.74,
+       1.42,
+       1.58,
+       1.8,
+       1.72,
+       1.69,
+       1.75,
+       1.74,
+       2.01,
+       2.33
+      ]
+     },
+     {
+      "n": "Rywale",
+      "w": [
+       1.85,
+       1.92,
+       1.46,
+       1.07,
+       1.11,
+       0.9,
+       1.1,
+       1.15,
+       1.26,
+       1.26,
+       1.29,
+       1.25,
+       1.14
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "W ostatnich 5 meczach bilans xG na spotkanie wynosi +1,19. Wcześniej w tym sezonie było to +0,55."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Trend idzie w górę, ale pięć meczów to mała próbka. Na dodatek mogli się trafić słabsi rywale."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak padają gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "slupki",
+   "tytul": "Gole i xG według rodzaju akcji",
+   "opis": "Słupek goli wyższy od xG oznacza skuteczność ponad jakość sytuacji.",
+   "dane": {
+    "serie": [
+     "Gole",
+     "xG"
+    ],
+    "grupy": [
+     {
+      "n": "gra otwarta",
+      "w": [
+       17,
+       21.1
+      ]
+     },
+     {
+      "n": "kontratak",
+      "w": [
+       5,
+       1.8
+      ]
+     },
+     {
+      "n": "stałe fragmenty",
+      "w": [
+       6,
+       8.8
+      ]
+     },
+     {
+      "n": "karne",
+      "w": [
+       2,
+       1.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Ze stałych fragmentów padło 6 z 36 goli, czyli 17%."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Na tle poprzednich sezonów"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "trend",
+   "tytul": "Punkty na mecz, sezon po sezonie",
+   "opis": "Punkty można porównywać między sezonami. xG już nie, bo archiwum liczy je innym modelem.",
+   "dane": {
+    "etykiety": [
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26",
+     "teraz"
+    ],
+    "serie": [
+     {
+      "n": "Brighton",
+      "w": [
+       1.05,
+       0.95,
+       1.08,
+       1.08,
+       1.34,
+       1.63,
+       1.26,
+       1.61,
+       1.39,
+       1.94
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Obecna średnia to 1,94 punktu na mecz. W archiwum od 2017 roku najlepszy był sezon 2022/23 z wynikiem 1,63 i 6. miejscem."
+  },
+  {
+   "rodzaj": "linki",
+   "tekst": "Świeże artykuły o klubie",
+   "pozycje": [
+    {
+     "tytul": "Hinshelwood stars as Brighton dominate struggling Fulham",
+     "url": "https://www.bbc.co.uk/sport/football/videos/cq0l3ee763rdo",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-26"
+    },
+    {
+     "tytul": "Ruiz leaves Brighton after only four months",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cw8ddj7810j0o",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-23"
+    },
+    {
+     "tytul": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+     "url": "https://www.theguardian.com/football/2026/dec/26/fulham-brighton-premier-league-match-report",
+     "zrodlo": "The Guardian",
+     "data": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Gdzie skończy sezon"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "miejsca",
+   "tytul": "Szansa na każde miejsce",
+   "opis": "Symulacja pozostałych 21 meczów, 4000 powtórzeń.",
+   "dane": {
+    "druzyny": [
+     {
+      "n": "Brighton",
+      "miejsca": [
+       [
+        1,
+        0.2427
+       ],
+       [
+        2,
+        0.3297
+       ],
+       [
+        3,
+        0.2397
+       ],
+       [
+        4,
+        0.1077
+       ],
+       [
+        5,
+        0.0445
+       ],
+       [
+        6,
+        0.0217
+       ],
+       [
+        7,
+        0.0092
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "W symulacji najczęściej wypada 2. miejsce (33%). Końcowy dorobek to średnio 72 punkty, zwykle między 63 a 82."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Symulacja zakłada stałą siłę drużyn. Zimowe transfery i kontuzje mogą to jednak przesunąć."
+  }
+ ],
+ "trener": {
+  "wnioski": [
+   {
+    "kat": "pressing",
+    "zyskal": "Brighton",
+    "stracil": "",
+    "sila": 0.73,
+    "tytul": "Pressing mocniejszy niż u rywali",
+    "fakt": "Rywale wymieniają 9,8 podania na jedną próbę odbioru tej drużyny. Ona sama gra pod naciskiem 16,3. Mniej podań oznacza mocniejszy pressing.",
+    "zysk": "Wyznacz jeden sygnał do pressingu i jedną stronę boiska, na którą spychasz rywala.",
+    "strata": "Omijaj pierwszą linię jednym podaniem i włącz bramkarza do rozegrania.",
+    "trening": "Zagraj wyprowadzenie 7 na 6 w 5 seriach po 4 minuty. Przyznawaj punkt za odbiór w ciągu 5 sekund.",
+    "cwiczenie": "pulapka",
+    "miernik": "Przybliżone PPDA, średnia z pięciu meczów."
+   },
+   {
+    "kat": "teren",
+    "zyskal": "Brighton",
+    "stracil": "",
+    "sila": 0.57,
+    "tytul": "Gra toczy się na połowie rywala",
+    "fakt": "Kontakty z piłką w polu karnym rywala: średnio 33 na mecz, rywale 23. Wejścia w ostatnią tercję: 65 na mecz.",
+    "zysk": "Postaw na wejścia za linię i podania wsteczne. Sama obecność w polu karnym nie daje goli.",
+    "strata": "Wychodź z własnej tercji pierwszym podaniem do bocznego sektora, a nie środkiem.",
+    "trening": "Zagraj 8 na 8 w okrojonym polu. Gol po podaniu wstecznym licz podwójnie.",
+    "cwiczenie": "wycofanie",
+    "miernik": "Różnica kontaktów w polu karnym. Dobry poziom: +8 na mecz."
+   },
+   {
+    "kat": "bramkarz",
+    "zyskal": "Brighton",
+    "stracil": "",
+    "sila": 0.47,
+    "tytul": "Bart Verbruggen: gole uratowane",
+    "fakt": "Rywale oddali strzały celne warte 18,0 gola, a trafili 10 razy. Różnica w bramce: +8,0 gola w 17 meczach.",
+    "zysk": "Traktuj to jak polisę i ustaw linię obrony wyżej, bo bramkarz ratuje sytuacje sam na sam.",
+    "strata": "Stawiaj na dobitki i strzały zza zasłony. Czyste próby z dystansu tylko budują jego pewność.",
+    "trening": "Przez 15 minut ćwicz sekwencję: strzał, odbicie i dobitka 2 na 2 w polu bramkowym.",
+    "cwiczenie": "obrona_pola",
+    "miernik": "Gole stracone minus wartość strzałów celnych, liczone co pięć meczów."
+   }
+  ],
+  "pewnosc": "dobra: 17 meczów w próbce",
+  "etykiety": [
+   "Chcesz grać podobnie",
+   "Grasz przeciwko nim"
+  ],
+  "cwiczenie": "pulapka"
+ },
+ "inzynier": {
+  "cechy": [
+   {
+    "n": "Punkty oczekiwane",
+    "w": "31,0 (na koncie 33)",
+    "po": "Średnia punktów z symulacji strzałów każdego meczu. Pokazuje, ile w wyniku jest gry."
+   },
+   {
+    "n": "Bilans xG w oknie 5 meczów",
+    "w": "teraz +1,19",
+    "po": "Wygładza pojedyncze mecze i pokazuje kierunek formy."
+   },
+   {
+    "n": "Przybliżone PPDA",
+    "w": "9,8, rywale 16,3",
+    "po": "Podania rywala na jedną próbę odbioru. Zastępuje PPDA liczone tylko na połowie rywala."
+   }
+  ],
+  "pytanie": "Jak zmienia się forma w oknie pięciu meczów?",
+  "sql": "WITH m AS (\n  SELECT date, CASE WHEN home_id = 5 THEN a.name ELSE h.name END AS rywal,\n         CASE WHEN home_id = 5 THEN home_goals || ':' || away_goals ELSE away_goals || ':' || home_goals END AS wynik,\n         CASE WHEN home_id = 5 THEN home_xg - away_xg ELSE away_xg - home_xg END AS bilans\n  FROM matches\n  JOIN teams h ON h.team_id = home_id JOIN teams a ON a.team_id = away_id\n  WHERE 5 IN (home_id, away_id) AND league = 'PL'\n)\nSELECT date AS data, rywal, wynik, ROUND(bilans, 2) AS bilans_xg,\n       ROUND(AVG(bilans) OVER (ORDER BY date ROWS 4 PRECEDING), 2) AS srednia_5\nFROM m ORDER BY date DESC LIMIT 8;",
+  "kolumny": [
+   "data",
+   "rywal",
+   "wynik",
+   "bilans_xg",
+   "srednia_5"
+  ],
+  "wiersze": [
+   [
+    "2026-12-26",
+    "Fulham",
+    "4:0",
+    "2,92",
+    "1,19"
+   ],
+   [
+    "2026-12-20",
+    "Ipswich",
+    "4:0",
+    "2,12",
+    "0,76"
+   ],
+   [
+    "2026-12-13",
+    "Everton",
+    "2:1",
+    "1,32",
+    "0,45"
+   ],
+   [
+    "2026-12-05",
+    "Nottingham Forest",
+    "0:0",
+    "−0,26",
+    "0,49"
+   ],
+   [
+    "2026-12-02",
+    "Bournemouth",
+    "0:0",
+    "−0,18",
+    "0,43"
+   ],
+   [
+    "2026-11-29",
+    "Newcastle",
+    "0:1",
+    "0,78",
+    "0,56"
+   ],
+   [
+    "2026-11-22",
+    "Hull",
+    "0:2",
+    "0,58",
+    "0,70"
+   ],
+   [
+    "2026-11-08",
+    "Brentford",
+    "2:0",
+    "1,52",
+    "0,68"
+   ]
+  ],
+  "odczyt": "Brighton ma lepsze xG od rywala w 11 z 17 meczów. Kolumna srednia_5 to ta sama linia, którą widać na wykresie formy.",
+  "pulapki": [
+   "Średnia z 5 meczów mocno zależy od kalendarza. Następny krok to poprawka na siłę rywala.",
+   "Liczby strzałów w statystykach drużynowych i na mapie strzałów mogą się różnić, bo to dwa kanały danych. Używamy mapy."
+  ]
+ },
+ "zrodla": [
+  {
+   "nazwa": "Bzzoiro Sports Data (BSD)",
+   "url": "https://sports.bzzoiro.com/"
+  },
+  {
+   "nazwa": "Football-Data.co.uk (kontrola wyników)",
+   "url": "https://www.football-data.co.uk/"
+  },
+  {
+   "nazwa": "Understat, przez archiwum xGTables (2017/18–2025/26)",
+   "url": "https://www.xgtables.io/understat-archive/"
+  }
+ ],
+ "wersja": 2
+}

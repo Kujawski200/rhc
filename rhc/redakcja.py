@@ -1,0 +1,328 @@
+"""Redakcja: wybiera tematy, uruchamia analizy i zapisuje posty. Tu jest główny przebieg programu."""
+import datetime as dt
+import os
+from collections import Counter
+
+from pydantic import ValidationError
+
+from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, jedenastka, lab, posty, przebieg, przyklady, symulacja, zawodnik, zuzycie
+from .bsd import BSD, BladBSD, BladKlucza
+from .kluby import klub
+from .mecz import uporzadkuj_wiele
+from .wspolne import DANE, POSTY, data_meczu, dzis, l, log, uprosc, wczytaj_json, zapisz_json
+
+
+def istniejace():
+    """Posty w bieżącym formacie. Starsze program pisze od nowa."""
+    w = [wczytaj_json(p) for p in POSTY.glob("20*.json")]
+    return sorted((p for p in w if p and p.get("id") and p.get("wersja") == posty.WERSJA), key=lambda p: (p["data"], p["id"]), reverse=True)
+
+
+def pora_na(typ, stare, przerwa):
+    daty = [data_meczu(p["data"]) for p in stare if p["typ"] == typ]
+    return not daty or (dzis() - max(daty)).days >= przerwa
+
+
+def ostatnia_kolejka(mecze):
+    """Najnowsza kolejka, w której skończyło się co najmniej 80% meczów, plus świeże mecze z ostatnich 4 dni."""
+    grupy = {}
+    for m in mecze:
+        if m["status"] in ("cancelled", "postponed", "unresolved"):
+            continue
+        grupy.setdefault((m.get("stage"), m.get("round_number"), m.get("round_name")), []).append(m)
+    pelne = []
+    for g in grupy.values():
+        kon = [m for m in g if m["status"] == "finished"]
+        if kon and len(kon) >= 0.8 * len(g):
+            pelne.append((sorted(m["event_date"] for m in kon)[len(kon) // 2], kon))
+    wybrane = {m["id"]: m for m in (max(pelne, key=lambda x: x[0])[1] if pelne else [])}
+    granica = (dzis() - dt.timedelta(days=4)).isoformat()
+    wybrane |= {m["id"]: m for m in mecze if m["status"] == "finished" and m["event_date"][:10] >= granica}
+    return [m for m in wybrane.values() if m.get("home_score") is not None and m.get("away_score") is not None]
+
+
+class Redakcja:
+    def __init__(self, ust):
+        self.ust, self.api, self.b = ust, BSD(os.environ["BSD_API_KEY"]), baza.otworz()
+        self.stare, self.nowe, self.kolejka, self.bledy = istniejace(), [], [], 0
+        self.ligi, self.lista, self.tabele, self.diag, self.poznane = {}, {}, {}, {}, {}
+
+    # --- dane --------------------------------------------------------------
+    def wczytaj_ligi(self):
+        log.info("\n[1/7] Rozgrywki i terminarze")
+        for k, liga in self.api.znajdz_rozgrywki(self.ust["rozgrywki"]).items():
+            try:
+                mecze, tabela = self.api.mecze(liga), self.api.tabela(liga)
+            except BladBSD as e:
+                log.warning(f"  ! {liga['nazwa']}: {e}. Pomijam te rozgrywki.")
+                continue
+            self.ligi[k], self.lista[k], self.tabele[k] = liga, mecze, tabela
+            log.info(f"  {liga['nazwa']}: {sum(m['status'] == 'finished' for m in mecze)} zakończonych meczów, {len(tabela)} drużyn w tabeli")
+        if not self.ligi:
+            raise BladBSD("Żadne rozgrywki nie są dostępne. Strona zostaje bez zmian.")
+
+    def _diagnostyka(self, k, surowe):
+        """Zapisuje, jakie wartości przysyła źródło (bez danych meczowych). Pomaga znaleźć zmianę formatu."""
+        d = {"strzaly_sit": Counter(), "strzaly_typ": Counter(), "strzaly_gtype": Counter(), "zdarzenia": Counter(), "kartki": Counter(), "pola_strzalu": Counter(), "bez_mapy": 0}
+        for s in filter(None, surowe):
+            mapa = (s["stats"] or {}).get("shotmap") or []
+            d["bez_mapy"] += not mapa
+            for x in mapa:
+                d["strzaly_sit"][str(x.get("sit"))] += 1
+                d["strzaly_typ"][str(x.get("type"))] += 1
+                d["strzaly_gtype"][str(x.get("gtype"))] += 1
+                d["pola_strzalu"].update(x.keys())
+            for z in (s["zdarzenia"] or {}).get("incidents") or []:
+                d["zdarzenia"][str(z.get("type"))] += 1
+                if z.get("type") == "card":
+                    d["kartki"][str(z.get("card_type"))] += 1
+        self.diag[k] = {"mecze": len(surowe), **d}
+        zapisz_json(DANE / "diagnostyka.json", self.diag)
+
+    def pelne(self, k, mecze, opis):
+        liga = self.ligi[k]
+        surowe = self.api.rownolegle(self.api.szczegoly, mecze, opis)
+        self._diagnostyka(k, surowe)
+        dobre = drugie_zrodlo.porownaj(uporzadkuj_wiele(surowe, k), liga)
+        baza.zapisz_mecze(self.b, liga, dobre)
+        lab.zapisz_cechy(self.b, dobre)
+        self.poznane |= {m.id: m for m in dobre}
+        return dobre
+
+    def statystyki(self, mecze):
+        """{id meczu: wiersze zawodników}"""
+        surowe = {m["id"]: m for k in self.lista for m in self.lista[k]}
+        w = self.api.rownolegle(lambda m: (m.id, self.api.zawodnicy_meczu(surowe[m.id])), mecze, "statystyki zawodników")
+        return dict(x for x in w if x)
+
+    # --- posty -------------------------------------------------------------
+    def dodaj(self, post):
+        if not post:
+            return False
+        try:
+            post = {"redakcja": "program", **posty.Post(**post).model_dump(exclude_none=True)}
+        except ValidationError as e:
+            log.warning(f"  ! post „{post['tytul']}” nie przeszedł kontroli: {e.errors()[0]['msg']}")
+            return False
+        post = gemini.wygladz(post, self.ust["gemini"])
+        for stary in POSTY.glob("20*.json"):          # ten sam temat w starym formacie
+            d = wczytaj_json(stary, {}) or {}
+            if d.get("klucz") == post["klucz"] and d.get("wersja") != posty.WERSJA:
+                stary.unlink()
+        zapisz_json(POSTY / f"{post['id']}.json", post)
+        baza.zapisz_post(self.b, post)
+        self.nowe.append(post)
+        log.info(f"  + {post['tytul']}")
+        return True
+
+    def anomalie(self):
+        log.info("\n[2/7] Dziwne mecze ostatniej kolejki")
+        wagi, oceny, mecze = self.ust["anomalia"], [], {}
+        for k in self.ligi:
+            kand = ostatnia_kolejka(self.lista[k])
+            dobre = self.pelne(k, kand, self.ligi[k]["nazwa"])
+            if kand and len(dobre) < self.ust["kontrola"]["min_kompletnosc"] * len(kand):
+                log.warning(f"  ! {self.ligi[k]['nazwa']}: tylko {len(dobre)} z {len(kand)} meczów ma pełne dane. Liga czeka na następne uruchomienie.")
+                continue
+            for m in dobre:
+                mecze[m.id] = m
+                oceny.append(anomalia.ocen(m, self.tabele[k], wagi))
+        if not oceny:
+            log.warning("  ! Brak meczów z pełnymi danymi")
+            return
+        oceny.sort(key=lambda a: -a["wynik"])
+        baza.zapisz_anomalie(self.b, oceny)
+        self.kolejka = list(mecze.values())
+        uzyte = {p["klucz"] for p in self.stare}
+        if pora_na("anomalia", self.stare, self.ust["tematy"]["przerwa_anomalia_dni"]):
+            for a in oceny:
+                m = mecze[a["mecz_id"]]
+                if f"mecz:{m.id}" not in uzyte:
+                    st = self.statystyki([m]).get(m.id)
+                    self.dodaj(posty.post_anomalia(m, a, oceny, wagi, self.ligi[m.liga], st, przebieg.tlo(list(mecze.values())), self.b))
+                    break
+        wpisy = {p["klucz"]: p["id"] for p in self.stare + self.nowe}
+        zapisz_json(POSTY / "ranking.json", {"data": dzis().isoformat(), "mecze": [{
+            "liga": self.ligi[mecze[a["mecz_id"]].liga]["nazwa"], "data": mecze[a["mecz_id"]].data[:10], "dom": mecze[a["mecz_id"]].dom,
+            "gosc": mecze[a["mecz_id"]].gosc, "gole": [mecze[a["mecz_id"]].gole_dom, mecze[a["mecz_id"]].gole_gosc],
+            "xg": [round(mecze[a["mecz_id"]].xg(d), 2) for d in (True, False)], "wynik": a["wynik"],
+            "powod": posty.SKLADNIKI[max(wagi, key=lambda k: wagi[k] * a["skladniki"][k])] if a["wynik"] >= 5 else "Zgodny z oczekiwaniami", "post": wpisy.get(f"mecz:{a['mecz_id']}")} for a in oceny]})
+
+    def _wiersz(self, nazwa):
+        for k in self.ligi:
+            if not self.ligi[k].get("puchar"):
+                for t in self.tabele[k]:
+                    if klub(t["team_name"])["nazwa"] == klub(nazwa)["nazwa"]:
+                        return k, t
+        return None, None
+
+    def _mecze_druzyny(self, k, tid):
+        lista = [m for m in self.lista[k] if m["status"] == "finished" and tid in (m["home_team_id"], m["away_team_id"]) and m.get("home_score") is not None]
+        return self.pelne(k, lista, "mecze drużyny")
+
+    def wybierz_druzyny(self):
+        """Kolejka z ustawień, a potem drużyny, których wyniki najbardziej odbiegają od gry i od zeszłego sezonu."""
+        uzyte = {p["klucz"] for p in self.stare}
+        for n in self.ust["tematy"]["druzyny"]:
+            n = klub(n)["nazwa"]
+            if f"druzyna:{n}" not in uzyte and self._wiersz(n)[1]:
+                yield n
+        ostatnio = {d for p in self.stare if p["typ"] == "druzyna" and (dzis() - data_meczu(p["data"])).days < 60 for d in p["druzyny"]}
+        kand = []
+        for k, liga in self.ligi.items():
+            if liga.get("puchar"):
+                continue
+            try:
+                rok = {t["klub"]: t["miejsce"] for t in archiwum.tabela(liga["archiwum"], archiwum.OSTATNI)}
+            except archiwum.BladArchiwum:
+                rok = {}
+            for t in self.tabele[k]:
+                n = klub(t["team_name"])["nazwa"]
+                if n in ostatnio or not t.get("played"):
+                    continue
+                gra = ((t.get("gd") or 0) - (t.get("xgd") or t.get("gd") or 0)) / t["played"]
+                skok = (rok.get(n, 18) - t["position"]) / 20 if rok else 0
+                kand.append((abs(gra) + 1.2 * abs(skok), n))
+        yield from (n for _, n in sorted(kand, reverse=True))
+
+    def druzyna(self):
+        log.info("\n[3/7] Analiza drużyny")
+        if not pora_na("druzyna", self.stare, self.ust["tematy"]["przerwa_druzyna_dni"]):
+            log.info("  W tym tygodniu już jest.")
+            return
+        for proba, n in enumerate(self.wybierz_druzyny()):
+            if proba >= 3:
+                break
+            k, t = self._wiersz(n)
+            log.info(f"  Temat: {n}")
+            mecze = self._mecze_druzyny(k, t["team_id"])
+            if len(mecze) < 5:
+                log.warning(f"  ! {n}: za mało meczów z pełnymi danymi ({len(mecze)}), sprawdzam następną drużynę")
+                continue
+            hist = []
+            for s in archiwum.dostepne(self.ligi[k]["archiwum"], list(range(archiwum.PIERWSZY, archiwum.OSTATNI + 1))):
+                w = next((x for x in archiwum.tabela(self.ligi[k]["archiwum"], s) if x["klub"] == n), None)
+                if w:
+                    hist.append({**w, "sezon": s})
+            if self.dodaj(posty.post_druzyna(n, mecze, self.tabele[k], self.ligi[k], hist, symulacja.sezon(self.tabele[k], self.lista[k]).get(t["team_id"]), self.b)):
+                return
+
+    def wybierz_zawodnikow(self):
+        uzyte = {uprosc(p["klucz"]) for p in self.stare}
+        for wpis in self.ust["tematy"]["zawodnicy"]:
+            n, _, d = (x.strip() for x in wpis.partition("|"))
+            if uprosc(f"zawodnik:{n}") not in uzyte:
+                yield n, klub(d)["nazwa"]
+        for k, liga in self.ligi.items():
+            if liga.get("puchar"):
+                continue
+            sezony = [archiwum.OSTATNI - 2, archiwum.OSTATNI - 1, archiwum.OSTATNI]
+            try:
+                kand = zawodnik.kandydaci(liga["archiwum"], sezony, {klub(t["team_name"])["nazwa"] for t in self.tabele[k]})
+            except archiwum.BladArchiwum:
+                continue
+            for n, d in kand[:5]:
+                if uprosc(f"zawodnik:{n}") not in uzyte:
+                    yield n, d
+
+    def gracz(self):
+        log.info("\n[4/7] Wpływ zawodnika")
+        if not pora_na("zawodnik", self.stare, self.ust["tematy"]["przerwa_zawodnik_dni"]):
+            log.info("  W tym tygodniu już jest.")
+            return
+        for proba, (n, d) in enumerate(self.wybierz_zawodnikow()):
+            if proba >= 4:
+                break
+            k, t = self._wiersz(d)
+            if not t:
+                continue
+            log.info(f"  Temat: {n} ({d})")
+            liga = self.ligi[k]
+            sez = None
+            osoba, teraz = {"nazwisko": n, "nr": None, "druzyna_id": t["team_id"]}, None
+            mecze = self._mecze_druzyny(k, t["team_id"])
+            pid = None
+            for m in sorted(mecze, key=lambda m: m.data):
+                s = m.sklady["home" if m.czy_dom(t["team_id"]) else "away"]
+                for p in s["xi"] + s["lawka"]:
+                    if self._ta_osoba(p["nazwisko"], n):
+                        pid, osoba["nr"], osoba["id"] = p["id"], p["nr"] or osoba["nr"], p["id"]
+            if pid:
+                teraz = zawodnik.biezacy(mecze, pid, t["team_id"])
+                if teraz:
+                    st = self.statystyki(mecze)
+                    teraz["udzial"] = self._udzial(mecze, st, pid, t["team_id"])
+                    sez = next((x for x in barca_real.zsumuj(mecze, st, t["team_id"]) if x["id"] == pid), None)
+            hist = perc = zmiana = None
+            mh = []
+            sezony = archiwum.dostepne(liga["archiwum"], list(range(archiwum.PIERWSZY, archiwum.OSTATNI + 1)))
+            if sezony:
+                try:
+                    mh = zawodnik.historia(liga["archiwum"], n, d, sezony)
+                    hist, zmiana = zawodnik.porownaj_historie(mh), zawodnik.przed_i_po(mh)
+                    perc = zawodnik.percentyle(liga["archiwum"], n, sezony)
+                except archiwum.BladArchiwum as e:
+                    log.warning(f"  ! {e}")
+            if not hist and not (teraz and teraz["bez"]):
+                log.info("  Za mało danych, sprawdzam następnego kandydata.")
+                continue
+            if self.dodaj(posty.post_zawodnik(osoba, d, liga, teraz, hist, perc or [], mh if any(m["min"] for m in mh) else [], zmiana, self.ust["kontrola"], sez, self.b)):
+                return
+
+    @staticmethod
+    def _ta_osoba(a, b):
+        a, b = uprosc(a).split(), uprosc(b).split()
+        return bool(a and b) and (a == b or (a[-1] == b[-1] and a[0][0] == b[0][0]) or set(b) <= set(a))
+
+    @staticmethod
+    def _udzial(mecze, st, pid, tid):
+        gole = asysty = wklad = druz = 0
+        for m in mecze:
+            lista = st.get(m.id) or []
+            dom = m.czy_dom(tid)
+            r = next((p for p in lista if p.get("player_id") == pid), None)
+            czas = zawodnik.na_boisku(m, pid, dom)
+            if not r or not czas:
+                continue
+            gole += r.get("goals") or 0
+            asysty += r.get("goal_assist") or 0
+            wklad += (r.get("expected_goals") or 0) + (r.get("expected_assists") or 0)
+            druz += sum(s.xg for s in m.zgry(dom) if czas[0] <= s.minuta <= czas[1])
+        return {"gole": gole, "asysty": asysty, "czesc": min(1, wklad / druz)} if druz else None
+
+    def xi(self):
+        log.info("\n[5/7] Drużyna tygodnia")
+        okno = jedenastka.wybierz_okno(self.kolejka)
+        j = jedenastka.uloz(okno, self.statystyki(okno), self.ligi) if okno else None
+        if not j:
+            return log.warning("  ! Za mało ocen zawodników, zostaje poprzednia jedenastka")
+        jedenastka.zapisz(j)
+        log.info(f"  Ustawienie {j['formacja']}, najlepszy: {j['gwiazda']['n']}")
+
+    def clasico(self):
+        log.info("\n[6/7] Barca vs Real")
+        barca_real.zbuduj(self)
+
+    def przyklady(self):
+        if self.poznane:
+            w = przyklady.zbierz(list(self.poznane.values()), self.ligi)
+            log.info(f"\n  Ćwiczenia z przykładem z meczu: {sum(bool(v) for v in w.values())} z {len(w)}")
+
+    def pracuj(self):
+        self.wczytaj_ligi()
+        for krok in (self.anomalie, self.druzyna, self.gracz, self.xi, self.clasico, self.przyklady):
+            try:
+                krok()
+            except BladKlucza:
+                raise
+            except (BladBSD, archiwum.BladArchiwum) as e:
+                log.warning(f"  ! {e}")
+            except Exception:                       # błąd jednego działu nie zatrzymuje reszty portalu
+                log.exception(f"  ! Dział „{krok.__name__}” pominięty z powodu błędu")
+                self.bledy += 1
+        self.b.close()
+        zuzycie.bsd(self.api.zapytania)
+        z = zuzycie.podsumowanie(self.ust)
+        log.info(f"\n  Nowe posty: {len(self.nowe)}. Zapytania do BSD: {self.api.zapytania}.")
+        log.info(f"  Gemini w tym tygodniu: {z['gemini']['tydzien']} z {z['gemini']['limit_tydzien']} zapytań ({l(100 * z['gemini']['tydzien'] / z['gemini']['limit_tydzien'], 0)}%), dziś {z['gemini']['dzis']}.")
+        return self.nowe

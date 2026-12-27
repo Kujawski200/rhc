@@ -1,0 +1,72 @@
+{% macro wykres(b, id) %}
+<figure class="wykres" data-typ="{{ b.typ }}" id="{{ id }}">
+  <figcaption><strong>{{ b.tytul }}</strong><span>{{ b.opis }}</span></figcaption>
+  <div class="rysunek"></div>
+  <script type="application/json">{{ b.dane|json }}</script>
+  <noscript>Ten wykres wymaga włączonego JavaScriptu.</noscript>
+</figure>
+{% endmacro %}
+
+{% macro cwiczenie(klucz, baza, skrot=false) %}
+{% set c = cwiczenia[klucz] %}
+<section class="cwiczenie" data-cwiczenie>
+  <div class="boisko-anim">
+    <div class="scena"></div>
+    <div class="ster"><button type="button" class="graj">Odtwórz</button><span class="faza-nr" aria-live="off"></span></div>
+    <script type="application/json">{{ {"gracze": c.gracze, "pilka": c.pilka, "fazy": c.fazy, "tytul": c.tytul}|json }}</script>
+  </div>
+  <div class="cwiczenie-opis">
+    <h3>{{ c.tytul }}</h3>
+    <p>{{ c.cel }}</p>
+    <ol class="fazy">{% for f in c.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol>
+    {% if skrot %}<p><a href="{{ baza }}trening.html#{{ klucz }}">Organizacja i wskazówki dla trenera</a></p>{% else %}
+    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Przy kadrze seniorów</dt><dd>{{ c.kadra }}</dd><dt>Na co zwracać uwagę</dt><dd><ul>{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></dd><dt>Wariant</dt><dd>{{ c.wariant }}</dd></dl>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro znak_posta(p) %}
+{% if p.zawodnik %}{{ koszulka(p.zawodnik.druzyna, p.zawodnik.nazwisko, p.zawodnik.nr) }}{% else %}{% for d in p.druzyny %}{{ odznaka(d) }}{% endfor %}{% endif %}
+{% endmacro %}
+
+{% macro przyklad(x, baza, id) %}
+<figure class="przyklad{% if x.akcja and x.akcja|length > 1 %} z-akcja{% endif %}">
+  {% if x.akcja and x.akcja|length > 1 %}<div class="wykres mini" data-typ="akcja"><div class="rysunek"></div><script type="application/json">{{ {"kroki": x.akcja, "d": x.druzyna == x.dom}|json }}</script></div>{% endif %}
+  <figcaption><strong>{{ x.mecz }}{% if x.minuta %}, {{ x.minuta }}. minuta{% endif %}</strong><span class="kiedy">{{ x.liga }}, {{ x.data|data_pl }}</span><span>{{ x.opis }}</span></figcaption>
+</figure>
+{% endmacro %}
+
+{% macro lustro(wiersze) %}
+<div class="lustro">
+{% for w in wiersze %}{% set mx = [w.a|abs, w.b|abs, 0.001]|max %}
+  <div class="lw"><span class="l">{{ w.at if w.at is defined else w.a|l(w.m|default(1)) }}</span><i class="la" style="--w:{{ (100 * w.a|abs / mx)|round(1) }}%"></i><span class="ln">{{ w.n }}</span><i class="lb" style="--w:{{ (100 * w.b|abs / mx)|round(1) }}%"></i><span class="l">{{ w.bt if w.bt is defined else w.b|l(w.m|default(1)) }}</span></div>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro jedenastka(t, maly=false) %}
+<div class="boisko-xi{% if maly %} maly{% endif %}">
+{% for linia in t.linie|reverse %}
+  <div class="linia">{% for z in linia %}<div class="gracz-xi">{{ koszulka(z.klub, z.n, z.nr) }}<b>{{ z.n.split()|last }}</b>{% if not maly %}<span class="klub-nazwa">{{ z.klub }}</span>{% endif %}<span class="l">{{ z.ocena|l(1) }}</span></div>{% endfor %}</div>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro trener(p, baza) %}
+<section class="trener">
+  <h2>Co trener może z tego wynieść</h2>
+  <p class="pewnosc">Pewność: {{ p.trener.pewnosc }}.</p>
+  {% for c in p.trener.wnioski %}
+  <section class="wniosek-karta">
+    <h3>{{ c.tytul }}</h3>
+    <p class="dowod">{{ c.fakt }}</p>
+    <div class="strony">
+      <div><h4>{{ p.trener.etykiety[0] if p.trener.etykiety else c.zyskal ~ ": co zadziałało" }}</h4><p>{{ c.zysk }}</p></div>
+      <div><h4>{{ p.trener.etykiety[1] if p.trener.etykiety else c.stracil ~ ": co poprawić" }}</h4><p>{{ c.strata }}</p></div>
+    </div>
+    <dl><dt>Na treningu</dt><dd>{{ c.trening }} <a href="{{ baza }}trening.html#{{ c.cwiczenie }}">Zobacz animację: {{ cwiczenia[c.cwiczenie].tytul|lower }}</a></dd><dt>Jak sprawdzić postęp</dt><dd>{{ c.miernik }}</dd></dl>
+  </section>
+  {% endfor %}
+  {% if p.trener.wnioski %}<h3 class="cw-tytul">Ćwiczenie do pierwszego wniosku</h3>{{ cwiczenie(p.trener.cwiczenie, baza) }}{% endif %}
+</section>
+{% endmacro %}

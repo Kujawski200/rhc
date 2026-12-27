@@ -1,0 +1,73 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Analizy piłkarskie{% endblock %}
+{% block tresc %}
+<h1 class="ukryty">{{ strona.nazwa }}: najnowsze analizy</h1>
+{% if not posty %}
+<section class="pusto"><h2>Nie ma jeszcze żadnych analiz</h2><p>Uruchom program z kluczem BSD, a pierwsze trzy posty pojawią się tutaj same.</p></section>
+{% else %}
+<div class="bento">
+{% set a = naj.anomalia %}
+{% if a %}
+  <article class="pole hero">
+    <a class="przykryj" href="posty/{{ a.id }}.html" aria-label="{{ a.tytul }}"></a>
+    <div class="tablica-wynik">
+      <div>{{ odznaka(a.mecz.dom) }}<b>{{ a.mecz.dom }}</b></div>
+      {{ tablica(a.mecz.gole[0], a.mecz.gole[1]) }}
+      <div>{{ odznaka(a.mecz.gosc) }}<b>{{ a.mecz.gosc }}</b></div>
+    </div>
+    <p class="xg-wiersz"><span class="l">{{ a.mecz.xg[0]|l }}</span> xG <span class="l">{{ a.mecz.xg[1]|l }}</span></p>
+    <h2>{{ a.tytul.split(": ", 1)[-1]|capitalize if ": " in a.tytul else a.tytul }}</h2>
+    <p>{{ a.lead }}</p>
+    {% for b in a.bloki if b.typ == "os_xg" %}{{ m.wykres(b, "hero") }}{% endfor %}
+  </article>
+{% endif %}
+{% if ranking.mecze %}
+  <section class="pole lista-dziwnych">
+    <h2>Najdziwniejsze mecze kolejki</h2>
+    <ol>
+    {% for r in ranking.mecze[:12] %}
+      <li><span class="para">{{ r.dom }} <span class="l">{{ r.gole[0] }}:{{ r.gole[1] }}</span> {{ r.gosc }}</span><span class="pasek" style="--w:{{ r.wynik }}%"></span><span class="l">{{ r.wynik|l(0) }}</span></li>
+    {% endfor %}
+    </ol>
+    <p><a href="dziwne-mecze.html">Wszystkie {{ ranking.mecze|length }} na wykresie</a></p>
+  </section>
+{% endif %}
+{% for typ in ["druzyna", "zawodnik"] %}{% set p = naj[typ] %}{% if p %}
+  <article class="pole karta {{ typ }}">
+    <a class="przykryj" href="posty/{{ p.id }}.html" aria-label="{{ p.tytul }}"></a>
+    <div class="karta-znak">{{ m.znak_posta(p) }}{% if p.zawodnik %}{{ napis(p.zawodnik.nazwisko.split()[-1]) }}{% endif %}</div>
+    <div><h2>{{ p.tytul }}</h2><p>{{ p.lead }}</p></div>
+  </article>
+{% endif %}{% endfor %}
+{% if xi %}
+  <article class="pole kafel-xi">
+    <a class="przykryj" href="jedenastka.html" aria-label="Drużyna tygodnia"></a>
+    <h2>Drużyna tygodnia</h2><p>{{ xi.formacja }}, najlepszy: {{ xi.gwiazda.n }} ({{ xi.gwiazda.ocena|l(1) }})</p>
+    {{ m.jedenastka(xi, true) }}
+  </article>
+{% endif %}
+{% if br %}
+  <article class="pole kafel-br">
+    <a class="przykryj" href="barca-real.html" aria-label="Barca vs Real"></a>
+    <h2>Barca vs Real: Power</h2>
+    <div class="power-dwa">{% for d in br.druzyny %}<div>{{ odznaka(d.n) }}{{ cyfry(d.power.power) }}<b>{{ d.n }}</b><span>{{ d.miejsce }}. miejsce, {{ d.pkt }} pkt</span></div>{% endfor %}</div>
+    {% if br.clasico.nastepny %}<p>Następne El Clásico: {{ br.clasico.nastepny.data|data_pl }}.</p>{% endif %}
+  </article>
+{% endif %}
+{% set t = (a or posty[0]) %}
+  <section class="pole trening-tygodnia">
+    <h2>Trening z tej kolejki</h2>
+    {% if t.trener.wnioski %}<p class="wniosek">{{ t.trener.wnioski[0].fakt }}</p>{% endif %}
+    {{ m.cwiczenie(t.trener.cwiczenie, "", true) }}
+  </section>
+</div>
+{% set reszta = posty|rejectattr("id", "in", [naj.anomalia.id if naj.anomalia, naj.druzyna.id if naj.druzyna, naj.zawodnik.id if naj.zawodnik])|list %}
+{% if reszta %}
+<section class="starsze"><h2>Wcześniejsze analizy</h2>
+<ul class="spis">{% for p in reszta[:8] %}<li><a href="posty/{{ p.id }}.html">{{ p.tytul }}</a><span>{{ p.data|data_pl }}</span></li>{% endfor %}</ul>
+{% if reszta|length > 8 %}<p><a href="analizy.html">Wszystkie analizy</a></p>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

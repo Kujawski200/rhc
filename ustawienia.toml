@@ -1,0 +1,89 @@
+# Wszystkie ustawienia portalu są tutaj. Kodu nie trzeba dotykać.
+
+[strona]
+nazwa = "Right Hand Coach"
+skrot = "RHC"
+opis = "Liczby z boiska przełożone na trening."
+
+# --- ROZGRYWKI ---------------------------------------------------------
+# Nowa liga = skopiuj jeden blok i zmień dane. bsd_id można pominąć:
+# program sam znajdzie rozgrywki po nazwie i kraju.
+[[rozgrywki]]
+klucz = "PL"
+nazwa = "Premier League"
+bsd_id = 1
+bsd_nazwy = ["Premier League"]
+bsd_kraj = ["England"]
+archiwum = "epl"          # nazwa w archiwum xGTables (historia 2017-2026)
+football_data = "E0"      # kod w Football-Data.co.uk (drugie źródło wyników)
+
+[[rozgrywki]]
+klucz = "LL"
+nazwa = "La Liga"
+bsd_id = 3
+bsd_nazwy = ["La Liga", "LaLiga", "Primera Division"]
+bsd_kraj = ["Spain"]
+archiwum = "la-liga"
+football_data = "SP1"
+
+[[rozgrywki]]
+klucz = "SA"
+nazwa = "Serie A"
+bsd_nazwy = ["Serie A"]
+bsd_kraj = ["Italy"]
+archiwum = "serie-a"
+football_data = "I1"
+
+[[rozgrywki]]
+klucz = "LM"
+nazwa = "Liga Mistrzów"
+bsd_id = 7
+bsd_nazwy = ["UEFA Champions League", "Champions League"]
+bsd_kraj = ["Europe", "International", "World", ""]
+puchar = true
+
+# --- TEMATY ------------------------------------------------------------
+# Najpierw idą tematy z kolejki. Gdy się skończą, program sam wybiera
+# drużynę i zawodnika, którzy najbardziej wyróżniają się w danych.
+[tematy]
+druzyny = ["Brighton"]
+zawodnicy = ["Pascal Groß | Brighton", "Lamine Yamal | Barcelona"]
+przerwa_anomalia_dni = 2      # co ile dni może powstać nowy post danego typu
+przerwa_druzyna_dni = 6
+przerwa_zawodnik_dni = 6
+
+# --- ANOMALY SCORE -----------------------------------------------------
+# Wagi składników, razem 1.0
+[anomalia]
+nieprawdopodobny_wynik = 0.35
+zaskoczenie = 0.25
+przewaga_bez_wygranej = 0.15
+koncowka = 0.15
+czerwona_kartka = 0.10
+
+# --- GEMINI ------------------------------------------------------------
+# Gemini tylko wygładza styl. Liczby i wnioski ustala program.
+# Bez klucza albo przy błędzie portal użyje własnych zdań.
+[gemini]
+wlaczony = true
+model = "gemini-helium"
+model_zapasowy = "gemini-3.5-flash-lite"   # gdy główny jest przeciążony
+
+# --- BEZPIECZNIKI ------------------------------------------------------
+[kontrola]
+min_kompletnosc = 0.9         # tyle meczów kolejki musi mieć strzały z xG
+min_minut_na_boisku = 450
+min_minut_poza_boiskiem = 270
+
+# --- LICZNIK LIMITÓW ---------------------------------------------------
+# Google podaje limit na dzień, nie na tydzień. Swój sprawdzisz na aistudio.google.com/rate-limit
+# Zużycia Claude program nie może odczytać. Przepisz procent z Claude: Ustawienia > Zużycie.
+[limity]
+gemini_zapytan_dziennie = 20
+bsd_zapytan_dziennie = 7500
+# claude_tydzien_procent = 35
+# claude_data = "2026-12-27"
+
+# --- BARCA VS REAL -----------------------------------------------------
+[barca_real]
+pojedynki = [["Lamine Yamal", "Vinícius Júnior"], ["Raphinha", "Kylian Mbappé"], ["Pedri", "Jude Bellingham"]]

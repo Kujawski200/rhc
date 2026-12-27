@@ -1,0 +1,72 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Barca vs Real{% endblock %}
+{% block tresc %}
+{% if not d %}<h1>Barca vs Real</h1><p>Zakładka wypełni się po uruchomieniu programu.</p>{% else %}
+{% set a, b = d.druzyny %}
+<h1 class="ukryty">Barca vs Real</h1>
+<section class="br-gora">
+  {% for x in [a, b] %}<div>{{ odznaka(x.n) }}<b>{{ x.n }}</b>{{ cyfry(x.power.power) }}<span>Power</span></div>{% endfor %}
+</section>
+<section class="br-sekcja">
+  <h2>Z czego składa się Power</h2>
+  <p class="opis">Skala 0–100, gdzie 50 to średnia La Liga. Atak i obrona po 35%, forma 20%, punkty 10%.</p>
+  {{ m.lustro([{"n": "Atak", "a": a.power.atak, "b": b.power.atak, "m": 0}, {"n": "Obrona", "a": a.power.obrona, "b": b.power.obrona, "m": 0}, {"n": "Forma", "a": a.power.forma, "b": b.power.forma, "m": 0}, {"n": "Punkty", "a": a.power.punkty, "b": b.power.punkty, "m": 0}]) }}
+  <details><summary>Power całej czołówki La Liga</summary><ol class="power-liga">{% for p in d.power %}<li><span>{{ p.n }}</span><i style="--w:{{ p.p }}%"></i><span class="l">{{ p.p }}</span></li>{% endfor %}</ol></details>
+</section>
+<section class="br-sekcja">
+  <h2>Sezon obok siebie</h2>
+  {% set w = [{"n": "Miejsce w lidze", "a": 21 - a.miejsce, "b": 21 - b.miejsce, "at": a.miejsce, "bt": b.miejsce}, {"n": "Punkty", "a": a.pkt, "b": b.pkt, "m": 0}, {"n": "Gole na mecz", "a": a.bramki[0] / a.mecze, "b": b.bramki[0] / b.mecze, "m": 2}, {"n": "Gole stracone na mecz", "a": a.bramki[1] / a.mecze, "b": b.bramki[1] / b.mecze, "m": 2}] %}
+  {% if a.xg[0] and b.xg[0] %}{% set w = w + [{"n": "xG na mecz", "a": a.xg[0] / a.mecze, "b": b.xg[0] / b.mecze, "m": 2}, {"n": "xG rywali na mecz", "a": a.xg[1] / a.mecze, "b": b.xg[1] / b.mecze, "m": 2}] %}{% endif %}
+  {{ m.lustro(w) }}
+  {% if a.trend|length > 2 and b.trend|length > 2 %}{% set n = [a.trend|length, b.trend|length]|min %}{% set et = [] %}{% for i in range(n) %}{% set _ = et.append("mecz " ~ (i + 5)) %}{% endfor %}
+  {{ m.wykres({"typ": "trend", "tytul": "Bilans xG, średnia z 5 meczów", "opis": "Powyżej zera drużyna tworzy więcej, niż oddaje.", "dane": {"etykiety": et, "serie": [{"n": a.n, "w": a.trend[:n]}, {"n": b.n, "w": b.trend[:n]}]}}, "trend") }}{% endif %}
+</section>
+<section class="br-sekcja">
+  <h2>Gdzie skończą sezon</h2>
+  {{ m.wykres({"typ": "miejsca", "tytul": "La Liga: szansa na każde miejsce", "opis": "4000 symulacji pozostałych meczów. Przy równej liczbie punktów decyduje bilans bramek, a nie mecze bezpośrednie jak w prawdziwej tabeli.", "dane": {"druzyny": [{"n": a.n, "miejsca": a.sezon.miejsca}, {"n": b.n, "miejsca": b.sezon.miejsca}]}}, "miejsca") }}
+  <div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Prognoza</th><th scope="col">{{ a.n }}</th><th scope="col">{{ b.n }}</th></tr></thead><tbody>
+  <tr><th scope="row">La Liga: punkty na koniec</th>{% for x in [a, b] %}<td><span class="l">{{ x.sezon.pkt|l(0) }}</span> (zwykle {{ x.sezon.zakres[0] }}–{{ x.sezon.zakres[1] }})</td>{% endfor %}</tr>
+  {% if a.lm and b.lm %}<tr><th scope="row">Liga Mistrzów: miejsce teraz</th>{% for x in [a, b] %}<td>{{ x.lm.miejsce }}. po {{ x.lm.mecze }} meczach</td>{% endfor %}</tr>
+  <tr><th scope="row">Najczęstsze miejsce po fazie ligowej</th>{% for x in [a, b] %}<td>{{ x.lm.naj }}.</td>{% endfor %}</tr>
+  <tr><th scope="row">Pierwsza ósemka, od razu 1/8 finału</th>{% for x in [a, b] %}<td class="l">{{ (100 * x.lm.top8)|l(0) }}%</td>{% endfor %}</tr>
+  <tr><th scope="row">Pierwsza 24, co najmniej baraże</th>{% for x in [a, b] %}<td class="l">{{ (100 * x.lm.top24)|l(0) }}%</td>{% endfor %}</tr>{% endif %}
+  </tbody></table></div>
+</section>
+<section class="br-sekcja">
+  <h2>Kluczowi piłkarze</h2>
+  <div class="dwie-kol">{% for x in [a, b] %}<div><h3>{{ x.n }}</h3>{% for z in x.kluczowi %}<div class="kluczowy">{{ koszulka(x.n, z.n, z.nr) }}<div><b>{{ z.n }}</b>{% for f in z.fakty %}<span>{{ f }}</span>{% endfor %}</div></div>{% endfor %}</div>{% endfor %}</div>
+</section>
+{% if d.pojedynki %}
+<section class="br-sekcja">
+  <h2>Pojedynki</h2>
+  <p class="opis">Liczby na 90 minut w La Liga. Dłuższy pasek oznacza więcej.</p>
+  {% for p in d.pojedynki %}
+  <div class="duel"><div class="duel-kto"><div>{{ koszulka(a.n, p.a.n, p.a.nr) }}<b>{{ p.a.n }}</b><span>{{ p.a.min }} min</span></div><div class="duel-wynik"><span>{{ p.rola }}</span><span class="l">{{ p.wynik[0] }}:{{ p.wynik[1] }}</span></div><div>{{ koszulka(b.n, p.b.n, p.b.nr) }}<b>{{ p.b.n }}</b><span>{{ p.b.min }} min</span></div></div>{{ m.lustro(p.wiersze) }}</div>
+  {% endfor %}
+</section>
+{% endif %}
+<section class="br-sekcja">
+  <h2>Ostatni mecz</h2>
+  <div class="dwie-kol">{% for x in [a, b] if x.ostatni %}{% set o = x.ostatni %}<div>
+    <div class="tablica-wynik maly"><div>{{ odznaka(o.dom) }}<b>{{ o.dom }}</b></div>{{ tablica(o.gole[0], o.gole[1]) }}<div>{{ odznaka(o.gosc) }}<b>{{ o.gosc }}</b></div></div>
+    <p class="xg-wiersz"><span class="l">{{ o.xg[0]|l }}</span> xG <span class="l">{{ o.xg[1]|l }}</span></p>
+    <p class="opis">{{ o.liga }}, {{ o.data|data_pl }}</p>
+    {% for c in o.przyczyny %}<h3>{{ c.tytul }}</h3><p>{{ c.fakt }}</p>{% endfor %}
+    {% if o.opis_goli %}<details><summary>Jak padły gole</summary><ul>{% for g in o.opis_goli %}<li>{{ g }}</li>{% endfor %}</ul></details>{% endif %}
+  </div>{% endfor %}</div>
+</section>
+<section class="br-sekcja">
+  <h2>Na czym stoją wyniki</h2>
+  <div class="dwie-kol">{% for x in [a, b] %}<div><h3>{{ x.n }}</h3>{% for c in x.filary %}<h4>{{ c.tytul }}</h4><p>{{ c.fakt }}</p><p class="rada"><b>Grasz przeciwko nim:</b> {{ c.strata }} <a href="trening.html#{{ c.cwiczenie }}">Ćwiczenie</a></p>{% endfor %}</div>{% endfor %}</div>
+</section>
+{% set c = d.clasico %}
+<section class="br-sekcja">
+  <h2>El Clásico</h2>
+  {% if c.nastepny %}<p class="lead">Następny mecz: {{ c.nastepny.dom }} – {{ c.nastepny.gosc }}, {{ c.nastepny.data|data_pl }}. Model daje {{ (100 * c.nastepny.szanse[0])|l(0) }}% na wygraną gospodarzy, {{ (100 * c.nastepny.szanse[1])|l(0) }}% na remis i {{ (100 * c.nastepny.szanse[2])|l(0) }}% na wygraną gości.</p>{% endif %}
+  {% if c.mecze %}<p>Bilans {{ c.mecze|length }} spotkań od 2017 roku: wygrane Barcelony {{ c.bilans.wygrane[0] }}, remisy {{ c.bilans.remisy }}, wygrane Realu {{ c.bilans.wygrane[1] }}. Bramki {{ c.bilans.gole[0] }}:{{ c.bilans.gole[1] }}.</p>
+  {{ m.wykres({"typ": "clasico", "tytul": "Bramki w El Clásico od 2017 roku", "opis": "W górę różnica na korzyść Barcelony, w dół Realu. Kreska pokazuje, jaką różnicę zapowiadało xG (tylko archiwum).", "dane": {"mecze": c.mecze}}, "clasico") }}{% endif %}
+</section>
+<p class="uwaga">Stan na {{ d.data|data_pl }}. Mecze ligowe z archiwum Understat (xGTables), bieżący sezon z BSD.</p>
+{% endif %}
+{% endblock %}

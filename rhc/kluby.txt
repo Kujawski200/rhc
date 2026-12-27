@@ -1,0 +1,153 @@
+# nazwa | skrót | wzór | kolory | inne nazwy w źródłach
+# wzory: gladki pasy obrecze polowa szarfa krzyz pas rekawy
+Arsenal|ARS|rekawy|#E3202B,#FFFFFF|arsenal fc
+Aston Villa|AVL|rekawy|#7A1F3D,#9CCBEA|
+Bournemouth|BOU|pasy|#D71920,#111111|afc bournemouth
+Brentford|BRE|pasy|#E30613,#FFFFFF|brentford fc
+Brighton|BHA|pasy|#1C63C8,#FFFFFF|brighton hove albion,brighton and hove albion
+Burnley|BUR|rekawy|#7B2140,#99D6EA|
+Chelsea|CHE|gladki|#1D4ED8,#FFFFFF|chelsea fc
+Coventry|COV|gladki|#6CB4EE,#FFFFFF|coventry city
+Crystal Palace|CRY|pasy|#1B458F,#C4122E|
+Everton|EVE|gladki|#1F4DB0,#FFFFFF|
+Fulham|FUL|gladki|#F2F2F2,#111111|
+Hull|HUL|pasy|#F5A12D,#111111|hull city
+Ipswich|IPS|rekawy|#2B5CC4,#FFFFFF|ipswich town
+Leeds|LEE|gladki|#F4F4F4,#1D428A|leeds united
+Leicester|LEI|gladki|#1F55C4,#FDBE11|leicester city
+Liverpool|LIV|gladki|#C8102E,#F6EB61|liverpool fc
+Luton|LUT|gladki|#F78F1E,#FFFFFF|luton town
+Man City|MCI|gladki|#6CABDD,#FFFFFF|manchester city
+Man United|MUN|gladki|#DA1F26,#FBE122|manchester united,manchester utd,man utd
+Middlesbrough|MID|pas|#E11B22,#FFFFFF|
+Millwall|MLW|gladki|#1B3F8B,#FFFFFF|
+Newcastle|NEW|pasy|#F2F2F2,#1A1A1A|newcastle united,newcastle utd
+Norwich|NOR|gladki|#FFF200,#00A650|norwich city
+Nottingham Forest|NFO|gladki|#E0151B,#FFFFFF|nott m forest,nott ham forest,nottm forest,nottingham
+Sheffield United|SHU|pasy|#EE2737,#FFFFFF|sheffield utd
+Southampton|SOU|pasy|#D71920,#FFFFFF|
+Stoke|STK|pasy|#E03A3E,#FFFFFF|stoke city
+Swansea|SWA|gladki|#F4F4F4,#1A1A1A|swansea city
+Sunderland|SUN|pasy|#EB172B,#FFFFFF|sunderland afc
+Tottenham|TOT|gladki|#F4F4F4,#1B2A57|tottenham hotspur,spurs
+Watford|WAT|pasy|#FBEE23,#1A1A1A|
+West Brom|WBA|pasy|#22357A,#FFFFFF|west bromwich albion
+West Ham|WHU|rekawy|#7A263A,#5BB5E8|west ham united
+Wolves|WOL|gladki|#FDB913,#231F20|wolverhampton wanderers,wolverhampton
+Barcelona|BAR|pasy|#1E4FA3,#B3194A|fc barcelona,barca
+Real Madryt|RMA|gladki|#F6F6F6,#C9A227|real madrid,real madrid cf
+Atlético Madryt|ATM|pasy|#D3202F,#FFFFFF|atletico madrid,ath madrid,atletico de madrid,club atletico de madrid
+Athletic Bilbao|ATH|pasy|#EE2523,#FFFFFF|athletic club,ath bilbao,athletic
+Real Sociedad|RSO|pasy|#2360B8,#FFFFFF|sociedad
+Villarreal|VIL|gladki|#FFE667,#1C4C9C|villarreal cf
+Betis|BET|pasy|#17A65A,#FFFFFF|real betis,real betis balompie
+Sevilla|SEV|gladki|#F4F4F4,#D8242F|sevilla fc
+Valencia|VAL|gladki|#F4F4F4,#F18E1C|valencia cf
+Celta Vigo|CEL|gladki|#8AC3EE,#E5254E|celta,rc celta,celta de vigo,rc celta de vigo
+Getafe|GET|gladki|#1F55B5,#FFFFFF|getafe cf
+Osasuna|OSA|gladki|#D91A21,#1D2F66|ca osasuna
+Girona|GIR|pasy|#CD2534,#FFFFFF|girona fc
+Mallorca|MLL|gladki|#E20613,#111111|rcd mallorca
+Rayo Vallecano|RAY|szarfa|#F4F4F4,#E53027|vallecano
+Alavés|ALA|pasy|#2458B5,#FFFFFF|deportivo alaves
+Espanyol|ESP|pasy|#2A7DE1,#FFFFFF|rcd espanyol,espanol
+Levante|LEV|pasy|#1F4E9E,#C21F3A|levante ud
+Elche|ELC|pas|#F4F4F4,#13823B|elche cf
+Real Oviedo|OVI|gladki|#2348A8,#FFFFFF|oviedo
+Valladolid|VLD|pasy|#7A2B90,#FFFFFF|real valladolid
+Leganés|LGN|pasy|#F4F4F4,#1F5FB4|cd leganes
+Las Palmas|LPA|gladki|#FFE400,#1B5FAA|ud las palmas
+Granada|GRA|obrecze|#C8202F,#FFFFFF|granada cf
+Cádiz|CAD|gladki|#FDE607,#1B4A9C|cadiz cf
+Almería|ALM|pasy|#E3202B,#FFFFFF|ud almeria
+Racing Santander|RAC|gladki|#F4F4F4,#168A48|racing de santander,santander,real racing club,racing club
+Deportivo La Coruña|DEP|pasy|#2E6BC6,#FFFFFF|deportivo la coruna,la coruna,rc deportivo,rc deportivo la coruna,deportivo de a coruna,rc deportivo de a coruna
+Málaga|MGA|pasy|#5AA3DC,#FFFFFF|malaga cf
+Sporting Gijón|SPG|pasy|#E3202B,#FFFFFF|sporting gijon,sp gijon
+Eibar|EIB|pasy|#8C2648,#2758A8|sd eibar
+Huesca|HUE|pasy|#1F4FA0,#B3223C|sd huesca
+Inter|INT|pasy|#1C6DD0,#151515|inter milan,internazionale,inter milano,fc internazionale milano
+Milan|MIL|pasy|#E32636,#151515|ac milan
+Juventus|JUV|pasy|#F2F2F2,#151515|juventus fc
+Napoli|NAP|gladki|#23A0DE,#FFFFFF|ssc napoli
+Roma|ROM|gladki|#9B2335,#F0BC42|as roma
+Lazio|LAZ|gladki|#8FD0F2,#FFFFFF|ss lazio
+Atalanta|ATA|pasy|#2A6BC0,#151515|atalanta bc
+Fiorentina|FIO|gladki|#6A3FA0,#FFFFFF|acf fiorentina
+Bologna|BOL|pasy|#C8202F,#1F3C7B|bologna fc 1909,bologna fc
+Torino|TOR|gladki|#8C2A3C,#FFFFFF|torino fc
+Udinese|UDI|pasy|#F2F2F2,#1A1A1A|udinese calcio
+Genoa|GEN|polowa|#C4213C,#1C2F55|genoa cfc
+Sassuolo|SAS|pasy|#1FA35B,#1A1A1A|us sassuolo
+Cagliari|CAG|polowa|#B3203A,#1F3563|cagliari calcio
+Verona|VER|gladki|#264BA0,#FFE000|hellas verona
+Lecce|LEC|pasy|#FFE100,#D9232E|us lecce
+Parma|PAR|krzyz|#F4F4F4,#1A1A1A|parma calcio 1913,parma calcio
+Como|COM|gladki|#2B62C4,#FFFFFF|como 1907
+Cremonese|CRE|pasy|#D6212E,#A7A9AC|us cremonese
+Pisa|PIS|pasy|#2A4FA8,#151515|pisa sc,ac pisa 1909
+Empoli|EMP|gladki|#1F62B8,#FFFFFF|empoli fc
+Monza|MON|gladki|#E2202C,#FFFFFF|ac monza
+Venezia|VEN|gladki|#E77A2B,#1C6B45|venezia fc
+Frosinone|FRO|gladki|#FFE100,#1F4FA0|frosinone calcio
+Salernitana|SAL|gladki|#8B2B3A,#FFFFFF|us salernitana
+Spezia|SPE|gladki|#F2F2F2,#1A1A1A|spezia calcio
+Sampdoria|SAM|pas|#2C6CC2,#FFFFFF|uc sampdoria
+Palermo|PAL|gladki|#F09CB5,#1A1A1A|palermo fc
+Bayern|FCB|gladki|#DC1532,#FFFFFF|bayern munich,fc bayern munchen,bayern munchen,fc bayern munich
+Borussia Dortmund|BVB|gladki|#FDE100,#1A1A1A|dortmund
+Bayer Leverkusen|B04|gladki|#E32219,#1A1A1A|leverkusen,bayer 04 leverkusen
+RB Lipsk|RBL|gladki|#F4F4F4,#DD1740|rb leipzig,leipzig,rasenballsport leipzig
+Eintracht Frankfurt|SGE|pasy|#E1000F,#1A1A1A|frankfurt
+VfB Stuttgart|VFB|pas|#F4F4F4,#E32219|stuttgart
+Hoffenheim|TSG|gladki|#2166BD,#FFFFFF|tsg hoffenheim,1899 hoffenheim
+Freiburg|SCF|gladki|#E2001A,#1A1A1A|sc freiburg
+PSG|PSG|pas|#1D3F77,#DA291C|paris saint germain,paris saint germain fc,paris sg
+Marseille|OM|gladki|#F4F4F4,#35ADE0|olympique de marseille,olympique marseille
+Lyon|OL|pas|#F4F4F4,#D8242F|olympique lyonnais,olympique lyon
+Lille|LIL|gladki|#E01E33,#22336B|losc lille,losc
+Monaco|ASM|polowa|#E3202B,#FFFFFF|as monaco
+Lens|RCL|pasy|#F6D41C,#E3202B|rc lens
+Nice|NIC|pasy|#E3202B,#1A1A1A|ogc nice
+Benfica|SLB|gladki|#E32526,#FFFFFF|sl benfica
+Porto|FCP|pasy|#1F6FC0,#FFFFFF|fc porto
+Sporting|SCP|obrecze|#138A53,#FFFFFF|sporting cp,sporting lisbon,sporting clube de portugal
+Braga|BRG|rekawy|#D9202E,#FFFFFF|sc braga,sporting braga
+Ajax|AJA|pas|#F4F4F4,#D2122E|afc ajax
+PSV|PSV|pasy|#ED1C24,#FFFFFF|psv eindhoven
+Feyenoord|FEY|polowa|#E3202B,#FFFFFF|feyenoord rotterdam
+Club Brugge|CLB|pasy|#1F7AC4,#151515|club brugge kv
+Union SG|USG|gladki|#FFE000,#1F4E9E|union saint gilloise,royale union saint gilloise,union st gilloise
+Celtic|CLT|obrecze|#18A050,#FFFFFF|celtic fc
+Rangers|RAN|gladki|#1B52C0,#FFFFFF|rangers fc
+Galatasaray|GAL|polowa|#C01F33,#FDB912|galatasaray sk
+Fenerbahçe|FEN|pasy|#FFED00,#1B3A78|fenerbahce sk
+Szachtar Donieck|SHK|pasy|#F58220,#1A1A1A|shakhtar donetsk,shakhtar
+Slavia Praga|SLP|polowa|#E3202B,#FFFFFF|slavia prague,sk slavia praha,slavia praha
+Sparta Praga|SPP|gladki|#9E1B32,#F8D648|sparta prague,sparta praha
+Olympiakos|OLY|pasy|#E3202B,#FFFFFF|olympiacos,olympiacos fc
+PAOK|PAO|pasy|#F2F2F2,#1A1A1A|paok saloniki
+FC Kopenhaga|FCK|gladki|#F4F4F4,#1F4FA0|fc copenhagen,copenhagen,fc kobenhavn
+Bodø/Glimt|BOD|gladki|#FFE100,#1A1A1A|bodo glimt,fk bodo glimt
+Karabach|QAR|gladki|#5B6770,#FFFFFF|qarabag,qarabag fk,qarabag agdam
+Pafos|PAF|gladki|#2A62BC,#FFFFFF|pafos fc
+Kajrat|KAI|pasy|#FFE100,#1A1A1A|kairat almaty,fc kairat,kairat
+Crvena zvezda|CZV|pasy|#E3202B,#FFFFFF|red star belgrade,fk crvena zvezda,red star
+Dinamo Zagrzeb|DZG|gladki|#2050B0,#FFFFFF|dinamo zagreb,gnk dinamo zagreb
+Red Bull Salzburg|RBS|gladki|#F4F4F4,#D8202C|rb salzburg,salzburg,fc salzburg
+Sturm Graz|STU|gladki|#1A1A1A,#F4F4F4|sk sturm graz
+Young Boys|YB|gladki|#FFE100,#1A1A1A|bsc young boys
+Basel|BAS|polowa|#D8202C,#1F4FA0|fc basel,fc basel 1893
+Legia Warszawa|LEG|gladki|#F4F4F4,#13823B|legia warsaw,legia
+Lech Poznań|LPO|gladki|#2458B5,#FFFFFF|lech poznan
+Raków Częstochowa|RAK|gladki|#D8202C,#2458B5|rakow czestochowa,rakow
+Jagiellonia|JAG|pasy|#FFE100,#D8202C|jagiellonia bialystok
+AEK Ateny|AEK|gladki|#FFE100,#1A1A1A|aek athens,aek athens fc
+LASK|LSK|pasy|#F2F2F2,#1A1A1A|lask linz
+Viking|VIK|gladki|#1F2A5B,#FFFFFF|viking fk
+Slovan Bratysława|SLO|gladki|#7FB6E6,#FFFFFF|sk slovan bratislava,slovan bratislava
+Sabah|SAB|gladki|#2A8FD0,#FFFFFF|sabah fk
+Midtjylland|FCM|gladki|#1A1A1A,#E3202B|fc midtjylland
+Hearts|HMF|gladki|#7A1F3D,#FFFFFF|heart of midlothian
+Genk|GNK|gladki|#1F55B5,#FFFFFF|krc genk
+Beşiktaş|BJK|pasy|#F2F2F2,#1A1A1A|besiktas jk

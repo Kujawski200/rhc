@@ -1,0 +1,46 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}{{ p.tytul }}{% endblock %}
+{% block opis %}{{ p.lead }}{% endblock %}
+{% block tresc %}
+<article class="post">
+  <header class="post-gora">
+    {% if p.mecz %}
+    <div class="tablica-wynik"><div>{{ odznaka(p.mecz.dom) }}<b>{{ p.mecz.dom }}</b></div>{{ tablica(p.mecz.gole[0], p.mecz.gole[1]) }}<div>{{ odznaka(p.mecz.gosc) }}<b>{{ p.mecz.gosc }}</b></div></div>
+    {% elif p.zawodnik %}
+    <div class="post-znak">{{ koszulka(p.zawodnik.druzyna, p.zawodnik.nazwisko, p.zawodnik.nr) }}{{ napis(p.zawodnik.nazwisko) }}</div>
+    {% else %}
+    <div class="post-znak">{{ odznaka(p.druzyny[0]) }}</div>
+    {% endif %}
+    <h1>{{ p.tytul }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <p class="meta"><time datetime="{{ p.data }}">{{ p.data|data_pl }}</time>{% for t in p.tagi %}<a href="../analizy.html#{{ t|slug }}">{{ t }}</a>{% endfor %}</p>
+  </header>
+  <div class="tekst">
+  {% for b in p.bloki %}
+    {% if b.rodzaj == "naglowek" %}<h2>{{ b.tekst }}</h2>
+    {% elif b.rodzaj == "tekst" %}<p class="akapit {{ b.etykieta }}"><span class="etykieta">{{ {"fakt": "Fakt", "hipoteza": "Hipoteza", "kontekst": "Kontekst"}[b.etykieta] }}</span><span>{{ b.tekst }}</span></p>
+    {% elif b.rodzaj == "przyczyny" %}<ol class="przyczyny">{% set mx = b.pozycje|map(attribute="sila")|max %}{% for c in b.pozycje %}<li><h3>{{ c.tytul }}</h3><span class="waga" style="--w:{{ (100 * c.sila / mx)|round }}%" title="Waga przyczyny"></span><p>{{ c.fakt }}</p></li>{% endfor %}</ol>
+    {% elif b.rodzaj == "wykres" %}{{ m.wykres(b, "w" ~ loop.index) }}
+    {% elif b.rodzaj == "linki" %}<div class="akapit kontekst"><span class="etykieta">Kontekst</span><div><p>{{ b.tekst }}</p><ul>{% for n in b.pozycje %}<li><a href="{{ n.url }}" rel="noopener">{{ n.tytul }}</a> <span class="zrodlo">{{ n.zrodlo }}</span></li>{% endfor %}</ul></div></div>
+    {% endif %}
+  {% endfor %}
+  </div>
+  {{ m.trener(p, "../") }}
+  <section class="inzynier">
+    <h2>Laboratorium danych</h2>
+    <p class="wstep">Zadania Football Data Engineera, które program wykonał przy tej analizie.</p>
+    <h3>Cechy dodane do bazy</h3>
+    <dl class="cechy">{% for c in p.inzynier.cechy %}<div><dt>{{ c.n }}</dt><dd class="l">{{ c.w }}</dd><dd>{{ c.po }}</dd></div>{% endfor %}</dl>
+    <h3>{{ p.inzynier.pytanie }}</h3>
+    <div class="przewijaj"><table class="dane"><thead><tr>{% for k in p.inzynier.kolumny %}<th scope="col">{{ k|replace("_", " ") }}</th>{% endfor %}</tr></thead><tbody>{% for w in p.inzynier.wiersze %}<tr>{% for x in w %}{% if loop.first %}<th scope="row">{{ x }}</th>{% else %}<td class="l">{{ x if x is not none else "–" }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <p>{{ p.inzynier.odczyt }}</p>
+    <details><summary>Zapytanie SQL, które to policzyło</summary><pre><code>{{ p.inzynier.sql }}</code></pre></details>
+    <h3>Pułapki w danych</h3>
+    <ul>{% for c in p.inzynier.pulapki %}<li>{{ c }}</li>{% endfor %}</ul>
+  </section>
+  <section class="zrodla"><h2>Źródła</h2><ul>{% for z in p.zrodla %}<li><a href="{{ z.url }}" rel="noopener">{{ z.nazwa }}</a></li>{% endfor %}</ul>
+  <p>{% if p.redakcja == "Gemini" %}Liczby i wnioski wyliczył program, styl zdań poprawił model Gemini.{% else %}Liczby, wnioski i zdania ułożył program na podstawie reguł.{% endif %}</p></section>
+  {% if nastepny %}<p class="dalej">Czytaj dalej: <a href="{{ nastepny.id }}.html">{{ nastepny.tytul }}</a></p>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "baza.html" %}
+{% block tytul %}Metodologia i ograniczenia danych{% endblock %}
+{% block tresc %}
+<article class="metodologia">
+<h1>Metodologia i ograniczenia danych</h1>
+<p class="lead">Co liczymy, skąd to bierzemy i czego z tych danych nie da się powiedzieć.</p>
+
+<h2>Skąd są dane</h2>
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Źródło</th><th scope="col">Co daje</th><th scope="col">Ograniczenie</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://sports.bzzoiro.com/">Bzzoiro Sports Data</a></th><td>Bieżący sezon: strzały z xG i współrzędnymi, składy, zmiany, kartki, tabele</td><td>Dane zbierane z wielu miejsc, dostawca nie ujawnia ich pochodzenia. Część xG to szacunek.</td></tr>
+<tr><th scope="row"><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a></th><td>Niezależna kontrola wyników lig krajowych</td><td>Bez Ligi Mistrzów</td></tr>
+<tr><th scope="row"><a href="https://www.xgtables.io/understat-archive/">Understat przez xGTables</a></th><td>Historia lig krajowych 2017/18–2025/26</td><td>Inny model xG niż w bieżącym sezonie. Bez Ligi Mistrzów.</td></tr>
+<tr><th scope="row">BBC Sport, The Guardian</th><td>Tytuły artykułów z odnośnikami</td><td>Tylko tło, nie dowód</td></tr>
+</tbody></table></div>
+
+<h2>Anomaly Score</h2>
+<p>Ocena od 0 do 100 łączy pięć składników. Wagi są umowne i można je zmienić w jednym pliku ustawień.</p>
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Składnik</th><th scope="col">Waga</th><th scope="col">Jak liczymy</th></tr></thead><tbody>
+<tr><th scope="row">Mało prawdopodobny wynik</th><td class="l">{{ (100 * wagi.nieprawdopodobny_wynik)|l(0) }}%</td><td>Każdy strzał to los o szansie równej xG. Liczymy, jak rzadko takie strzały dają wynik równie odległy od oczekiwań.</td></tr>
+<tr><th scope="row">Zaskoczenie</th><td class="l">{{ (100 * wagi.zaskoczenie)|l(0) }}%</td><td>Szansa na rozstrzygnięcie przed meczem, z rozkładu Poissona i siły drużyn w tabeli xG. Oceniany mecz odejmujemy.</td></tr>
+<tr><th scope="row">Przewaga bez wygranej</th><td class="l">{{ (100 * wagi.przewaga_bez_wygranej)|l(0) }}%</td><td>Udział xG drużyny, która była lepsza, ale nie wygrała.</td></tr>
+<tr><th scope="row">Zwrot po 70. minucie</th><td class="l">{{ (100 * wagi.koncowka)|l(0) }}%</td><td>Punkty stracone między 70. minutą a końcem.</td></tr>
+<tr><th scope="row">Czerwona kartka</th><td class="l">{{ (100 * wagi.czerwona_kartka)|l(0) }}%</td><td>Bilans bramek osłabionej drużyny po pierwszej czerwonej kartce.</td></tr>
+</tbody></table></div>
+
+<p>Jak czytać wynik: w teście na 200 meczach Premier League i La Liga z sezonu 2015/16 (dane <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a>) połowa meczów nie przekroczyła 11 punktów, a co dziesiąty miał ponad 27. Najwyżej, z oceną 53, wypadło Arsenal – West Ham 0:2.</p>
+
+<h2>Dlaczego mecz tak się potoczył</h2>
+<p>Program sprawdza kilkanaście możliwych przyczyn i podaje siłę każdej w bramkach: bramkarz, precyzja strzałów, błędy, zmiany, stałe fragmenty, kontrataki, budowanie akcji, przewaga terytorialna, pressing, gra w powietrzu, czerwona kartka i punkt zwrotny. Zostają cztery najsilniejsze. Przyczyny zgodne z wynikiem ważą więcej.</p>
+<p>Gole każdej drużyny rozkładamy dokładnie: jakość pozycji (xG), precyzja uderzenia (wartość strzału po oddaniu minus xG), bramkarz rywala (gole minus wartość strzałów celnych) i samobóje. Punkt zwrotny to chwila, po której w ciągu 15 minut najmocniej zmienia się i przewaga, i xG.</p>
+<p>Pressing opisuje przybliżone PPDA: podania rywala podzielone przez odbiory, przechwyty i faule na całym boisku. Oryginalne PPDA liczy tylko część boiska, więc naszych liczb nie należy porównywać z innymi serwisami.</p>
+
+<h2>Power i prognoza sezonu</h2>
+<p>Power ma skalę 0–100, gdzie 50 to średnia ligi. Atak i obrona (xG na mecz) ważą po 35%, forma z pięciu meczów 20%, punkty 10%. Prognoza rozgrywa pozostałe mecze 4000 razy z rozkładu Poissona. Siła drużyn to w 70% xG i w 30% gole. Przy równej liczbie punktów decyduje bilans bramek, co upraszcza przepisy lig.</p>
+
+<h2>Drużyna tygodnia</h2>
+<p>Bierzemy średnią dwóch ocen meczowych ze źródła, od 60 minut gry. Program porównuje sześć ustawień i wybiera to, w którym suma ocen jest najwyższa. Źródło dzieli zawodników tylko na bramkarzy, obrońców, pomocników i napastników, dlatego jedenastka nie rozróżnia na przykład stopera i bocznego obrońcy.</p>
+
+<h2>Przykłady przy ćwiczeniach</h2>
+<p>Program czyta zapis akcji bramkowych i szuka w nim wzorca ćwiczenia, na przykład podania cofniętego spod linii końcowej. Źródło podaje najwyżej kilka ostatnich zagrań, więc początek dłuższych akcji jest ucięty.</p>
+
+<h2>Wpływ zawodnika</h2>
+<p>Porównujemy bilans xG drużyny z zawodnikiem na boisku i bez niego. Pomijamy rzuty karne i minuty po czerwonej kartce. Potrzeba co najmniej {{ ust.kontrola.min_minut_na_boisku }} minut na boisku i {{ ust.kontrola.min_minut_poza_boiskiem }} poza nim. Przedział 90% powstaje przez wielokrotne losowanie całych meczów.</p>
+<p>To zależność, nie przyczyna. Zawodnik opuszcza mecze z powodu kontuzji, rotacji albo klasy rywala, a wtedy zmienia się też reszta składu.</p>
+
+<h2>Fakt, hipoteza, kontekst</h2>
+<div class="tekst">
+<p class="akapit fakt"><span class="etykieta">Fakt</span><span>Liczba policzona z danych. Ciągła linia.</span></p>
+<p class="akapit hipoteza"><span class="etykieta">Hipoteza</span><span>Możliwe wyjaśnienie, zawsze w trybie przypuszczającym. Przerywana linia.</span></p>
+<p class="akapit kontekst"><span class="etykieta">Kontekst</span><span>Informacja spoza boiska, na przykład lista nieobecnych. Kropkowana linia.</span></p>
+</div>
+<p>Zdania układa program. Jeśli włączony jest Gemini, poprawia tylko styl. Każde zdanie, które zmienia liczbę, dodaje nazwisko albo zamienia hipotezę w pewnik, program odrzuca.</p>
+
+<h2>Czego tu nie ma</h2>
+<ul>
+<li>Field Tilt, dokładnego PPDA i sieci podań. Potrzebują wszystkich podań meczu ze współrzędnymi, a darmowe źródło ich nie daje.</li>
+<li>Ustawienia i ruchu bez piłki. Do tego potrzebne są dane śledzenia albo wideo.</li>
+<li>Bezpośrednich porównań xG między sezonem bieżącym a archiwum, bo to dwa różne modele.</li>
+</ul>
+
+<h2>Co chroni stronę przed błędami</h2>
+<ul>
+<li>Każdy mecz przechodzi kontrolę: liczba goli musi zgadzać się z wynikiem, xG musi być w realnym zakresie, a strzały muszą mieć współrzędne.</li>
+<li>Jeśli dwa źródła podają różny wynik, mecz odpada.</li>
+<li>Jeśli mniej niż {{ (100 * ust.kontrola.min_kompletnosc)|l(0) }}% meczów kolejki ma pełne dane, dana liga czeka na następne uruchomienie.</li>
+<li>Nowa strona zastępuje starą dopiero wtedy, gdy zbuduje się w całości i wszystkie odnośniki działają.</li>
+</ul>
+
+<h2>Prawa</h2>
+<p>Licencja BSD pozwala pokazywać dane na własnej stronie, ale nie pozwala udostępniać surowego zbioru. Dlatego baza zostaje na komputerze autora, a publiczne są tylko analizy. Nie używamy herbów, zdjęć ani podobizn.</p>
+</article>
+{% endblock %}

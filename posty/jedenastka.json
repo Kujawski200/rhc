@@ -1,0 +1,316 @@
+{
+ "tygodnie": [
+  {
+   "id": "2026-12-27",
+   "od": "2026-12-20",
+   "do": "2026-12-27",
+   "mecze": 19,
+   "formacja": "3-4-3",
+   "srednia": 8.55,
+   "linie": [
+    [
+     {
+      "n": "Lucas Perri",
+      "nr": 20,
+      "klub": "Torino",
+      "ocena": 8.4,
+      "poz": "G",
+      "mecz": "Torino – Cagliari 1:0",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "5 obron",
+       "0,78 gola uratowane"
+      ],
+      "x": 13.8,
+      "y": 50.1,
+      "id": 362
+     }
+    ],
+    [
+     {
+      "n": "Christian Kabasele",
+      "nr": 27,
+      "klub": "Udinese",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Genoa – Udinese 0:2",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "15 wybić",
+       "7 wygranych pojedynków"
+      ],
+      "x": 25.6,
+      "y": 47.4,
+      "id": 2564
+     },
+     {
+      "n": "Abdoul Ouattara",
+      "nr": 42,
+      "klub": "Ipswich",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Ipswich – Brentford 0:0",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "7 odbiorów i przechwytów",
+       "7 wygranych pojedynków"
+      ],
+      "x": 35.3,
+      "y": 17.6,
+      "id": 4004
+     },
+     {
+      "n": "Marcos Llorente",
+      "nr": 14,
+      "klub": "Atlético Madryt",
+      "ocena": 8.55,
+      "poz": "D",
+      "mecz": "Celta Vigo – Atlético Madryt 0:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "69 podań"
+      ],
+      "x": 45.2,
+      "y": 16.5,
+      "id": 3832
+     }
+    ],
+    [
+     {
+      "n": "Noah Sadiki",
+      "nr": 27,
+      "klub": "Sunderland",
+      "ocena": 8.65,
+      "poz": "M",
+      "mecz": "Everton – Sunderland 0:2",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "4 odbiory i przechwyty"
+      ],
+      "x": 48.2,
+      "y": 73.4,
+      "id": 349
+     },
+     {
+      "n": "Jude Bellingham",
+      "nr": 5,
+      "klub": "Real Madryt",
+      "ocena": 8.4,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 88,
+      "za": [
+       "1 gol",
+       "2 kluczowe podania",
+       "3 udane dryblingi"
+      ],
+      "x": 56.9,
+      "y": 59.6,
+      "id": 592
+     },
+     {
+      "n": "Jack Hinshelwood",
+      "nr": 8,
+      "klub": "Brighton",
+      "ocena": 8.35,
+      "poz": "M",
+      "mecz": "Fulham – Brighton 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "2 gole"
+      ],
+      "x": 56.2,
+      "y": 38.6,
+      "id": 493
+     },
+     {
+      "n": "Arda Güler",
+      "nr": 15,
+      "klub": "Real Madryt",
+      "ocena": 9.05,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 81,
+      "za": [
+       "1 asysta",
+       "4 kluczowe podania",
+       "8 odzyskanych piłek"
+      ],
+      "x": 52.0,
+      "y": 33.0,
+      "id": 597
+     }
+    ],
+    [
+     {
+      "n": "João Pedro",
+      "nr": 9,
+      "klub": "Chelsea",
+      "ocena": 9.5,
+      "poz": "F",
+      "mecz": "Coventry – Chelsea 1:3",
+      "liga": "Premier League",
+      "min": 66,
+      "za": [
+       "3 gole"
+      ],
+      "x": 63.2,
+      "y": 57.5,
+      "id": 390
+     },
+     {
+      "n": "Adrián Niño",
+      "nr": 21,
+      "klub": "Málaga",
+      "ocena": 8.65,
+      "poz": "F",
+      "mecz": "Rayo Vallecano – Málaga 3:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "3 udane dryblingi"
+      ],
+      "x": 68.6,
+      "y": 55.1,
+      "id": 28408
+     },
+     {
+      "n": "Rio Ngumoha",
+      "nr": 73,
+      "klub": "Liverpool",
+      "ocena": 8.85,
+      "poz": "F",
+      "mecz": "Hull – Liverpool 1:1",
+      "liga": "Premier League",
+      "min": 82,
+      "za": [
+       "7 udanych dryblingów",
+       "3 kluczowe podania",
+       "8 wygranych pojedynków"
+      ],
+      "x": 71.5,
+      "y": 21.1,
+      "id": 341
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Nicolò Cambiaghi",
+     "nr": 28,
+     "klub": "Bologna",
+     "ocena": 8.4,
+     "poz": "F",
+     "mecz": "Fiorentina – Bologna 1:3",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "12 wygranych pojedynków",
+      "5 odbiorów i przechwytów",
+      "3 udane dryblingi"
+     ],
+     "x": 56.6,
+     "y": 31.2,
+     "id": 958
+    },
+    {
+     "n": "Antonín Kinský",
+     "nr": 31,
+     "klub": "Tottenham",
+     "ocena": 8.3,
+     "poz": "G",
+     "mecz": "Tottenham – Bournemouth 1:0",
+     "liga": "Premier League",
+     "min": 90,
+     "za": [
+      "3 obrony",
+      "0,68 gola uratowane"
+     ],
+     "x": 13.0,
+     "y": 51.4,
+     "id": 734
+    },
+    {
+     "n": "Thibaut Courtois",
+     "nr": 1,
+     "klub": "Real Madryt",
+     "ocena": 8.3,
+     "poz": "G",
+     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "7 obron",
+      "0,53 gola uratowane"
+     ],
+     "x": 7.2,
+     "y": 48.3,
+     "id": 585
+    },
+    {
+     "n": "Yan Diomande",
+     "nr": 25,
+     "klub": "Real Madryt",
+     "ocena": 8.3,
+     "poz": "M",
+     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+     "liga": "La Liga",
+     "min": 89,
+     "za": [
+      "4 udane dryblingi",
+      "8 wygranych pojedynków",
+      "2 kluczowe podania"
+     ],
+     "x": 61.3,
+     "y": 82.5,
+     "id": 2895
+    },
+    {
+     "n": "Kylian Mbappé",
+     "nr": 10,
+     "klub": "Real Madryt",
+     "ocena": 8.3,
+     "poz": "F",
+     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+     "liga": "La Liga",
+     "min": 88,
+     "za": [
+      "2 gole",
+      "1 asysta",
+      "2 kluczowe podania"
+     ],
+     "x": 70.5,
+     "y": 56.5,
+     "id": 594
+    }
+   ],
+   "gwiazda": {
+    "n": "João Pedro",
+    "nr": 9,
+    "klub": "Chelsea",
+    "ocena": 9.5,
+    "poz": "F",
+    "mecz": "Coventry – Chelsea 1:3",
+    "liga": "Premier League",
+    "min": 66,
+    "za": [
+     "3 gole"
+    ],
+    "x": 63.2,
+    "y": 57.5,
+    "id": 390
+   }
+  }
+ ]
+}

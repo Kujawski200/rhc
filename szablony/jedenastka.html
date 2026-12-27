@@ -1,0 +1,25 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Drużyna tygodnia{% endblock %}
+{% block tresc %}
+<h1>Drużyna tygodnia</h1>
+{% if tygodnie %}
+{% set t = tygodnie[0] %}
+<p class="lead">Najlepsi z {{ t.mecze }} meczów Premier League, La Liga, Serie A i Ligi Mistrzów, {{ t.od|data_pl }} – {{ t.do|data_pl }}. Ustawienie {{ t.formacja }}, bo mieści najwyżej ocenionych.</p>
+<div class="xi-uklad">
+  {{ m.jedenastka(t) }}
+  <div class="xi-bok">
+    <h2>Zawodnik tygodnia</h2>
+    <div class="gwiazda">{{ koszulka(t.gwiazda.klub, t.gwiazda.n, t.gwiazda.nr) }}<div><b>{{ t.gwiazda.n }}</b><p>{{ t.gwiazda.klub }}, ocena <span class="l">{{ t.gwiazda.ocena|l(1) }}</span></p><p>{{ t.gwiazda.mecz }}</p><p>{{ t.gwiazda.za|join(", ") }}</p></div></div>
+    <h2>Tuż za jedenastką</h2>
+    <ul class="spis">{% for z in t.lawka %}<li><span class="jasny">{{ z.n }}, {{ z.klub }}</span><span class="l">{{ z.ocena|l(1) }}</span></li>{% endfor %}</ul>
+  </div>
+</div>
+<h2 class="odstep">Dlaczego oni</h2>
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Zawodnik</th><th scope="col">Klub</th><th scope="col">Ocena</th><th scope="col">Mecz</th><th scope="col">Co zrobił</th></tr></thead><tbody>
+{% for linia in t.linie %}{% for z in linia %}<tr><th scope="row">{{ z.n }}</th><td>{{ z.klub }}</td><td class="l">{{ z.ocena|l(1) }}</td><td>{{ z.mecz }}</td><td>{{ z.za|join(", ") or "równy występ bez jednej wyróżniającej liczby" }}</td></tr>{% endfor %}{% endfor %}
+</tbody></table></div>
+<p class="uwaga">Ocena to średnia dwóch ocen meczowych ze źródła danych, od 60 minut gry. Poniedziałkowe wydanie nie zna meczów z poniedziałkowego wieczoru, czwartkowe je dodaje.</p>
+{% if tygodnie|length > 1 %}<h2 class="odstep">Poprzednie tygodnie</h2><ul class="spis">{% for q in tygodnie[1:] %}<li><span class="jasny">{{ q.od|data_pl }} – {{ q.do|data_pl }}: {{ q.gwiazda.n }}, {{ q.gwiazda.klub }}</span><span>{{ q.formacja }}</span></li>{% endfor %}</ul>{% endif %}
+{% else %}<p>Pierwsza jedenastka pojawi się po uruchomieniu programu.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "baza.html" %}
+{% block tytul %}Licznik limitów AI{% endblock %}
+{% macro pasek(n, d, opis) %}{% set p = 100 * n / d if d else 0 %}<div class="licznik"><div><b>{{ opis }}</b><span class="l">{{ n }} z {{ d }}</span></div><i style="--w:{{ [p, 100]|min }}%"></i><span>{{ p|l(1 if p < 10 else 0) }}% limitu</span></div>{% endmacro %}
+{% block tresc %}
+<h1>Licznik limitów</h1>
+<p class="lead">Ile darmowych limitów zużywa portal w tym tygodniu, od poniedziałku {{ z.od|data_pl }}.</p>
+<div class="liczniki">
+<section><h2>Gemini</h2>
+{{ pasek(z.gemini.dzis, z.gemini.limit_dzien, "Dziś") }}{{ pasek(z.gemini.tydzien, z.gemini.limit_tydzien, "Ten tydzień") }}
+<p>Tokeny w tym tygodniu: <span class="l">{{ z.gemini.tokeny_we }}</span> wysłane, <span class="l">{{ z.gemini.tokeny_wy }}</span> odebrane. Nieudane próby: {{ z.gemini.bledy }}.</p>
+<p class="uwaga">Google liczy limit na dzień, a nie na tydzień, dlatego limit tygodniowy to 7 razy dzienny. Przyjęty limit dzienny to {{ z.gemini.limit_dzien }} zapytań. Swój dokładny limit pokazuje aistudio.google.com/rate-limit, wpisz go w ustawienia.toml.</p></section>
+<section><h2>Claude</h2>
+{% if z.claude.procent is not none %}{{ pasek(z.claude.procent, 100, "Limit tygodniowy, wpisane ręcznie" ~ (" " ~ z.claude.data if z.claude.data else "")) }}{% else %}<p>Portal nie wysyła do Claude żadnych zapytań: <span class="l">0</span> w tym tygodniu. Claude pomaga tylko w budowie, w czacie.</p>{% endif %}
+<p class="uwaga">Zużycie z czatu widać tylko w Claude: Ustawienia, Zużycie. Program nie ma do niego dostępu, więc procent można przepisać do ustawienia.toml.</p></section>
+<section><h2>BSD (dane meczowe)</h2>
+{{ pasek(z.bsd.dzis, z.bsd.limit_dzien, "Dziś") }}{{ pasek(z.bsd.tydzien, z.bsd.limit_tydzien, "Ten tydzień") }}</section>
+</div>
+<h2 class="odstep">Ostatnie 8 tygodni</h2>
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Tydzień od</th><th scope="col">Zapytania Gemini</th><th scope="col">Tokeny Gemini</th><th scope="col">Zapytania BSD</th></tr></thead><tbody>
+{% for t in z.tygodnie|reverse %}<tr><th scope="row">{{ t.od|data_pl }}</th><td class="l">{{ t.zapytania }}</td><td class="l">{{ t.tokeny }}</td><td class="l">{{ t.bsd }}</td></tr>{% endfor %}</tbody></table></div>
+{% if z.gemini.ostatnie %}<h2 class="odstep">Ostatnie zapytania do Gemini</h2>
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Post</th><th scope="col">Dzień</th><th scope="col">Model</th><th scope="col">Tokeny</th><th scope="col">Wynik</th></tr></thead><tbody>
+{% for x in z.gemini.ostatnie %}<tr><th scope="row">{{ x.cel }}</th><td>{{ x.dzien|data_pl }}</td><td>{{ x.model }}</td><td class="l">{{ x.we + x.wy }}</td><td>{{ "udane" if x.status == 200 else "błąd " ~ x.status }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

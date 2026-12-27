@@ -1,0 +1,923 @@
+{
+ "data": "2026-12-27",
+ "druzyny": [
+  {
+   "n": "Barcelona",
+   "miejsce": 1,
+   "pkt": 51,
+   "mecze": 18,
+   "bramki": [
+    71,
+    18
+   ],
+   "xg": [
+    57.4,
+    17.6
+   ],
+   "forma": "WWWWW",
+   "power": {
+    "id": 44,
+    "n": "Barcelona",
+    "power": 91,
+    "atak": 100,
+    "obrona": 77,
+    "forma": 100,
+    "punkty": 94
+   },
+   "sezon": {
+    "miejsca": [
+     [
+      1,
+      0.9675
+     ],
+     [
+      2,
+      0.0325
+     ]
+    ],
+    "pkt": 99.2,
+    "zakres": [
+     91,
+     106
+    ],
+    "zostalo": 20
+   },
+   "kluczowi": [
+    {
+     "n": "Raphinha",
+     "nr": 11,
+     "poz": "F",
+     "min": 1263,
+     "fakty": [
+      "24 gole i 5 asyst",
+      "1,41 xG i xA na 90 minut",
+      "średnia ocena 8,16"
+     ],
+     "id": 747
+    },
+    {
+     "n": "Lamine Yamal",
+     "nr": 10,
+     "poz": "F",
+     "min": 1237,
+     "fakty": [
+      "12 goli i 11 asyst",
+      "1,13 xG i xA na 90 minut",
+      "średnia ocena 8,39"
+     ],
+     "id": 745
+    },
+    {
+     "n": "Fermín López",
+     "nr": 7,
+     "poz": "M",
+     "min": 1074,
+     "fakty": [
+      "10 goli i 6 asyst",
+      "0,79 xG i xA na 90 minut",
+      "średnia ocena 7,68"
+     ],
+     "id": 3663
+    },
+    {
+     "n": "Rodri",
+     "nr": 16,
+     "poz": "M",
+     "min": 1017,
+     "fakty": [
+      "1 gol i 2 asysty",
+      "0,32 xG i xA na 90 minut",
+      "średnia ocena 7,86"
+     ],
+     "id": 4267
+    }
+   ],
+   "trend": [
+    2.42,
+    2.7,
+    2.53,
+    2.56,
+    2.29,
+    2.14,
+    1.69,
+    1.12,
+    1.37,
+    1.26,
+    1.82,
+    1.78,
+    2.48,
+    2.28
+   ],
+   "filary": [
+    {
+     "kat": "teren",
+     "zyskal": "Barcelona",
+     "stracil": "",
+     "sila": 1.07,
+     "tytul": "Gra toczy się na połowie rywala",
+     "fakt": "Kontakty z piłką w polu karnym rywala: średnio 39 na mecz, rywale 15. Wejścia w ostatnią tercję: 69 na mecz.",
+     "zysk": "Przenieś ciężar na wejścia za linię i podania wsteczne, bo sama obecność w polu karnym nie daje goli.",
+     "strata": "Wyjdź z własnej tercji pierwszym podaniem do bocznego sektora, nie środkiem.",
+     "trening": "8 na 8 w okrojonym polu, gol po podaniu wstecznym liczy się podwójnie.",
+     "cwiczenie": "wycofanie",
+     "miernik": "Różnica kontaktów w polu karnym. Dobry poziom: +8 na mecz."
+    },
+    {
+     "kat": "pressing",
+     "zyskal": "Barcelona",
+     "stracil": "",
+     "sila": 0.83,
+     "tytul": "Pressing mocniejszy niż u rywali",
+     "fakt": "Rywale wymieniają 10,0 podania na jedną próbę odbioru tej drużyny. Ona sama gra pod naciskiem 18,0. Mniej podań oznacza mocniejszy pressing.",
+     "zysk": "Ustal jeden sygnał do nacisku i jedną stronę boiska, na którą spychasz rywala.",
+     "strata": "Omijaj pierwszą linię jednym podaniem i wykorzystaj bramkarza w rozegraniu.",
+     "trening": "Wyprowadzenie 7 na 6, 5 serii po 4 minuty, punkt za odbiór w ciągu 5 sekund.",
+     "cwiczenie": "pulapka",
+     "miernik": "Przybliżone PPDA, średnia z pięciu meczów."
+    },
+    {
+     "kat": "koncowka",
+     "zyskal": "Barcelona",
+     "stracil": "",
+     "sila": 0.56,
+     "tytul": "Ostatni kwadrans na plus",
+     "fakt": "Bramki od 76. minuty: 16:6 w 18 meczach.",
+     "zysk": "Zostaw jedną ofensywną zmianę na ostatnie 20 minut.",
+     "strata": "Do 75. minuty trzeba mieć już co najmniej dwie wykorzystane zmiany.",
+     "trening": "10 minut gry z prowadzeniem 1:0 na koniec jednostki, na zmęczeniu.",
+     "cwiczenie": "koncowka",
+     "miernik": "Bilans xG po 75. minucie, średnia z pięciu meczów."
+    }
+   ],
+   "lm": {
+    "miejsce": 2,
+    "pkt": 15,
+    "mecze": 6,
+    "zostalo": 2,
+    "top8": 0.99,
+    "top24": 1.0,
+    "naj": 2
+   },
+   "ostatni": {
+    "dom": "Barcelona",
+    "gosc": "Real Sociedad",
+    "gole": [
+     3,
+     0
+    ],
+    "xg": [
+     3.05,
+     0.94
+    ],
+    "data": "2026-12-19",
+    "liga": "La Liga",
+    "przyczyny": [
+     {
+      "tytul": "Barcelona tworzy po prostu lepsze sytuacje",
+      "fakt": "xG: 3,05 do 0,94. Z pola karnego 70% strzałów, średnio 0,15 xG na strzał bez karnych. Real Sociedad: 11 strzałów w całym meczu."
+     },
+     {
+      "tytul": "Real Sociedad traci gole ze strzałów do obrony",
+      "fakt": "Strzały celne drużyny Barcelona były warte 2,01 gola, a wpadło 3. W bramce stał Álex Remiro."
+     }
+    ],
+    "opis_goli": [
+     "1. minuta, Raphinha po akcji złożonej z co najmniej 5 podań",
+     "5. minuta, Raphinha bezpośrednio z rzutu wolnego",
+     "51. minuta, João Cancelo"
+    ],
+    "strony": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "n": "Real Madryt",
+   "miejsce": 2,
+   "pkt": 43,
+   "mecze": 18,
+   "bramki": [
+    47,
+    14
+   ],
+   "xg": [
+    44.6,
+    18.1
+   ],
+   "forma": "WWDWL",
+   "power": {
+    "id": 57,
+    "n": "Real Madryt",
+    "power": 77,
+    "atak": 83,
+    "obrona": 75,
+    "forma": 67,
+    "punkty": 80
+   },
+   "sezon": {
+    "miejsca": [
+     [
+      1,
+      0.0325
+     ],
+     [
+      2,
+      0.9127
+     ],
+     [
+      3,
+      0.0537
+     ]
+    ],
+    "pkt": 86.7,
+    "zakres": [
+     78,
+     95
+    ],
+    "zostalo": 20
+   },
+   "kluczowi": [
+    {
+     "n": "Kylian Mbappé",
+     "nr": 10,
+     "poz": "F",
+     "min": 1528,
+     "fakty": [
+      "17 goli i 4 asysty",
+      "1,29 xG i xA na 90 minut",
+      "średnia ocena 7,97"
+     ],
+     "id": 594
+    },
+    {
+     "n": "Arda Güler",
+     "nr": 15,
+     "poz": "M",
+     "min": 1209,
+     "fakty": [
+      "5 goli i 8 asyst",
+      "0,88 xG i xA na 90 minut",
+      "średnia ocena 8,07"
+     ],
+     "id": 597
+    },
+    {
+     "n": "Jude Bellingham",
+     "nr": 5,
+     "poz": "M",
+     "min": 1399,
+     "fakty": [
+      "6 goli i 6 asyst",
+      "0,47 xG i xA na 90 minut",
+      "średnia ocena 7,79"
+     ],
+     "id": 592
+    },
+    {
+     "n": "Yan Diomande",
+     "nr": 25,
+     "poz": "M",
+     "min": 1091,
+     "fakty": [
+      "3 gole i 3 asysty",
+      "0,36 xG i xA na 90 minut",
+      "średnia ocena 7,62"
+     ],
+     "id": 2895
+    }
+   ],
+   "trend": [
+    2.01,
+    2.2,
+    1.27,
+    1.0,
+    0.82,
+    0.66,
+    0.55,
+    1.38,
+    1.8,
+    1.63,
+    1.76,
+    1.24,
+    1.43,
+    1.32
+   ],
+   "filary": [
+    {
+     "kat": "teren",
+     "zyskal": "Real Madryt",
+     "stracil": "",
+     "sila": 0.96,
+     "tytul": "Gra toczy się na połowie rywala",
+     "fakt": "Kontakty z piłką w polu karnym rywala: średnio 41 na mecz, rywale 20. Wejścia w ostatnią tercję: 63 na mecz.",
+     "zysk": "Przenieś ciężar na wejścia za linię i podania wsteczne, bo sama obecność w polu karnym nie daje goli.",
+     "strata": "Wyjdź z własnej tercji pierwszym podaniem do bocznego sektora, nie środkiem.",
+     "trening": "8 na 8 w okrojonym polu, gol po podaniu wstecznym liczy się podwójnie.",
+     "cwiczenie": "wycofanie",
+     "miernik": "Różnica kontaktów w polu karnym. Dobry poziom: +8 na mecz."
+    },
+    {
+     "kat": "koncowka",
+     "zyskal": "Real Madryt",
+     "stracil": "",
+     "sila": 0.56,
+     "tytul": "Ostatni kwadrans na plus",
+     "fakt": "Bramki od 76. minuty: 13:3 w 18 meczach.",
+     "zysk": "Zostaw jedną ofensywną zmianę na ostatnie 20 minut.",
+     "strata": "Do 75. minuty trzeba mieć już co najmniej dwie wykorzystane zmiany.",
+     "trening": "10 minut gry z prowadzeniem 1:0 na koniec jednostki, na zmęczeniu.",
+     "cwiczenie": "koncowka",
+     "miernik": "Bilans xG po 75. minucie, średnia z pięciu meczów."
+    },
+    {
+     "kat": "sfg",
+     "zyskal": "Real Madryt",
+     "stracil": "",
+     "sila": 0.36,
+     "tytul": "Stałe fragmenty jako stałe źródło goli",
+     "fakt": "Gole po stałych fragmentach: 8 strzelonych, 3 straconych. Ich wartość w ataku to 0,37 xG na mecz.",
+     "zysk": "Wybierz dwa warianty i powtarzaj je co tydzień. Powtarzalność startu jest ważniejsza niż liczba schematów.",
+     "strata": "Nie faulować między 20. a 35. metrem i wybijać piłkę w aut zamiast na rzut rożny.",
+     "trening": "20 minut na koniec treningu, dwa razy w tygodniu, zawsze z drugą piłką.",
+     "cwiczenie": "rozny",
+     "miernik": "xG ze stałych fragmentów na mecz. Dobry poziom: ponad 0,4."
+    }
+   ],
+   "lm": {
+    "miejsce": 1,
+    "pkt": 18,
+    "mecze": 6,
+    "zostalo": 2,
+    "top8": 1.0,
+    "top24": 1.0,
+    "naj": 1
+   },
+   "ostatni": {
+    "dom": "Deportivo La Coruña",
+    "gosc": "Real Madryt",
+    "gole": [
+     0,
+     3
+    ],
+    "xg": [
+     1.22,
+     3.12
+    ],
+    "data": "2026-12-20",
+    "liga": "La Liga",
+    "przyczyny": [
+     {
+      "tytul": "Real Madryt tworzy po prostu lepsze sytuacje",
+      "fakt": "xG: 3,12 do 1,22. Z pola karnego 62% strzałów, średnio 0,18 xG na strzał bez karnych. Deportivo La Coruña: 14 strzałów w całym meczu."
+     },
+     {
+      "tytul": "Deportivo La Coruña: własny błąd kończy się golem",
+      "fakt": "Źródło zapisało 1 błąd prowadzący bezpośrednio do gola (Mario Soriano)."
+     }
+    ],
+    "opis_goli": [
+     "20. minuta, Kylian Mbappé z rzutu karnego",
+     "65. minuta, Kylian Mbappé",
+     "78. minuta, Jude Bellingham po 3 podaniach"
+    ],
+    "strony": [
+     false,
+     false,
+     false
+    ]
+   }
+  }
+ ],
+ "power": [
+  {
+   "n": "Barcelona",
+   "p": 91
+  },
+  {
+   "n": "Real Madryt",
+   "p": 77
+  },
+  {
+   "n": "Villarreal",
+   "p": 66
+  },
+  {
+   "n": "Athletic Bilbao",
+   "p": 65
+  },
+  {
+   "n": "Atlético Madryt",
+   "p": 60
+  },
+  {
+   "n": "Sevilla",
+   "p": 60
+  },
+  {
+   "n": "Alavés",
+   "p": 59
+  },
+  {
+   "n": "Espanyol",
+   "p": 51
+  }
+ ],
+ "wagi": {
+  "atak": 0.35,
+  "obrona": 0.35,
+  "forma": 0.2,
+  "punkty": 0.1
+ },
+ "pojedynki": [
+  {
+   "rola": "Atak",
+   "a": {
+    "n": "Lamine Yamal",
+    "nr": 10,
+    "min": 1237
+   },
+   "b": {
+    "n": "Vinícius Júnior",
+    "nr": 7,
+    "min": 968
+   },
+   "wiersze": [
+    {
+     "n": "Gole",
+     "a": 0.87,
+     "b": 0.28,
+     "m": 2
+    },
+    {
+     "n": "xG",
+     "a": 0.69,
+     "b": 0.38,
+     "m": 2
+    },
+    {
+     "n": "Asysty",
+     "a": 0.8,
+     "b": 0.28,
+     "m": 2
+    },
+    {
+     "n": "xA",
+     "a": 0.44,
+     "b": 0.3,
+     "m": 2
+    },
+    {
+     "n": "Kluczowe podania",
+     "a": 3.42,
+     "b": 2.14,
+     "m": 1
+    },
+    {
+     "n": "Udane dryblingi",
+     "a": 4.37,
+     "b": 2.6,
+     "m": 1
+    },
+    {
+     "n": "Wejścia z piłką do przodu",
+     "a": 8.59,
+     "b": 8.65,
+     "m": 1
+    }
+   ],
+   "wynik": [
+    6,
+    1
+   ]
+  },
+  {
+   "rola": "Atak",
+   "a": {
+    "n": "Raphinha",
+    "nr": 11,
+    "min": 1263
+   },
+   "b": {
+    "n": "Kylian Mbappé",
+    "nr": 10,
+    "min": 1528
+   },
+   "wiersze": [
+    {
+     "n": "Gole",
+     "a": 1.71,
+     "b": 1.0,
+     "m": 2
+    },
+    {
+     "n": "xG",
+     "a": 1.22,
+     "b": 1.09,
+     "m": 2
+    },
+    {
+     "n": "Asysty",
+     "a": 0.36,
+     "b": 0.24,
+     "m": 2
+    },
+    {
+     "n": "xA",
+     "a": 0.19,
+     "b": 0.2,
+     "m": 2
+    },
+    {
+     "n": "Kluczowe podania",
+     "a": 2.35,
+     "b": 2.06,
+     "m": 1
+    },
+    {
+     "n": "Udane dryblingi",
+     "a": 1.5,
+     "b": 2.24,
+     "m": 1
+    },
+    {
+     "n": "Wejścia z piłką do przodu",
+     "a": 2.57,
+     "b": 5.42,
+     "m": 1
+    }
+   ],
+   "wynik": [
+    4,
+    3
+   ]
+  },
+  {
+   "rola": "Środek pola",
+   "a": {
+    "n": "Pedri",
+    "nr": 8,
+    "min": 1168
+   },
+   "b": {
+    "n": "Jude Bellingham",
+    "nr": 5,
+    "min": 1399
+   },
+   "wiersze": [
+    {
+     "n": "xA",
+     "a": 0.23,
+     "b": 0.18,
+     "m": 2
+    },
+    {
+     "n": "Kluczowe podania",
+     "a": 2.7,
+     "b": 2.38,
+     "m": 1
+    },
+    {
+     "n": "Podania na połowie rywala",
+     "a": 52.4,
+     "b": 28.43,
+     "m": 0
+    },
+    {
+     "n": "Wejścia z piłką do przodu",
+     "a": 2.08,
+     "b": 2.77,
+     "m": 1
+    },
+    {
+     "n": "Odzyskane piłki",
+     "a": 7.94,
+     "b": 4.95,
+     "m": 1
+    },
+    {
+     "n": "Wygrane pojedynki",
+     "a": 4.16,
+     "b": 8.11,
+     "m": 1
+    }
+   ],
+   "wynik": [
+    4,
+    2
+   ]
+  },
+  {
+   "rola": "Obrona",
+   "a": {
+    "n": "Pau Cubarsí",
+    "nr": 5,
+    "min": 1232
+   },
+   "b": {
+    "n": "Dean Huijsen",
+    "nr": 4,
+    "min": 1310
+   },
+   "wiersze": [
+    {
+     "n": "Odbiory",
+     "a": 1.1,
+     "b": 1.44,
+     "m": 1
+    },
+    {
+     "n": "Przechwyty",
+     "a": 1.39,
+     "b": 1.72,
+     "m": 1
+    },
+    {
+     "n": "Odzyskane piłki",
+     "a": 2.85,
+     "b": 3.57,
+     "m": 1
+    },
+    {
+     "n": "Wygrane pojedynki",
+     "a": 4.24,
+     "b": 4.33,
+     "m": 1
+    },
+    {
+     "n": "Podania na połowie rywala",
+     "a": 37.62,
+     "b": 24.53,
+     "m": 0
+    },
+    {
+     "n": "Wejścia z piłką do przodu",
+     "a": 1.83,
+     "b": 1.1,
+     "m": 1
+    }
+   ],
+   "wynik": [
+    2,
+    4
+   ]
+  },
+  {
+   "rola": "Bramka",
+   "a": {
+    "n": "Joan García",
+    "nr": 1,
+    "min": 1458
+   },
+   "b": {
+    "n": "Thibaut Courtois",
+    "nr": 1,
+    "min": 1536
+   },
+   "wiersze": [
+    {
+     "n": "Obrony",
+     "a": 2.35,
+     "b": 2.87,
+     "m": 1
+    },
+    {
+     "n": "Gole uratowane",
+     "a": -0.07,
+     "b": 0.23,
+     "m": 2
+    },
+    {
+     "n": "Celne podania",
+     "a": 22.1,
+     "b": 23.91,
+     "m": 0
+    }
+   ],
+   "wynik": [
+    0,
+    3
+   ]
+  }
+ ],
+ "clasico": {
+  "mecze": [
+   {
+    "data": "2017-12-23",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 0,
+    "gg": 3,
+    "xgd": 1.30012,
+    "xgg": 3.70518,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2018-05-06",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 2,
+    "gg": 2,
+    "xgd": 1.31039,
+    "xgg": 1.69458,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2018-10-28",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 5,
+    "gg": 1,
+    "xgd": 3.15939,
+    "xgg": 2.11339,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2019-03-02",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 0,
+    "gg": 1,
+    "xgd": 0.7937,
+    "xgg": 1.25228,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2019-12-18",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 0,
+    "gg": 0,
+    "xgd": 0.72288,
+    "xgg": 0.844042,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2020-03-01",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 2,
+    "gg": 0,
+    "xgd": 1.0617,
+    "xgg": 1.52303,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2020-10-24",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 1,
+    "gg": 3,
+    "xgd": 1.57351,
+    "xgg": 3.20848,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2021-04-10",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 2,
+    "gg": 1,
+    "xgd": 1.64993,
+    "xgg": 1.15567,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2021-10-24",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 1,
+    "gg": 2,
+    "xgd": 1.58789,
+    "xgg": 1.5463,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2022-03-20",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 0,
+    "gg": 4,
+    "xgd": 0.627785,
+    "xgg": 4.25983,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2022-10-16",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 3,
+    "gg": 1,
+    "xgd": 1.46965,
+    "xgg": 1.66548,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2023-03-19",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 2,
+    "gg": 1,
+    "xgd": 1.66532,
+    "xgg": 0.524212,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2023-10-28",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 1,
+    "gg": 2,
+    "xgd": 1.32038,
+    "xgg": 0.959404,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2024-04-21",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 3,
+    "gg": 2,
+    "xgd": 2.7698,
+    "xgg": 1.34666,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2024-10-26",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 0,
+    "gg": 4,
+    "xgd": 1.40359,
+    "xgg": 2.51566,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2025-05-11",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 4,
+    "gg": 3,
+    "xgd": 4.10632,
+    "xgg": 2.5616,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2025-10-26",
+    "dom": "Real Madryt",
+    "gosc": "Barcelona",
+    "gd": 2,
+    "gg": 1,
+    "xgd": 3.41322,
+    "xgg": 1.12434,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2026-05-10",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 2,
+    "gg": 0,
+    "xgd": 1.72002,
+    "xgg": 0.562101,
+    "zrodlo": "archiwum"
+   },
+   {
+    "data": "2026-10-25",
+    "dom": "Barcelona",
+    "gosc": "Real Madryt",
+    "gd": 1,
+    "gg": 2,
+    "xgd": null,
+    "xgg": null,
+    "zrodlo": "teraz",
+    "id": 213614,
+    "liga": "La Liga"
+   }
+  ],
+  "bilans": {
+   "mecze": 19,
+   "wygrane": [
+    8,
+    9
+   ],
+   "remisy": 2,
+   "gole": [
+    36,
+    28
+   ]
+  },
+  "nastepny": {
+   "data": "2027-05-09",
+   "dom": "Real Madryt",
+   "gosc": "Barcelona",
+   "liga": "La Liga",
+   "szanse": [
+    0.378,
+    0.213,
+    0.409
+   ]
+  }
+ }
+}
