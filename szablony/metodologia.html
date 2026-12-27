@@ -31,12 +31,17 @@
 <p>Pressing opisuje przybliżone PPDA: podania rywala podzielone przez odbiory, przechwyty i faule na całym boisku. Oryginalne PPDA liczy tylko część boiska, więc naszych liczb nie należy porównywać z innymi serwisami.</p>
 
 <h2>Power i prognoza sezonu</h2>
-<p>Power ma skalę 0–100, gdzie 50 to średnia ligi. Atak i obrona (xG na mecz) ważą po 35%, forma z pięciu meczów 20%, punkty 10%. Prognoza rozgrywa pozostałe mecze 4000 razy z rozkładu Poissona. Siła drużyn to w 70% xG i w 30% gole. Przy równej liczbie punktów decyduje bilans bramek, co upraszcza przepisy lig.</p>
+<p>Power ma skalę 0–100, gdzie 50 to średnia rozgrywek. Składniki: {% for s in skladniki.values() %}{{ s[0]|lower }} {{ (100 * s[1])|l(0) }}% ({{ s[2] }}){{ ", " if not loop.last }}{% endfor %}. Skuteczność i bramka ważą mało, bo gole ponad xG najczęściej wracają do średniej.</p>
+<p>Power wielkich meczów korzysta z trzech składników: atak 40%, obrona 40%, punkty 20%. xG każdego meczu dzielimy przez siłę rywala z tych samych rozgrywek.</p>
+<p>Prognoza rozgrywa pozostałe mecze 4000 razy z rozkładu Poissona. Siła drużyn to w 70% xG i w 30% gole. Przy równej liczbie punktów decyduje bilans bramek, co upraszcza przepisy lig.</p>
 
 <h2>Drużyna tygodnia</h2>
 <p>Bierzemy średnią dwóch ocen meczowych ze źródła, od 60 minut gry. Program porównuje sześć ustawień i wybiera to, w którym suma ocen jest najwyższa. Źródło dzieli zawodników tylko na bramkarzy, obrońców, pomocników i napastników, dlatego jedenastka nie rozróżnia na przykład stopera i bocznego obrońcy.</p>
 
-<h2>Przykłady przy ćwiczeniach</h2>
+<h2>Gracz sezonu</h2>
+<p>Punkty za mecz to (ocena − 6) razy część meczu spędzona na boisku. Najlepszy na boisku dostaje pół punktu, a mecze Ligi Mistrzów mają wagę 1,25. Liczą się wszystkie mecze z terminarza czterech rozgrywek, bez eliminacji Ligi Mistrzów. Puchary krajowe i reprezentacje nie wchodzą.</p>
+
+<h2>Przykłady przy schematach</h2>
 <p>Program czyta zapis akcji bramkowych i szuka w nim wzorca ćwiczenia, na przykład podania cofniętego spod linii końcowej. Źródło podaje najwyżej kilka ostatnich zagrań, więc początek dłuższych akcji jest ucięty.</p>
 
 <h2>Wpływ zawodnika</h2>

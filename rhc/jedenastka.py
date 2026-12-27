@@ -93,10 +93,11 @@ def uloz(mecze, statystyki, ligi):
             "gwiazda": max(xi, key=lambda z: z["ocena"])}
 
 
-def zapisz(j):
-    """Ta sama kolejka nadpisuje się (czwartek uzupełnia poniedziałek). Trzymamy 10 ostatnich tygodni."""
+def zapisz(j, osobne):
+    """Ta sama kolejka nadpisuje się (czwartek uzupełnia poniedziałek). Trzymamy 10 ostatnich tygodni.
+    osobne: {klucz: {"nazwa": ..., jedenastka}} dla lig krajowych razem, każdej ligi i Ligi Mistrzów."""
     t = [x for x in (wczytaj_json(PLIK, {}) or {}).get("tygodnie", []) if abs((data_meczu(x["do"]) - data_meczu(j["do"])).days) > 3]
-    zapisz_json(PLIK, {"tygodnie": sorted([j, *t], key=lambda x: x["do"], reverse=True)[:10]})
+    zapisz_json(PLIK, {"tygodnie": sorted([j, *t], key=lambda x: x["do"], reverse=True)[:10], "osobne": osobne})
 
 
 __all__ = ["wybierz_okno", "uloz", "zapisz", "liczba"]

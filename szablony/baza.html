@@ -14,7 +14,7 @@
 <header class="gora">
   <a class="znak" href="{{ baza }}index.html">{{ dlon }}<span>{{ strona.nazwa }}</span></a>
   <nav aria-label="Główne menu">
-    {% for u, n in [("analizy.html", "Analizy"), ("dziwne-mecze.html", "Dziwne mecze"), ("jedenastka.html", "Jedenastka"), ("barca-real.html", "Barca–Real"), ("trening.html", "Trening"), ("metodologia.html", "Metodologia")] %}
+    {% for u, n in [("analizy.html", "Analizy"), ("dziwne-mecze.html", "Dziwne mecze"), ("jedenastka.html", "Jedenastka"), ("gracz-sezonu.html", "Gracz sezonu"), ("power.html", "Power"), ("barca-real.html", "Barca–Real"), ("schematy.html", "Schematy gry"), ("o-stronie.html", "O stronie")] %}
     <a href="{{ baza }}{{ u }}"{% if plik == u %} aria-current="page"{% endif %}>{{ n }}</a>
     {% endfor %}
   </nav>
@@ -23,7 +23,7 @@
 {% block tresc %}{% endblock %}
 </main>
 <footer class="dol">
-  <p>{{ strona.nazwa }} to projekt studencki. Posty powstają automatycznie z danych, <a href="{{ baza }}metodologia.html">tak to działa</a>. Sprawdź też <a href="{{ baza }}zuzycie.html">licznik limitów AI</a>.</p>
+  <p>{{ strona.nazwa }} to projekt studencki. Posty powstają automatycznie z danych, szczegóły są w <a href="{{ baza }}metodologia.html">metodologii</a>. Sprawdź też <a href="{{ baza }}zuzycie.html">licznik limitów AI</a>.</p>
   <p>Dane: Bzzoiro Sports Data. Historia: Understat przez archiwum xGTables. Odznaki i koszulki to własne rysunki, portal nie jest powiązany z klubami ani ligami.</p>
 </footer>
 </body>

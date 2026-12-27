@@ -31,7 +31,8 @@ Klucze zapisuje w pliku `.env`, który nie trafia do repozytorium.
 | `rhc/mecz.py` | porządkowanie i kontrola danych meczu |
 | `rhc/anomalia.py`, `rhc/przebieg.py`, `rhc/zawodnik.py`, `rhc/symulacja.py` | obliczenia: dziwne mecze, przyczyny, wpływ zawodnika, prognoza i Power |
 | `rhc/redakcja.py`, `rhc/posty.py` | wybór tematu i teksty |
-| `rhc/jedenastka.py`, `rhc/barca_real.py`, `rhc/przyklady.py` | drużyna tygodnia, Barca vs Real, przykłady do ćwiczeń |
+| `rhc/jedenastka.py`, `rhc/gracz_sezonu.py`, `rhc/ranking_power.py` | drużyny tygodnia, wyścig o gracza sezonu, ranking Power |
+| `rhc/barca_real.py`, `rhc/przyklady.py` | Barca vs Real z wielkimi meczami, przykłady do schematów gry |
 | `rhc/lab.py`, `rhc/zuzycie.py` | cechy i zapytania SQL, licznik limitów |
 | `rhc/gemini.py` | poprawa stylu z kontrolą liczb i nazwisk |
 | `rhc/cwiczenia.py`, `rhc/pixel.py`, `rhc/strona.py` | ćwiczenia, rysunki, budowa strony |
@@ -55,4 +56,4 @@ Skopiuj blok `[[rozgrywki]]` w `ustawienia.toml` i wpisz nazwę ligi oraz kraj.
 ## Źródła
 
 Bzzoiro Sports Data, Football-Data.co.uk, Understat przez archiwum xGTables. Kroje pisma: Schibsted Grotesk i Martian Mono (licencja OFL).
-Opis metod i ograniczeń jest na stronie, w zakładce Metodologia.
+Opis metod i ograniczeń jest na stronie, w Metodologii (odnośnik w stopce i na stronie O stronie).

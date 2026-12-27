@@ -312,5 +312,1590 @@
     "id": 390
    }
   }
- ]
+ ],
+ "osobne": {
+  "krajowe": {
+   "nazwa": "Ligi krajowe",
+   "id": "2026-12-27",
+   "od": "2026-12-18",
+   "do": "2026-12-27",
+   "mecze": 28,
+   "formacja": "3-4-3",
+   "srednia": 8.79,
+   "linie": [
+    [
+     {
+      "n": "Christos Mandas",
+      "nr": 35,
+      "klub": "Lazio",
+      "ocena": 8.75,
+      "poz": "G",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "6 obron",
+       "1,25 gola uratowane"
+      ],
+      "x": 10.8,
+      "y": 49.9,
+      "id": 2023
+     }
+    ],
+    [
+     {
+      "n": "Christian Kabasele",
+      "nr": 27,
+      "klub": "Udinese",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Genoa – Udinese 0:2",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "15 wybić",
+       "7 wygranych pojedynków"
+      ],
+      "x": 25.6,
+      "y": 47.4,
+      "id": 2564
+     },
+     {
+      "n": "Abdoul Ouattara",
+      "nr": 42,
+      "klub": "Ipswich",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Ipswich – Brentford 0:0",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "7 odbiorów i przechwytów",
+       "7 wygranych pojedynków"
+      ],
+      "x": 35.3,
+      "y": 17.6,
+      "id": 4004
+     },
+     {
+      "n": "Marcos Llorente",
+      "nr": 14,
+      "klub": "Atlético Madryt",
+      "ocena": 8.55,
+      "poz": "D",
+      "mecz": "Celta Vigo – Atlético Madryt 0:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "69 podań"
+      ],
+      "x": 45.2,
+      "y": 16.5,
+      "id": 3832
+     }
+    ],
+    [
+     {
+      "n": "Noah Sadiki",
+      "nr": 27,
+      "klub": "Sunderland",
+      "ocena": 8.65,
+      "poz": "M",
+      "mecz": "Everton – Sunderland 0:2",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "4 odbiory i przechwyty"
+      ],
+      "x": 48.2,
+      "y": 73.4,
+      "id": 349
+     },
+     {
+      "n": "Nicolò Rovella",
+      "nr": 6,
+      "klub": "Lazio",
+      "ocena": 8.95,
+      "poz": "M",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "6 odbiorów i przechwytów",
+       "10 wygranych pojedynków"
+      ],
+      "x": 39.4,
+      "y": 65.9,
+      "id": 4685
+     },
+     {
+      "n": "Rodri",
+      "nr": 16,
+      "klub": "Barcelona",
+      "ocena": 9.55,
+      "poz": "M",
+      "mecz": "Barcelona – Real Sociedad 3:0",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 asysta",
+       "107 podań",
+       "3 kluczowe podania"
+      ],
+      "x": 43.8,
+      "y": 48.8,
+      "id": 4267
+     },
+     {
+      "n": "Arda Güler",
+      "nr": 15,
+      "klub": "Real Madryt",
+      "ocena": 9.05,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 81,
+      "za": [
+       "1 asysta",
+       "4 kluczowe podania",
+       "8 odzyskanych piłek"
+      ],
+      "x": 52.0,
+      "y": 33.0,
+      "id": 597
+     }
+    ],
+    [
+     {
+      "n": "João Pedro",
+      "nr": 9,
+      "klub": "Chelsea",
+      "ocena": 9.5,
+      "poz": "F",
+      "mecz": "Coventry – Chelsea 1:3",
+      "liga": "Premier League",
+      "min": 66,
+      "za": [
+       "3 gole"
+      ],
+      "x": 63.2,
+      "y": 57.5,
+      "id": 390
+     },
+     {
+      "n": "Raphinha",
+      "nr": 11,
+      "klub": "Barcelona",
+      "ocena": 8.95,
+      "poz": "F",
+      "mecz": "Barcelona – Real Sociedad 3:0",
+      "liga": "La Liga",
+      "min": 72,
+      "za": [
+       "2 gole",
+       "1 asysta",
+       "4 kluczowe podania"
+      ],
+      "x": 63.1,
+      "y": 50.2,
+      "id": 747
+     },
+     {
+      "n": "Gustav Isaksen",
+      "nr": 11,
+      "klub": "Lazio",
+      "ocena": 9.0,
+      "poz": "F",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 65,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "4 udane dryblingi"
+      ],
+      "x": 57.7,
+      "y": 18.6,
+      "id": 2014
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Rio Ngumoha",
+     "nr": 73,
+     "klub": "Liverpool",
+     "ocena": 8.85,
+     "poz": "F",
+     "mecz": "Hull – Liverpool 1:1",
+     "liga": "Premier League",
+     "min": 82,
+     "za": [
+      "7 udanych dryblingów",
+      "3 kluczowe podania",
+      "8 wygranych pojedynków"
+     ],
+     "x": 71.5,
+     "y": 21.1,
+     "id": 341
+    },
+    {
+     "n": "Adrián Niño",
+     "nr": 21,
+     "klub": "Málaga",
+     "ocena": 8.65,
+     "poz": "F",
+     "mecz": "Rayo Vallecano – Málaga 3:2",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "2 gole",
+      "3 udane dryblingi"
+     ],
+     "x": 68.6,
+     "y": 55.1,
+     "id": 28408
+    },
+    {
+     "n": "Georges Mikautadze",
+     "nr": 9,
+     "klub": "Villarreal",
+     "ocena": 8.65,
+     "poz": "F",
+     "mecz": "Osasuna – Villarreal 1:3",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "2 gole",
+      "2 kluczowe podania"
+     ],
+     "x": 68.0,
+     "y": 61.4,
+     "id": 1776
+    },
+    {
+     "n": "Lucas Perri",
+     "nr": 20,
+     "klub": "Torino",
+     "ocena": 8.4,
+     "poz": "G",
+     "mecz": "Torino – Cagliari 1:0",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "5 obron",
+      "0,78 gola uratowane"
+     ],
+     "x": 13.8,
+     "y": 50.1,
+     "id": 362
+    },
+    {
+     "n": "Jude Bellingham",
+     "nr": 5,
+     "klub": "Real Madryt",
+     "ocena": 8.4,
+     "poz": "M",
+     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+     "liga": "La Liga",
+     "min": 88,
+     "za": [
+      "1 gol",
+      "2 kluczowe podania",
+      "3 udane dryblingi"
+     ],
+     "x": 56.9,
+     "y": 59.6,
+     "id": 592
+    }
+   ],
+   "gwiazda": {
+    "n": "Rodri",
+    "nr": 16,
+    "klub": "Barcelona",
+    "ocena": 9.55,
+    "poz": "M",
+    "mecz": "Barcelona – Real Sociedad 3:0",
+    "liga": "La Liga",
+    "min": 90,
+    "za": [
+     "1 asysta",
+     "107 podań",
+     "3 kluczowe podania"
+    ],
+    "x": 43.8,
+    "y": 48.8,
+    "id": 4267
+   }
+  },
+  "PL": {
+   "nazwa": "Premier League",
+   "id": "2026-12-27",
+   "od": "2026-12-26",
+   "do": "2026-12-27",
+   "mecze": 8,
+   "formacja": "3-4-3",
+   "srednia": 8.27,
+   "linie": [
+    [
+     {
+      "n": "Antonín Kinský",
+      "nr": 31,
+      "klub": "Tottenham",
+      "ocena": 8.3,
+      "poz": "G",
+      "mecz": "Tottenham – Bournemouth 1:0",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "3 obrony",
+       "0,68 gola uratowane"
+      ],
+      "x": 13.0,
+      "y": 51.4,
+      "id": 734
+     }
+    ],
+    [
+     {
+      "n": "John Egan",
+      "nr": 15,
+      "klub": "Hull",
+      "ocena": 7.7,
+      "poz": "D",
+      "mecz": "Hull – Liverpool 1:1",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol"
+      ],
+      "x": 34.1,
+      "y": 69.4,
+      "id": 6184
+     },
+     {
+      "n": "Luka Vušković",
+      "nr": 44,
+      "klub": "Brighton",
+      "ocena": 7.75,
+      "poz": "D",
+      "mecz": "Fulham – Brighton 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "11 wygranych pojedynków",
+       "8 wybić",
+       "4 odbiory i przechwyty"
+      ],
+      "x": 33.1,
+      "y": 38.5,
+      "id": 1591
+     },
+     {
+      "n": "Abdoul Ouattara",
+      "nr": 42,
+      "klub": "Ipswich",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Ipswich – Brentford 0:0",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "7 odbiorów i przechwytów",
+       "7 wygranych pojedynków"
+      ],
+      "x": 35.3,
+      "y": 17.6,
+      "id": 4004
+     }
+    ],
+    [
+     {
+      "n": "Noah Sadiki",
+      "nr": 27,
+      "klub": "Sunderland",
+      "ocena": 8.65,
+      "poz": "M",
+      "mecz": "Everton – Sunderland 0:2",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "4 odbiory i przechwyty"
+      ],
+      "x": 48.2,
+      "y": 73.4,
+      "id": 349
+     },
+     {
+      "n": "Elliot Anderson",
+      "nr": 5,
+      "klub": "Man City",
+      "ocena": 7.95,
+      "poz": "M",
+      "mecz": "Newcastle – Man City 1:2",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "12 wygranych pojedynków",
+       "2 kluczowe podania"
+      ],
+      "x": 49.0,
+      "y": 51.5,
+      "id": 548
+     },
+     {
+      "n": "Cole Palmer",
+      "nr": 10,
+      "klub": "Chelsea",
+      "ocena": 8.0,
+      "poz": "M",
+      "mecz": "Coventry – Chelsea 1:3",
+      "liga": "Premier League",
+      "min": 89,
+      "za": [
+       "1 asysta",
+       "61 podań",
+       "2 kluczowe podania"
+      ],
+      "x": 59.3,
+      "y": 38.8,
+      "id": 395
+     },
+     {
+      "n": "Jack Hinshelwood",
+      "nr": 8,
+      "klub": "Brighton",
+      "ocena": 8.35,
+      "poz": "M",
+      "mecz": "Fulham – Brighton 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "2 gole"
+      ],
+      "x": 56.2,
+      "y": 38.6,
+      "id": 493
+     }
+    ],
+    [
+     {
+      "n": "João Pedro",
+      "nr": 9,
+      "klub": "Chelsea",
+      "ocena": 9.5,
+      "poz": "F",
+      "mecz": "Coventry – Chelsea 1:3",
+      "liga": "Premier League",
+      "min": 66,
+      "za": [
+       "3 gole"
+      ],
+      "x": 63.2,
+      "y": 57.5,
+      "id": 390
+     },
+     {
+      "n": "Charalampos Kostoulas",
+      "nr": 19,
+      "klub": "Brighton",
+      "ocena": 8.05,
+      "poz": "F",
+      "mecz": "Fulham – Brighton 0:4",
+      "liga": "Premier League",
+      "min": 71,
+      "za": [
+       "1 gol",
+       "9 odzyskanych piłek"
+      ],
+      "x": 67.5,
+      "y": 46.0,
+      "id": 495
+     },
+     {
+      "n": "Rio Ngumoha",
+      "nr": 73,
+      "klub": "Liverpool",
+      "ocena": 8.85,
+      "poz": "F",
+      "mecz": "Hull – Liverpool 1:1",
+      "liga": "Premier League",
+      "min": 82,
+      "za": [
+       "7 udanych dryblingów",
+       "3 kluczowe podania",
+       "8 wygranych pojedynków"
+      ],
+      "x": 71.5,
+      "y": 21.1,
+      "id": 341
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Nilson Angulo",
+     "nr": 10,
+     "klub": "Sunderland",
+     "ocena": 8.05,
+     "poz": "F",
+     "mecz": "Everton – Sunderland 0:2",
+     "liga": "Premier League",
+     "min": 90,
+     "za": [
+      "1 gol",
+      "7 odbiorów i przechwytów",
+      "8 wygranych pojedynków"
+     ],
+     "x": 53.3,
+     "y": 76.9,
+     "id": 7347
+    },
+    {
+     "n": "Erling Haaland",
+     "nr": 9,
+     "klub": "Man City",
+     "ocena": 8.0,
+     "poz": "F",
+     "mecz": "Newcastle – Man City 1:2",
+     "liga": "Premier League",
+     "min": 90,
+     "za": [
+      "1 gol",
+      "1 asysta",
+      "2 kluczowe podania"
+     ],
+     "x": 56.4,
+     "y": 55.2,
+     "id": 852
+    },
+    {
+     "n": "Kiernan Dewsbury-Hall",
+     "nr": 8,
+     "klub": "Everton",
+     "ocena": 7.95,
+     "poz": "M",
+     "mecz": "Everton – Sunderland 0:2",
+     "liga": "Premier League",
+     "min": 90,
+     "za": [
+      "5 kluczowych podań"
+     ],
+     "x": 65.6,
+     "y": 53.0,
+     "id": 809
+    },
+    {
+     "n": "Jérémy Doku",
+     "nr": 11,
+     "klub": "Man City",
+     "ocena": 7.9,
+     "poz": "M",
+     "mecz": "Newcastle – Man City 1:2",
+     "liga": "Premier League",
+     "min": 81,
+     "za": [
+      "1 gol",
+      "4 udane dryblingi",
+      "8 odzyskanych piłek"
+     ],
+     "x": 55.9,
+     "y": 78.7,
+     "id": 853
+    },
+    {
+     "n": "Jacob Murphy",
+     "nr": 23,
+     "klub": "Newcastle",
+     "ocena": 7.85,
+     "poz": "M",
+     "mecz": "Newcastle – Man City 1:2",
+     "liga": "Premier League",
+     "min": 73,
+     "za": [
+      "1 gol",
+      "3 kluczowe podania"
+     ],
+     "x": 61.5,
+     "y": 30.6,
+     "id": 706
+    }
+   ],
+   "gwiazda": {
+    "n": "João Pedro",
+    "nr": 9,
+    "klub": "Chelsea",
+    "ocena": 9.5,
+    "poz": "F",
+    "mecz": "Coventry – Chelsea 1:3",
+    "liga": "Premier League",
+    "min": 66,
+    "za": [
+     "3 gole"
+    ],
+    "x": 63.2,
+    "y": 57.5,
+    "id": 390
+   }
+  },
+  "LL": {
+   "nazwa": "La Liga",
+   "id": "2026-12-21",
+   "od": "2026-12-19",
+   "do": "2026-12-21",
+   "mecze": 10,
+   "formacja": "3-4-3",
+   "srednia": 8.55,
+   "linie": [
+    [
+     {
+      "n": "Thibaut Courtois",
+      "nr": 1,
+      "klub": "Real Madryt",
+      "ocena": 8.3,
+      "poz": "G",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "7 obron",
+       "0,53 gola uratowane"
+      ],
+      "x": 7.2,
+      "y": 48.3,
+      "id": 585
+     }
+    ],
+    [
+     {
+      "n": "Adrià Pedrosa",
+      "nr": 17,
+      "klub": "Rayo Vallecano",
+      "ocena": 7.8,
+      "poz": "D",
+      "mecz": "Rayo Vallecano – Málaga 3:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "5 odbiorów i przechwytów"
+      ],
+      "x": 47.1,
+      "y": 78.7,
+      "id": 2771
+     },
+     {
+      "n": "Ibrahima Konaté",
+      "nr": 16,
+      "klub": "Real Madryt",
+      "ocena": 7.8,
+      "poz": "D",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "10 wybić"
+      ],
+      "x": 30.1,
+      "y": 32.5,
+      "id": 324
+     },
+     {
+      "n": "Marcos Llorente",
+      "nr": 14,
+      "klub": "Atlético Madryt",
+      "ocena": 8.55,
+      "poz": "D",
+      "mecz": "Celta Vigo – Atlético Madryt 0:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "69 podań"
+      ],
+      "x": 45.2,
+      "y": 16.5,
+      "id": 3832
+     }
+    ],
+    [
+     {
+      "n": "Yan Diomande",
+      "nr": 25,
+      "klub": "Real Madryt",
+      "ocena": 8.3,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 89,
+      "za": [
+       "4 udane dryblingi",
+       "8 wygranych pojedynków",
+       "2 kluczowe podania"
+      ],
+      "x": 61.3,
+      "y": 82.5,
+      "id": 2895
+     },
+     {
+      "n": "Jude Bellingham",
+      "nr": 5,
+      "klub": "Real Madryt",
+      "ocena": 8.4,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 88,
+      "za": [
+       "1 gol",
+       "2 kluczowe podania",
+       "3 udane dryblingi"
+      ],
+      "x": 56.9,
+      "y": 59.6,
+      "id": 592
+     },
+     {
+      "n": "Rodri",
+      "nr": 16,
+      "klub": "Barcelona",
+      "ocena": 9.55,
+      "poz": "M",
+      "mecz": "Barcelona – Real Sociedad 3:0",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "1 asysta",
+       "107 podań",
+       "3 kluczowe podania"
+      ],
+      "x": 43.8,
+      "y": 48.8,
+      "id": 4267
+     },
+     {
+      "n": "Arda Güler",
+      "nr": 15,
+      "klub": "Real Madryt",
+      "ocena": 9.05,
+      "poz": "M",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+      "liga": "La Liga",
+      "min": 81,
+      "za": [
+       "1 asysta",
+       "4 kluczowe podania",
+       "8 odzyskanych piłek"
+      ],
+      "x": 52.0,
+      "y": 33.0,
+      "id": 597
+     }
+    ],
+    [
+     {
+      "n": "Georges Mikautadze",
+      "nr": 9,
+      "klub": "Villarreal",
+      "ocena": 8.65,
+      "poz": "F",
+      "mecz": "Osasuna – Villarreal 1:3",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "2 kluczowe podania"
+      ],
+      "x": 68.0,
+      "y": 61.4,
+      "id": 1776
+     },
+     {
+      "n": "Adrián Niño",
+      "nr": 21,
+      "klub": "Málaga",
+      "ocena": 8.65,
+      "poz": "F",
+      "mecz": "Rayo Vallecano – Málaga 3:2",
+      "liga": "La Liga",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "3 udane dryblingi"
+      ],
+      "x": 68.6,
+      "y": 55.1,
+      "id": 28408
+     },
+     {
+      "n": "Raphinha",
+      "nr": 11,
+      "klub": "Barcelona",
+      "ocena": 8.95,
+      "poz": "F",
+      "mecz": "Barcelona – Real Sociedad 3:0",
+      "liga": "La Liga",
+      "min": 72,
+      "za": [
+       "2 gole",
+       "1 asysta",
+       "4 kluczowe podania"
+      ],
+      "x": 63.1,
+      "y": 50.2,
+      "id": 747
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Kylian Mbappé",
+     "nr": 10,
+     "klub": "Real Madryt",
+     "ocena": 8.3,
+     "poz": "F",
+     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
+     "liga": "La Liga",
+     "min": 88,
+     "za": [
+      "2 gole",
+      "1 asysta",
+      "2 kluczowe podania"
+     ],
+     "x": 70.5,
+     "y": 56.5,
+     "id": 594
+    },
+    {
+     "n": "Matías Dituro",
+     "nr": 1,
+     "klub": "Elche",
+     "ocena": 8.2,
+     "poz": "G",
+     "mecz": "Alavés – Elche 2:0",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "5 obron",
+      "1,23 gola uratowane"
+     ],
+     "x": 12.0,
+     "y": 51.4,
+     "id": 2774
+    },
+    {
+     "n": "Robert Navarro",
+     "nr": 23,
+     "klub": "Athletic Bilbao",
+     "ocena": 8.15,
+     "poz": "M",
+     "mecz": "Athletic Bilbao – Betis 2:1",
+     "liga": "La Liga",
+     "min": 80,
+     "za": [
+      "1 gol",
+      "5 udanych dryblingów",
+      "10 wygranych pojedynków"
+     ],
+     "x": 63.8,
+     "y": 34.8,
+     "id": 2132
+    },
+    {
+     "n": "David Soria",
+     "nr": 13,
+     "klub": "Getafe",
+     "ocena": 7.9,
+     "poz": "G",
+     "mecz": "Getafe – Levante 1:0",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "2 obrony",
+      "0,44 gola uratowane"
+     ],
+     "x": 12.4,
+     "y": 45.4,
+     "id": 2736
+    },
+    {
+     "n": "Nico Williams",
+     "nr": 10,
+     "klub": "Athletic Bilbao",
+     "ocena": 7.9,
+     "poz": "M",
+     "mecz": "Athletic Bilbao – Betis 2:1",
+     "liga": "La Liga",
+     "min": 90,
+     "za": [
+      "1 gol",
+      "10 wygranych pojedynków",
+      "4 udane dryblingi"
+     ],
+     "x": 65.7,
+     "y": 73.8,
+     "id": 571
+    }
+   ],
+   "gwiazda": {
+    "n": "Rodri",
+    "nr": 16,
+    "klub": "Barcelona",
+    "ocena": 9.55,
+    "poz": "M",
+    "mecz": "Barcelona – Real Sociedad 3:0",
+    "liga": "La Liga",
+    "min": 90,
+    "za": [
+     "1 asysta",
+     "107 podań",
+     "3 kluczowe podania"
+    ],
+    "x": 43.8,
+    "y": 48.8,
+    "id": 4267
+   }
+  },
+  "SA": {
+   "nazwa": "Serie A",
+   "id": "2026-12-20",
+   "od": "2026-12-18",
+   "do": "2026-12-20",
+   "mecze": 10,
+   "formacja": "3-4-3",
+   "srednia": 8.28,
+   "linie": [
+    [
+     {
+      "n": "Christos Mandas",
+      "nr": 35,
+      "klub": "Lazio",
+      "ocena": 8.75,
+      "poz": "G",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "6 obron",
+       "1,25 gola uratowane"
+      ],
+      "x": 10.8,
+      "y": 49.9,
+      "id": 2023
+     }
+    ],
+    [
+     {
+      "n": "Christian Kabasele",
+      "nr": 27,
+      "klub": "Udinese",
+      "ocena": 7.85,
+      "poz": "D",
+      "mecz": "Genoa – Udinese 0:2",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "15 wybić",
+       "7 wygranych pojedynków"
+      ],
+      "x": 25.6,
+      "y": 47.4,
+      "id": 2564
+     },
+     {
+      "n": "Manuel Akanji",
+      "nr": 25,
+      "klub": "Inter",
+      "ocena": 7.6,
+      "poz": "D",
+      "mecz": "Lecce – Inter 1:5",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "9 wybić",
+       "69 podań",
+       "7 wygranych pojedynków"
+      ],
+      "x": 30.3,
+      "y": 45.7,
+      "id": 1679
+     },
+     {
+      "n": "Matteo Palma",
+      "nr": 16,
+      "klub": "Udinese",
+      "ocena": 7.7,
+      "poz": "D",
+      "mecz": "Genoa – Udinese 0:2",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "11 wygranych pojedynków",
+       "5 odbiorów i przechwytów"
+      ],
+      "x": 38.7,
+      "y": 21.5,
+      "id": 2580
+     }
+    ],
+    [
+     {
+      "n": "Nicolò Rovella",
+      "nr": 6,
+      "klub": "Lazio",
+      "ocena": 8.95,
+      "poz": "M",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "6 odbiorów i przechwytów",
+       "10 wygranych pojedynków"
+      ],
+      "x": 39.4,
+      "y": 65.9,
+      "id": 4685
+     },
+     {
+      "n": "Scott McTominay",
+      "nr": 8,
+      "klub": "Napoli",
+      "ocena": 8.15,
+      "poz": "M",
+      "mecz": "Atalanta – Napoli 2:2",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "3 kluczowe podania",
+       "7 odzyskanych piłek"
+      ],
+      "x": 51.3,
+      "y": 62.9,
+      "id": 1088
+     },
+     {
+      "n": "Aleksandar Stanković",
+      "nr": 5,
+      "klub": "Inter",
+      "ocena": 8.05,
+      "poz": "M",
+      "mecz": "Lecce – Inter 1:5",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "7 odbiorów i przechwytów",
+       "103 podania",
+       "11 odzyskanych piłek"
+      ],
+      "x": 40.2,
+      "y": 46.3,
+      "id": 3539
+     },
+     {
+      "n": "Nicolò Barella",
+      "nr": 23,
+      "klub": "Inter",
+      "ocena": 8.35,
+      "poz": "M",
+      "mecz": "Lecce – Inter 1:5",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "83 podania"
+      ],
+      "x": 49.3,
+      "y": 30.1,
+      "id": 1683
+     }
+    ],
+    [
+     {
+      "n": "Nikola Krstović",
+      "nr": 90,
+      "klub": "Atalanta",
+      "ocena": 8.3,
+      "poz": "F",
+      "mecz": "Atalanta – Napoli 2:2",
+      "liga": "Serie A",
+      "min": 79,
+      "za": [
+       "1 gol",
+       "7 wygranych pojedynków"
+      ],
+      "x": 71.1,
+      "y": 60.1,
+      "id": 1311
+     },
+     {
+      "n": "Nicolò Cambiaghi",
+      "nr": 28,
+      "klub": "Bologna",
+      "ocena": 8.4,
+      "poz": "F",
+      "mecz": "Fiorentina – Bologna 1:3",
+      "liga": "Serie A",
+      "min": 90,
+      "za": [
+       "12 wygranych pojedynków",
+       "5 odbiorów i przechwytów",
+       "3 udane dryblingi"
+      ],
+      "x": 56.6,
+      "y": 31.2,
+      "id": 958
+     },
+     {
+      "n": "Gustav Isaksen",
+      "nr": 11,
+      "klub": "Lazio",
+      "ocena": 9.0,
+      "poz": "F",
+      "mecz": "Frosinone – Lazio 2:6",
+      "liga": "Serie A",
+      "min": 65,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "4 udane dryblingi"
+      ],
+      "x": 57.7,
+      "y": 18.6,
+      "id": 2014
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Lucas Perri",
+     "nr": 20,
+     "klub": "Torino",
+     "ocena": 8.4,
+     "poz": "G",
+     "mecz": "Torino – Cagliari 1:0",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "5 obron",
+      "0,78 gola uratowane"
+     ],
+     "x": 13.8,
+     "y": 50.1,
+     "id": 362
+    },
+    {
+     "n": "Elia Caprile",
+     "nr": 1,
+     "klub": "Cagliari",
+     "ocena": 8.2,
+     "poz": "G",
+     "mecz": "Torino – Cagliari 1:0",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "4 obrony",
+      "0,58 gola uratowane"
+     ],
+     "x": 11.7,
+     "y": 51.7,
+     "id": 2198
+    },
+    {
+     "n": "Guglielmo Vicario",
+     "nr": 25,
+     "klub": "Juventus",
+     "ocena": 8.1,
+     "poz": "G",
+     "mecz": "Roma – Juventus 0:3",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "6 obron",
+      "0,83 gola uratowane"
+     ],
+     "x": 7.7,
+     "y": 51.3,
+     "id": 718
+    },
+    {
+     "n": "Justin Bijlow",
+     "nr": 1,
+     "klub": "Genoa",
+     "ocena": 8.0,
+     "poz": "G",
+     "mecz": "Genoa – Udinese 0:2",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "6 obron",
+      "1,01 gola uratowane"
+     ],
+     "x": 9.0,
+     "y": 50.4,
+     "id": 3375
+    },
+    {
+     "n": "Jens Odgaard",
+     "nr": 21,
+     "klub": "Bologna",
+     "ocena": 7.95,
+     "poz": "F",
+     "mecz": "Fiorentina – Bologna 1:3",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "1 gol"
+     ],
+     "x": 59.2,
+     "y": 43.7,
+     "id": 954
+    }
+   ],
+   "gwiazda": {
+    "n": "Gustav Isaksen",
+    "nr": 11,
+    "klub": "Lazio",
+    "ocena": 9.0,
+    "poz": "F",
+    "mecz": "Frosinone – Lazio 2:6",
+    "liga": "Serie A",
+    "min": 65,
+    "za": [
+     "1 gol",
+     "1 asysta",
+     "4 udane dryblingi"
+    ],
+    "x": 57.7,
+    "y": 18.6,
+    "id": 2014
+   }
+  },
+  "LM": {
+   "nazwa": "Liga Mistrzów",
+   "id": "2026-12-09",
+   "od": "2026-12-08",
+   "do": "2026-12-09",
+   "mecze": 18,
+   "formacja": "3-4-3",
+   "srednia": 8.88,
+   "linie": [
+    [
+     {
+      "n": "Diogo Costa",
+      "nr": 99,
+      "klub": "Porto",
+      "ocena": 8.25,
+      "poz": "G",
+      "mecz": "Liverpool – Porto 1:2",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "6 obron",
+       "0,81 gola uratowane"
+      ],
+      "x": 9.5,
+      "y": 49.8,
+      "id": 996
+     }
+    ],
+    [
+     {
+      "n": "Mykola Matvienko",
+      "nr": 22,
+      "klub": "Szachtar Donieck",
+      "ocena": 8.2,
+      "poz": "D",
+      "mecz": "Slovan Bratysława – Szachtar Donieck 0:3",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "132 podania",
+       "2 kluczowe podania"
+      ],
+      "x": 41.2,
+      "y": 68.5,
+      "id": 12619
+     },
+     {
+      "n": "Willian Pacho",
+      "nr": 51,
+      "klub": "PSG",
+      "ocena": 8.15,
+      "poz": "D",
+      "mecz": "Aston Villa – PSG 1:1",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "4 odbiory i przechwyty",
+       "7 odzyskanych piłek"
+      ],
+      "x": 30.3,
+      "y": 60.4,
+      "id": 2245
+     },
+     {
+      "n": "Armando Obispo",
+      "nr": 4,
+      "klub": "PSV",
+      "ocena": 8.15,
+      "poz": "D",
+      "mecz": "PSV – Atlético Madryt 1:1",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "64 podania",
+       "4 odbiory i przechwyty",
+       "6 wybić"
+      ],
+      "x": 38.7,
+      "y": 49.7,
+      "id": 3518
+     }
+    ],
+    [
+     {
+      "n": "David Jurásek",
+      "nr": 39,
+      "klub": "Slavia Praga",
+      "ocena": 9.6,
+      "poz": "M",
+      "mecz": "Bayern – Slavia Praga 3:5",
+      "liga": "Liga Mistrzów",
+      "min": 86,
+      "za": [
+       "2 gole",
+       "2 asysty",
+       "2 kluczowe podania"
+      ],
+      "x": 41.8,
+      "y": 84.8,
+      "id": 5843
+     },
+     {
+      "n": "Bradley Barcola",
+      "nr": 29,
+      "klub": "Liverpool",
+      "ocena": 8.85,
+      "poz": "M",
+      "mecz": "Liverpool – Porto 1:2",
+      "liga": "Liga Mistrzów",
+      "min": 73,
+      "za": [
+       "1 asysta",
+       "4 kluczowe podania",
+       "4 udane dryblingi"
+      ],
+      "x": 63.4,
+      "y": 77.3,
+      "id": 2261
+     },
+     {
+      "n": "Marlon Gomes",
+      "nr": 6,
+      "klub": "Szachtar Donieck",
+      "ocena": 9.3,
+      "poz": "M",
+      "mecz": "Slovan Bratysława – Szachtar Donieck 0:3",
+      "liga": "Liga Mistrzów",
+      "min": 89,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "5 kluczowych podań"
+      ],
+      "x": 57.6,
+      "y": 64.0,
+      "id": 12622
+     },
+     {
+      "n": "Michael Olise",
+      "nr": 17,
+      "klub": "Bayern",
+      "ocena": 8.75,
+      "poz": "M",
+      "mecz": "Bayern – Slavia Praga 3:5",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "6 kluczowych podań",
+       "8 udanych dryblingów"
+      ],
+      "x": 74.0,
+      "y": 23.2,
+      "id": 2467
+     }
+    ],
+    [
+     {
+      "n": "Kylian Mbappé",
+      "nr": 10,
+      "klub": "Real Madryt",
+      "ocena": 9.4,
+      "poz": "F",
+      "mecz": "Arsenal – Real Madryt 2:4",
+      "liga": "Liga Mistrzów",
+      "min": 90,
+      "za": [
+       "2 gole",
+       "4 udane dryblingi"
+      ],
+      "x": 62.7,
+      "y": 55.7,
+      "id": 594
+     },
+     {
+      "n": "Barış Alper Yılmaz",
+      "nr": 53,
+      "klub": "Galatasaray",
+      "ocena": 9.05,
+      "poz": "F",
+      "mecz": "AEK Ateny – Galatasaray 3:3",
+      "liga": "Liga Mistrzów",
+      "min": 89,
+      "za": [
+       "2 gole",
+       "7 wygranych pojedynków"
+      ],
+      "x": 74.1,
+      "y": 48.5,
+      "id": 3734
+     },
+     {
+      "n": "Florian Thauvin",
+      "nr": 10,
+      "klub": "Lens",
+      "ocena": 10.0,
+      "poz": "F",
+      "mecz": "Lens – Bodø/Glimt 4:0",
+      "liga": "Liga Mistrzów",
+      "min": 88,
+      "za": [
+       "2 gole",
+       "2 asysty",
+       "5 kluczowych podań"
+      ],
+      "x": 62.0,
+      "y": 28.5,
+      "id": 1414
+     }
+    ]
+   ],
+   "lawka": [
+    {
+     "n": "Ayoze Pérez",
+     "nr": 22,
+     "klub": "Villarreal",
+     "ocena": 8.75,
+     "poz": "F",
+     "mecz": "Villarreal – Sabah 4:2",
+     "liga": "Liga Mistrzów",
+     "min": 63,
+     "za": [
+      "2 gole",
+      "4 kluczowe podania"
+     ],
+     "x": 65.9,
+     "y": 50.2,
+     "id": 1774
+    },
+    {
+     "n": "Pape Gueye",
+     "nr": 18,
+     "klub": "Villarreal",
+     "ocena": 8.65,
+     "poz": "M",
+     "mecz": "Villarreal – Sabah 4:2",
+     "liga": "Liga Mistrzów",
+     "min": 90,
+     "za": [
+      "1 gol",
+      "7 odbiorów i przechwytów",
+      "8 odzyskanych piłek"
+     ],
+     "x": 48.6,
+     "y": 48.0,
+     "id": 1771
+    },
+    {
+     "n": "Florian Wirtz",
+     "nr": 7,
+     "klub": "Liverpool",
+     "ocena": 8.6,
+     "poz": "M",
+     "mecz": "Liverpool – Porto 1:2",
+     "liga": "Liga Mistrzów",
+     "min": 90,
+     "za": [
+      "1 gol",
+      "5 kluczowych podań",
+      "4 odbiory i przechwyty"
+     ],
+     "x": 64.0,
+     "y": 61.4,
+     "id": 330
+    },
+    {
+     "n": "Mason Greenwood",
+     "nr": 11,
+     "klub": "Fenerbahçe",
+     "ocena": 8.55,
+     "poz": "F",
+     "mecz": "LASK – Fenerbahçe 2:2",
+     "liga": "Liga Mistrzów",
+     "min": 87,
+     "za": [
+      "1 gol",
+      "2 kluczowe podania",
+      "7 wygranych pojedynków"
+     ],
+     "x": 61.7,
+     "y": 28.8,
+     "id": 1929
+    },
+    {
+     "n": "Oskar Kubiak",
+     "nr": 8,
+     "klub": "Slavia Praga",
+     "ocena": 8.45,
+     "poz": "F",
+     "mecz": "Bayern – Slavia Praga 3:5",
+     "liga": "Liga Mistrzów",
+     "min": 67,
+     "za": [
+      "2 gole",
+      "6 odbiorów i przechwytów"
+     ],
+     "x": 43.3,
+     "y": 73.4,
+     "id": 13756
+    }
+   ],
+   "gwiazda": {
+    "n": "Florian Thauvin",
+    "nr": 10,
+    "klub": "Lens",
+    "ocena": 10.0,
+    "poz": "F",
+    "mecz": "Lens – Bodø/Glimt 4:0",
+    "liga": "Liga Mistrzów",
+    "min": 88,
+    "za": [
+     "2 gole",
+     "2 asysty",
+     "5 kluczowych podań"
+    ],
+    "x": 62.0,
+    "y": 28.5,
+    "id": 1414
+   }
+  }
+ }
 }

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rhc import anomalia, gemini, mecz, przebieg, symulacja              # noqa: E402
+from rhc import anomalia, gemini, gracz_sezonu, mecz, przebieg, symulacja              # noqa: E402
 from rhc.cwiczenia import CWICZENIA, SEKCJE                              # noqa: E402
 from rhc.kluby import ten_sam                                            # noqa: E402
 
@@ -70,13 +70,23 @@ class Testy(unittest.TestCase):
             self.assertAlmostEqual(sum(przebieg.bilans(m, False).values()), 0)
 
     def test_symulacja_daje_kazdemu_miejsce(self):
-        t = [{"team_id": i, "team_name": str(i), "played": 4, "xg_games": 4, "xgf": 8 - i, "xga": 3 + i, "gf": 8 - i, "ga": 3 + i, "pts": 9 - 2 * i, "form": "WWD"} for i in range(4)]
+        t = [{"team_id": i, "team_name": str(i), "played": 4, "xg_games": 4, "xgf": 8 - i, "xga": 3 + i, "gf": 8 - i, "ga": 3 + i, "pts": 9 - 2 * i, "form": "WWD", "position": i + 1} for i in range(4)]
         m = [{"home_team_id": a, "away_team_id": b, "status": "notstarted"} for a in range(4) for b in range(4) if a != b]
         s = symulacja.sezon(t, m)
         for i in range(4):
             self.assertAlmostEqual(sum(s[i]["miejsca"].values()), 1)
         self.assertGreater(s[0]["pkt"], s[3]["pkt"])
         self.assertEqual(symulacja.power(t)[0]["id"], 0)
+        self.assertAlmostEqual(sum(w for _, w, _ in symulacja.SKLADNIKI.values()), 1)
+        self.assertTrue(all(0 <= x["power"] <= 100 for x in symulacja.power(t)))
+
+    def test_punkty_gracza_sezonu(self):
+        w = [{"player_id": 1, "minutes_played": 90, "rating": 8.0, "bsd_rating": 8.0}, {"player_id": 2, "minutes_played": 45, "rating": 7.0, "bsd_rating": 7.0}, {"player_id": 3, "minutes_played": 0, "rating": 9.0}]
+        p = gracz_sezonu.punkty(w)
+        self.assertAlmostEqual(p[1][0], 2.5)
+        self.assertAlmostEqual(p[2][0], 0.5)
+        self.assertNotIn(3, p)
+        self.assertAlmostEqual(gracz_sezonu.punkty(w, 1.25)[1][0], 3.125)
 
 
 if __name__ == "__main__":

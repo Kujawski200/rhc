@@ -1,0 +1,21 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Power{% endblock %}
+{% block tresc %}
+<h1>Power</h1>
+{% if d and d.ligi %}
+<p class="lead">Siła drużyny w jednej liczbie. 50 to średnia jej rozgrywek, dlatego porównuj drużyny w obrębie jednej tabeli.</p>
+<div class="zakladki" role="group" aria-label="Rozgrywki">{% for k, x in d.ligi.items() %}<button type="button" data-cel="{{ k }}">{{ x.nazwa }}</button>{% endfor %}</div>
+{% for k, x in d.ligi.items() %}
+<section class="zakladka" id="{{ k }}">
+<h2>{{ x.nazwa }}</h2>
+<div class="przewijaj"><table class="dane tabela-power"><thead><tr><th scope="col"><span class="ukryty">Kolejność</span></th><th scope="col">Drużyna</th><th scope="col">Power</th>{% if d.od %}<th scope="col">Zmiana</th>{% endif %}{% for s in d.skladniki.values() %}<th scope="col">{{ s[0] }}</th>{% endfor %}<th scope="col">W tabeli</th></tr></thead><tbody>
+{% for p in x.druzyny %}<tr><td class="l">{{ loop.index }}</td><th scope="row"><span class="z-odznaka">{{ odznaka(p.n) }}{{ p.n }}</span></th><td class="glowna"><span class="l">{{ p.power }}</span><i style="--w:{{ p.power }}%"></i></td>{% if d.od %}<td class="l">{{ "–" if p.zmiana is none else (0 if p.zmiana == 0 else p.zmiana|zl(0)) }}</td>{% endif %}{% for s in d.skladniki %}<td class="l">{{ p[s] }}</td>{% endfor %}<td class="l">{{ p.miejsce }}.</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+{% endfor %}
+<h2 class="odstep">Z czego się składa</h2>
+<dl class="cechy">{% for s in d.skladniki.values() %}<div><dt>{{ s[0] }}, {{ (100 * s[1])|l(0) }}%</dt><dd>{{ s[2] }}</dd></div>{% endfor %}</dl>
+<p class="uwaga">Stan na {{ d.data|data_pl }}.{% if d.od %} Zmiana liczona od {{ d.od|data_pl }}.{% else %} Zmiana tydzień do tygodnia pojawi się po następnym wydaniu.{% endif %}</p>
+{% else %}<p>Ranking pojawi się po najbliższym pobraniu danych.</p>{% endif %}
+{% endblock %}

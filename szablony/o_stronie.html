@@ -1,0 +1,26 @@
+{% extends "baza.html" %}
+{% block tytul %}O stronie{% endblock %}
+{% block tresc %}
+<article class="metodologia">
+<h1>O stronie</h1>
+<p class="lead">{{ strona.nazwa }} sprawdza, czy wynik meczu mówi prawdę o grze. Program sam zbiera dane, wybiera temat i pisze analizę.</p>
+
+<h2>Co tu znajdziesz</h2>
+<dl class="cechy">
+<div><dt><a href="analizy.html">Analizy</a></dt><dd>Trzy rodzaje tekstów: mecz z dziwnym wynikiem, forma jednej drużyny i wpływ jednego zawodnika.</dd></div>
+<div><dt><a href="dziwne-mecze.html">Dziwne mecze</a></dt><dd>Mecze ostatniej kolejki od najmniej do najbardziej zaskakującego.</dd></div>
+<div><dt><a href="jedenastka.html">Jedenastka</a></dt><dd>Najlepsi zawodnicy kolejki, osobno z lig krajowych i z Ligi Mistrzów.</dd></div>
+<div><dt><a href="gracz-sezonu.html">Gracz sezonu</a></dt><dd>Wyścig, w którym liczy się każdy mecz od początku sezonu.</dd></div>
+<div><dt><a href="power.html">Power</a></dt><dd>Siła wszystkich drużyn w jednej liczbie od 0 do 100.</dd></div>
+<div><dt><a href="barca-real.html">Barca–Real</a></dt><dd>Oba kluby obok siebie: sezon, wielkie mecze, prognoza i pojedynki.</dd></div>
+<div><dt><a href="schematy.html">Schematy gry</a></dt><dd>Animacje pokazujące, jak działa kontratak, pressing albo rzut rożny, z przykładami z prawdziwych meczów.</dd></div>
+</dl>
+
+<h2>Jak powstaje</h2>
+<p>W poniedziałek i czwartek rano program pobiera mecze Premier League, La Liga, Serie A i Ligi Mistrzów. Sprawdza, czy dane są pełne, liczy wskaźniki i wybiera to, co najbardziej odstaje od normy. Zdania układa z gotowych liczb, a Gemini poprawia w nich styl. Nikt nie wpisuje tekstów ręcznie.</p>
+<p>Każde zdanie ma oznaczenie: fakt, hipoteza albo kontekst. Dzięki temu widać, co wynika z danych, a co jest tylko możliwym wyjaśnieniem. Szczegóły są w <a href="metodologia.html">metodologii</a>.</p>
+
+<h2>Czym jest ten projekt</h2>
+<p>To praca studencka o korzystaniu ze sztucznej inteligencji. Pomysł i decyzje piłkarskie są autora, kod napisał Claude, a styl tekstów poprawia Gemini. Całość działa na darmowych danych i narzędziach. Zużycie AI pokazuje <a href="zuzycie.html">licznik limitów</a>, a kod jest <a href="https://github.com/Kujawski200/rhc">otwarty na GitHubie</a>.</p>
+</article>
+{% endblock %}

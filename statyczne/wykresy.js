@@ -162,12 +162,15 @@
     k.w.forEach(v => { el("line", { x1: L, x2: W - P, y1: Y(v), y2: Y(v), stroke: v ? K.siatka : K.os }, s); el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, s, l(v, k.m)); });
     const co = Math.ceil(n / Math.max(2, Math.floor((W - L - P) / 64)));
     d.etykiety.forEach((e, i) => { if ((n - 1 - i) % co === 0) el("text", { x: X(i), y: H - 10, "text-anchor": "middle" }, s, e.replace("mecz ", "")); });
-    const konce = d.serie.map(x => Y(x.w.at(-1)));
+    const konce = d.serie.map(x => Y(x.w.at(-1))), podpisy = [...konce];
+    // etykiety na końcach linii nie mogą na siebie wchodzić
+    const kol = konce.map((_, i) => i).sort((a, b) => konce[a] - konce[b]);
+    kol.forEach((j, i) => { if (i) podpisy[j] = Math.max(podpisy[j], podpisy[kol[i - 1]] + 15); });
+    const nadmiar = Math.max(0, podpisy[kol.at(-1)] - (H - D)); kol.forEach(j => { podpisy[j] -= nadmiar; });
     d.serie.forEach((x, j) => {
       el("path", { d: x.w.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join(""), fill: "none", stroke: SERIE[j], "stroke-width": 2.5, "stroke-linejoin": "round" }, s);
       el("circle", { cx: X(n - 1), cy: konce[j], r: 5, fill: SERIE[j], stroke: "#000", "stroke-width": 2 }, s);
-      const blisko = d.serie.length > 1 && Math.abs(konce[0] - konce[1]) < 15;
-      el("text", { x: X(n - 1) + 9, y: konce[j] + 4 + (blisko ? (konce[j] <= konce[1 - j] ? -8 : 8) : 0), class: "jasny" }, s, l(x.w.at(-1), m));
+      el("text", { x: X(n - 1) + 9, y: podpisy[j] + 4, class: "jasny" }, s, l(x.w.at(-1), m));
     });
     const krok = n > 1 ? (W - L - P) / (n - 1) : W;
     d.etykiety.forEach((e, i) => opisz(el("rect", { x: X(i) - krok / 2, y: G, width: krok, height: H - D - G, fill: "transparent" }, s), [e, ...d.serie.map(x => `${x.n}: ${l(x.w[i], m)}`)].join("\n")));
@@ -375,6 +378,15 @@
     punkty.forEach((li, i) => { li.style.cursor = "pointer"; li.addEventListener("click", () => { reczny = true; graj(false); t = i * (CZAS + PAUZA) + CZAS; faza = -2; ustaw(); }); });
     ustaw();
     if (!spokojnie) new IntersectionObserver(w => { if (!reczny) graj(w[0].isIntersecting); else if (!w[0].isIntersecting && gra) graj(false); }, { threshold: .5 }).observe(c.querySelector(".scena"));
+  });
+
+  /* --- zakładki --- */
+  document.querySelectorAll(".zakladki").forEach(z => {
+    const g = [...z.querySelectorAll("button")];
+    const pokaz = k => g.forEach(b => { b.setAttribute("aria-pressed", b.dataset.cel === k); document.getElementById(b.dataset.cel).hidden = b.dataset.cel !== k; });
+    const zHasha = () => { const h = decodeURIComponent(location.hash.slice(1)); if (g.some(b => b.dataset.cel === h)) pokaz(h); };
+    g.forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.cel); pokaz(b.dataset.cel); }));
+    pokaz(g[0].dataset.cel); zHasha(); addEventListener("hashchange", zHasha);
   });
 
   /* --- filtrowanie po tagach --- */

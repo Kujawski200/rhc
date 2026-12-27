@@ -1,0 +1,28 @@
+{% extends "baza.html" %}
+{% import "makra.html" as m with context %}
+{% block tytul %}Gracz sezonu{% endblock %}
+{% block tresc %}
+<h1>Kto idzie po gracza sezonu</h1>
+{% if d and d.tabele %}
+{% set top = d.tabele.razem.gracze %}
+<p class="lead">Wyścig po {{ d.mecze }} meczach czterech rozgrywek. Prowadzi {{ top[0].n }}{% if top|length > 1 %}, a przewaga nad drugim miejscem to {{ (top[0].pkt - top[1].pkt)|l(1) }} pkt{% endif %}.</p>
+<div class="podium">{% for z in top[:3] %}<div>{{ koszulka(z.klub, z.n, z.nr) }}{{ cyfry(z.pkt|round|int) }}<b>{{ z.n }}</b><span>{{ z.klub }}</span></div>{% endfor %}</div>
+{% if d.tygodnie|length > 2 %}
+{% set et = [] %}{% for t in d.tygodnie %}{% set _ = et.append(t[8:10] ~ "." ~ t[5:7]) %}{% endfor %}
+{% set serie = [] %}{% for z in top[:3] if z.seria %}{% set _ = serie.append({"n": z.n, "w": z.seria}) %}{% endfor %}
+{{ m.wykres({"typ": "trend", "tytul": "Punkty tydzień po tygodniu", "opis": "Pierwsza trójka, suma od początku sezonu.", "dane": {"etykiety": et, "serie": serie, "miejsca": 0}}, "wyscig") }}
+{% endif %}
+<div class="zakladki" role="group" aria-label="Rozgrywki">{% for k, x in d.tabele.items() %}<button type="button" data-cel="{{ k }}">{{ x.nazwa }}</button>{% endfor %}</div>
+{% for k, x in d.tabele.items() %}{% set maks = x.gracze|map(attribute="pkt")|max %}
+<section class="zakladka" id="{{ k }}">
+<h2>{{ x.nazwa }}</h2>
+<ol class="wyscig">{% for z in x.gracze %}
+<li><span class="msc l">{{ z.miejsce }}</span>{{ koszulka(z.klub, z.n, z.nr) }}<div><div class="kto"><b>{{ z.n }}</b><span>{{ z.klub }}</span><span class="ruch">{% if z.bylo is none %}nowy{% elif z.bylo > z.miejsce %}▲ {{ z.bylo - z.miejsce }}{% elif z.bylo < z.miejsce %}▼ {{ z.miejsce - z.bylo }}{% endif %}</span><span class="l pkt">{{ z.pkt|l(1) }}</span></div><i style="--w:{{ (100 * z.pkt / maks)|round(1) }}%"></i><p>{{ odmiana(z.gole, "gol", "gole", "goli") }}, {{ odmiana(z.asysty, "asysta", "asysty", "asyst") }}, średnia ocena {{ z.ocena|l }}, {{ odmiana(z.mecze, "mecz", "mecze", "meczów") }}, najlepszy na boisku {{ odmiana(z.naj, "raz", "razy", "razy") }}. Prognoza na koniec: {{ z.prognoza }}.</p></div></li>
+{% endfor %}</ol>
+</section>
+{% endfor %}
+<h2 class="odstep">Jak zdobywa się punkty</h2>
+<p>Za mecz: ocena powyżej 6 razy część meczu spędzona na boisku. Ocena 8 przez 90 minut daje 2 punkty. Najlepszy zawodnik meczu dostaje pół punktu więcej, a mecze Ligi Mistrzów ważą o jedną czwartą więcej. Słaby mecz (ocena poniżej 6) odejmuje punkty.</p>
+<p class="uwaga">Strzałki pokazują zmianę miejsca w ostatnich siedmiu dniach. Prognoza zakłada tę samą średnią punktów w pozostałych meczach klubu, które są już w terminarzu. To ranking tego portalu, nie oficjalna nagroda. Oceny ma {{ d.mecze }} z {{ d.wszystkie }} rozegranych meczów. Stan na {{ d.data|data_pl }}.</p>
+{% else %}<p>Wyścig ruszy po najbliższym pobraniu danych.</p>{% endif %}
+{% endblock %}

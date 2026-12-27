@@ -5,18 +5,18 @@ Fazy: ruchy = dokąd biegnie zawodnik, pilka = kto ją ma na końcu fazy (albo p
 """
 
 SEKCJE = {
-    "atak": ("Atak pozycyjny", "Rywal stoi nisko i jest ustawiony. Trzeba go przesunąć, zanim się go minie."),
-    "kontratak": ("Kontratak i szybki atak", "Pierwsze sekundy po odbiorze, zanim rywal wróci za piłkę."),
-    "pressing": ("Pressing i reakcja po stracie", "Odbiór wysoko albo zatrzymanie kontry w zarodku."),
-    "obrona": ("Obrona nisko i w osłabieniu", "Zamknięty środek i czyste pole karne."),
-    "sfg": ("Stałe fragmenty gry", "Rzuty rożne i wolne, w ataku i w obronie."),
-    "wykonczenie": ("Wykończenie", "Ostatni kontakt pod presją."),
-    "koncowka": ("Zarządzanie wynikiem", "Ostatni kwadrans z prowadzeniem albo po stracie gola."),
+    "atak": ("Atak pozycyjny", "Gra przeciw drużynie, która stoi za piłką i jest już ustawiona. Nie ma tu wolnej przestrzeni, więc trzeba ją stworzyć: przesunąć blok rywala podaniami, wyciągnąć jednego obrońcę z linii i zagrać w miejsce, które zostawił."),
+    "kontratak": ("Kontratak i szybki atak", "Atak zaraz po odbiorze, kiedy rywal jest jeszcze rozrzucony po boisku. Liczy się czas: im mniej podań i im prostsza droga do bramki, tym mniej obrońców zdąży wrócić."),
+    "pressing": ("Pressing i reakcja po stracie", "Pressing to zorganizowane odbieranie piłki daleko od własnej bramki. Reakcja po stracie (kontrpressing) to pierwsze sekundy po jej utracie, gdy najbliżsi zawodnicy próbują ją od razu odzyskać albo zatrzymać kontratak."),
+    "obrona": ("Niski blok i gra w osłabieniu", "Niski blok to obrona całym zespołem blisko własnego pola karnego. Drużyna oddaje rywalowi piłkę i boki, a zamyka środek. Tak samo broni zespół, który gra w dziesięciu."),
+    "sfg": ("Stałe fragmenty gry (SFG)", "Rzuty rożne, wolne i inne wznowienia, które można przygotować wcześniej. Każdy zna swoje miejsce i moment startu, dlatego jeden schemat potrafi rozstrzygnąć wyrównany mecz."),
+    "wykonczenie": ("Wykończenie", "Ostatni kontakt przed bramką. O golu decyduje pozycja strzału, czas do dojścia obrońcy i to, czy pierwszy kontakt ustawia piłkę do uderzenia."),
+    "koncowka": ("Zarządzanie wynikiem", "Sposób gry zależny od wyniku i czasu. Prowadzący chce uspokoić mecz i trzymać piłkę daleko od bramki, przegrywający podnosi tempo i ryzyko."),
 }
 
 CWICZENIA = {
     "wycofanie": {
-        "sekcja": "atak", "kadra": "16–20 zawodników: dwie takie same strefy, rezerwowi wracają z piłką od linii środkowej.",
+        "sekcja": "atak", "kadra": "Dla 16–20 osób: dwie takie same strefy, rezerwowi wracają z piłką od linii środkowej.",
         "tytul": "Wejście za linię i podanie wsteczne",
         "cel": "Zamiana strzałów z dystansu na strzały z okolic 11. metra.",
         "organizacja": "Połowa boiska, 6 na 4 plus bramkarz. Serie po 4 minuty, 4 serie.",
@@ -31,7 +31,7 @@ CWICZENIA = {
                  {"opis": "Podanie wsteczne i strzał z pierwszej piłki.", "ruchy": {"a5": [34, 11]}, "pilka": "a5"},
                  {"opis": "Strzał w długi róg.", "ruchy": {"gk": [35.5, 1.5]}, "pilka": [31.5, 0]}]},
     "wykonczenie": {
-        "sekcja": "wykonczenie", "kadra": "16–20 zawodników: dwie bramki, cztery kolejki, przerwa między strzałami najwyżej 40 sekund.",
+        "sekcja": "wykonczenie", "kadra": "Dla 16–20 osób: dwie bramki, cztery kolejki, przerwa między strzałami najwyżej 40 sekund.",
         "tytul": "Szybkie wykończenie pod presją obrońcy",
         "cel": "Oddanie strzału w dwóch kontaktach, zanim obrońca zablokuje.",
         "organizacja": "Pole karne, 2 na 1 plus bramkarz. Zmiana po każdej akcji, 3 serie po 6 strzałów na zawodnika.",
@@ -43,7 +43,7 @@ CWICZENIA = {
                  {"opis": "Pierwszy kontakt w stronę bramki, obrońca zostaje za plecami.", "ruchy": {"a2": [31, 11], "b1": [35, 11.5], "a1": [27, 12], "gk": [33, 3]}, "pilka": "a2"},
                  {"opis": "Strzał, podający rusza na dobitkę.", "ruchy": {"a1": [30, 6], "gk": [34, 2.5]}, "pilka": [37, 0]}]},
     "koncowka": {
-        "sekcja": "koncowka", "kadra": "16–20 zawodników: 8 na 8 na całej szerokości, rezerwowi wchodzą jako zmiany w 5. minucie.",
+        "sekcja": "koncowka", "kadra": "Dla 16–20 osób: 8 na 8 na całej szerokości, rezerwowi wchodzą jako zmiany w 5. minucie.",
         "tytul": "Dowieźć wynik: 10 minut z prowadzeniem",
         "cel": "Utrzymanie piłki z dala od własnej bramki, gdy rywal atakuje całym zespołem.",
         "organizacja": "Połowa boiska, 6 na 6. Drużyna w niebieskich prowadzi 1:0 i ma do przetrwania 10 minut.",
@@ -58,7 +58,7 @@ CWICZENIA = {
                  {"opis": "Dwóch partnerów tworzy trójkąt i drużyna trzyma piłkę wysoko.", "ruchy": {"a5": [54, 42], "a4": [60, 32], "b4": [61, 40], "b5": [50, 40]}, "pilka": "a5"},
                  {"opis": "Powrót do tyłu zamiast straty: piłka zostaje w drużynie.", "ruchy": {"a4": [56, 33], "b5": [54, 39]}, "pilka": "a4"}]},
     "blok": {
-        "sekcja": "obrona", "kadra": "18 zawodników: 9 na 8 plus bramkarz. Przy 16 zagraj 8 na 7 i zdejmij jednego bocznego.",
+        "sekcja": "obrona", "kadra": "Dla 18 osób: 9 na 8 plus bramkarz. Przy 16 zagraj 8 na 7 i zdejmij jednego bocznego.",
         "tytul": "Przesuwanie w bloku 4-4-1 w osłabieniu",
         "cel": "Zamknięcie środka i zmuszenie rywala do gry bokiem przy grze w dziesięciu.",
         "organizacja": "Połowa boiska, 9 na 8 plus bramkarz. Broniący przesuwają się najpierw bez odbioru, potem na pełnych zasadach.",
@@ -71,7 +71,7 @@ CWICZENIA = {
                  {"opis": "Skrzydłowy naciska, środek zostaje zamknięty, rywal musi się cofnąć.", "ruchy": {"a8": [60.5, 29], "a9": [46, 40], "a7": [50, 26], "b5": [62, 32]}, "pilka": "b2"},
                  {"opis": "Podanie na drugą stronę. Blok wraca w czasie lotu piłki.", "ruchy": {"a5": [9, 27], "a6": [20, 23], "a7": [33, 23], "a8": [46, 24], "a1": [11, 14], "a2": [22, 12], "a3": [34, 12], "a4": [46, 13], "a9": [28, 36]}, "pilka": "b4"}]},
     "zabezpieczenie": {
-        "sekcja": "pressing", "kadra": "16–20 zawodników: 8 na 6 plus dwóch bramkarzy, zmiana ról co 6 minut.",
+        "sekcja": "pressing", "kadra": "Dla 16–20 osób: 8 na 6 plus dwóch bramkarzy, zmiana ról co 6 minut.",
         "tytul": "Asekuracja przed kontrą podczas ataku",
         "cel": "Zatrzymanie kontrataku w pierwszych pięciu sekundach po stracie.",
         "organizacja": "Połowa boiska, 7 na 5. Po stracie broniący mają 8 sekund na dojście do linii środkowej.",
@@ -86,7 +86,7 @@ CWICZENIA = {
                  {"opis": "Odbiór i ponowny atak na nieustawioną obronę.", "ruchy": {"a4": [41, 20], "a2": [44, 11], "b4": [37, 24]}, "pilka": "a4"},
                  {"opis": "Podanie w pole karne.", "ruchy": {"a2": [40, 8], "b1": [42, 8]}, "pilka": "a2"}]},
     "kontra": {
-        "sekcja": "kontratak", "kadra": "16–20 zawodników: trójki atakujące czekają w trzech kolejkach, obrońcy zmieniają się co 4 akcje.",
+        "sekcja": "kontratak", "kadra": "Dla 16–20 osób: trójki atakujące czekają w trzech kolejkach, obrońcy zmieniają się co 4 akcje.",
         "tytul": "Kontratak 3 na 2 w dziesięć sekund",
         "cel": "Dojście do czystej sytuacji, zanim rywal wróci za piłkę.",
         "organizacja": "Połowa boiska, 3 na 2 plus bramkarz, trzeci obrońca goni. 10 sekund na akcję.",
@@ -99,7 +99,7 @@ CWICZENIA = {
                  {"opis": "Wyłożenie piłki na pustą stronę.", "ruchy": {"a2": [30, 5], "gk": [39, 2.5]}, "pilka": "a2"},
                  {"opis": "Strzał z bliska.", "ruchy": {}, "pilka": [33, 0]}]},
     "rozny": {
-        "sekcja": "sfg", "kadra": "16–20 zawodników: reszta zespołu ćwiczy to samo w obronie. Po 10 powtórzeniach zamiana.",
+        "sekcja": "sfg", "kadra": "Dla 16–20 osób: reszta zespołu ćwiczy to samo w obronie. Po 10 powtórzeniach zamiana.",
         "tytul": "Rzut rożny z przedłużeniem na dalszy słupek",
         "cel": "Strzał z najbliższej odległości po stałym fragmencie.",
         "organizacja": "Pole karne, 6 na 5 plus bramkarz. 10 powtórzeń z każdej strony.",
@@ -113,7 +113,7 @@ CWICZENIA = {
                  {"opis": "Przedłużenie głową na dalszy słupek.", "ruchy": {"a4": [28.5, 3], "gk": [35, 1.5]}, "pilka": "a4"},
                  {"opis": "Wykończenie z bliska.", "ruchy": {}, "pilka": [31, 0]}]},
     "trzeci": {
-        "sekcja": "atak", "kadra": "16–20 zawodników: dwa kwadraty po 5 na 4, w każdym jeden zmiennik.",
+        "sekcja": "atak", "kadra": "Dla 16–20 osób: dwa kwadraty po 5 na 4, w każdym jeden zmiennik.",
         "tytul": "Trzeci zawodnik: uwolnienie rozgrywającego",
         "cel": "Dostarczenie piłki najlepszemu podającemu, gdy rywal go kryje.",
         "organizacja": "Kwadrat 35 na 35 metrów, 5 na 4. Serie po 3 minuty.",
@@ -126,7 +126,7 @@ CWICZENIA = {
                  {"opis": "Zgranie z pierwszej piłki: rozgrywający jest wolny i przodem do bramki.", "ruchy": {"a2": [28, 26]}, "pilka": "a2"},
                  {"opis": "Podanie za linię obrony.", "ruchy": {"a5": [50, 8], "a4": [38, 16]}, "pilka": "a5"}]},
     "przerzut": {
-        "sekcja": "atak", "kadra": "16–20 zawodników: 9 na 8 plus bramkarz na połowie boiska.",
+        "sekcja": "atak", "kadra": "Dla 16–20 osób: 9 na 8 plus bramkarz na połowie boiska.",
         "tytul": "Zmiana strony i gra jeden na jednego",
         "cel": "Wyciągnięcie bloku na jedną stronę i atak drugą, zanim się przesunie.",
         "organizacja": "Połowa boiska, 7 na 6 plus bramkarz. 4 serie po 5 minut.",
@@ -139,7 +139,7 @@ CWICZENIA = {
                  {"opis": "Obiegnięcie od zewnątrz: obrońca ma dwóch zawodników do krycia.", "ruchy": {"a6": [2, 14], "a5": [11, 16], "b6": [12, 13], "a7": [32, 9], "b3": [34, 9]}, "pilka": "a5"},
                  {"opis": "Zejście do środka i strzał.", "ruchy": {"a5": [18, 13], "gk": [32.5, 2]}, "pilka": [36.5, 0]}]},
     "szybki_atak": {
-        "sekcja": "kontratak", "kadra": "16–20 zawodników: 8 na 8, odbiór w środkowej strefie otwiera atak na dużą bramkę.",
+        "sekcja": "kontratak", "kadra": "Dla 16–20 osób: 8 na 8, odbiór w środkowej strefie otwiera atak na dużą bramkę.",
         "tytul": "Trzy podania po odbiorze",
         "cel": "Przejście od odbioru do strzału, zanim rywal odbuduje linię.",
         "organizacja": "Połowa boiska, 6 na 6 plus bramkarz. Po odbiorze 12 sekund na strzał.",
@@ -152,7 +152,7 @@ CWICZENIA = {
                  {"opis": "Podanie przed bramkę.", "ruchy": {"a4": [30, 6], "a3": [46, 12], "gk": [36, 2.5], "b2": [31, 9]}, "pilka": "a4"},
                  {"opis": "Strzał z pierwszej piłki.", "ruchy": {}, "pilka": [32, 0]}]},
     "pulapka": {
-        "sekcja": "pressing", "kadra": "16–20 zawodników: 8 na 7 plus bramkarz, zmiana ról co 5 minut.",
+        "sekcja": "pressing", "kadra": "Dla 16–20 osób: 8 na 7 plus bramkarz, zmiana ról co 5 minut.",
         "tytul": "Pułapka przy linii bocznej",
         "cel": "Odbiór piłki blisko bramki rywala dzięki zamknięciu trzech dróg podania.",
         "organizacja": "Połowa boiska, 6 na 5 plus bramkarz rywala. 5 serii po 4 minuty.",
@@ -165,7 +165,7 @@ CWICZENIA = {
                  {"opis": "Odbiór i natychmiastowe podanie w pole karne.", "ruchy": {"a4": [30, 12], "a1": [40, 8], "b1": [43, 6]}, "pilka": "a2"},
                  {"opis": "Podanie przed bramkę do zamykającego.", "ruchy": {"a4": [32, 8], "gk": [36, 2]}, "pilka": "a4"}]},
     "obrona_pola": {
-        "sekcja": "obrona", "kadra": "16–20 zawodników: dośrodkowania z dwóch stron na zmianę, broniący zmieniają się co 8 piłek.",
+        "sekcja": "obrona", "kadra": "Dla 16–20 osób: dośrodkowania z dwóch stron na zmianę, broniący zmieniają się co 8 piłek.",
         "tytul": "Obrona pola karnego przy dośrodkowaniu",
         "cel": "Pierwszy kontakt z piłką i zebranie drugiej.",
         "organizacja": "Pole karne, 5 broniących z bramkarzem na 5 atakujących. 4 serie po 8 dośrodkowań.",
@@ -177,7 +177,7 @@ CWICZENIA = {
                  {"opis": "Wybicie na bok, a nie przed pole karne.", "ruchy": {"a4": [22, 20], "b5": [28, 24]}, "pilka": "a4"},
                  {"opis": "Cała linia wychodzi do przodu i zostawia rywali na spalonym.", "ruchy": {"a1": [41, 16], "a2": [35, 16], "a3": [28, 16], "a5": [54, 18]}, "pilka": "a4"}]},
     "rozny_obrona": {
-        "sekcja": "sfg", "kadra": "16–20 zawodników: pełne 8 na 8 plus bramkarz, po wybiciu gra toczy się dalej przez 10 sekund.",
+        "sekcja": "sfg", "kadra": "Dla 16–20 osób: pełne 8 na 8 plus bramkarz, po wybiciu gra toczy się dalej przez 10 sekund.",
         "tytul": "Obrona rzutu rożnego: strefa i krycie",
         "cel": "Pierwszy kontakt obrońcy i szybkie wyjście z pola karnego.",
         "organizacja": "Pole karne, 7 broniących z bramkarzem na 6. 10 powtórzeń z każdej strony.",
@@ -189,7 +189,7 @@ CWICZENIA = {
                  {"opis": "Wybicie do zawodnika przed polem karnym.", "ruchy": {"a7": [38, 21], "b6": [35, 25]}, "pilka": "a7"},
                  {"opis": "Wszyscy wychodzą. Piłka idzie w bok, poza zasięg rywala.", "ruchy": {"a7": [48, 26], "a1": [41, 15], "a2": [36, 16], "a3": [30, 15], "a5": [44, 18], "a6": [32, 18], "a4": [38, 10]}, "pilka": "a7"}]},
     "wolny": {
-        "sekcja": "sfg", "kadra": "16–20 zawodników: dwie grupy po 8–10, każda ma własnego wykonawcę.",
+        "sekcja": "sfg", "kadra": "Dla 16–20 osób: dwie grupy po 8–10, każda ma własnego wykonawcę.",
         "tytul": "Rzut wolny z boku: wejście za linię",
         "cel": "Kontakt z piłką za plecami obrońców, którzy cofają się do bramki.",
         "organizacja": "Połowa boiska, 5 na 5 plus bramkarz. 8 powtórzeń z każdej strony.",

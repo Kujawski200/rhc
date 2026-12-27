@@ -17,6 +17,17 @@ WATKI = 6
 ODSTEP = 0.15            # sekundy między startami zapytań (limit BSD: 25/s)
 
 
+# Źródło przysyła ponad 90 pól na zawodnika. Zapisujemy tylko te, których używa portal.
+POLA_ZAWODNIKA = ("player_id", "team_id", "minutes_played", "rating", "bsd_rating", "goals", "goal_assist", "expected_goals", "expected_assists", "key_pass", "total_shots", "total_pass", "accurate_pass",
+                  "won_contest", "duel_won", "duel_lost", "total_tackle", "interception", "ball_recovery", "total_clearance", "saves", "goals_prevented", "progressive_ball_carries_count",
+                  "accurate_opposition_half_passes", "big_chance_created", "big_chance_missed", "error_lead_to_a_goal")
+
+
+def _tylko_potrzebne(d):
+    return {"player_stats": [{k: p[k] for k in POLA_ZAWODNIKA if p.get(k) not in (None, 0) or k in ("player_id", "team_id", "minutes_played")}
+                             for p in d.get("player_stats") or [] if p.get("minutes_played")]}
+
+
 class BladBSD(RuntimeError):
     pass
 
@@ -74,7 +85,7 @@ class BSD:
             time.sleep(2 ** nr)
         raise BladBSD(f"{sciezka}: nie udało się pobrać ({blad})")
 
-    def z_cache(self, sciezka, parametry=None, godziny=None, zapisuj=lambda d: True):
+    def z_cache(self, sciezka, parametry=None, godziny=None, zapisuj=lambda d: True, przytnij=None):
         """godziny=None oznacza dane ostateczne, których nie trzeba odświeżać."""
         nazwa = re.sub(r"[^a-z0-9]+", "_", f"{sciezka}_{sorted((parametry or {}).items())}".lower()).strip("_")
         plik = DANE / "cache" / "bsd" / f"{nazwa}.json"
@@ -83,6 +94,8 @@ class BSD:
             if d is not None:
                 return d
         d = self.pobierz(sciezka, parametry)
+        if przytnij:
+            d = przytnij(d)
         if zapisuj(d):
             zapisz_json(plik, d)
         return d
@@ -144,8 +157,17 @@ class BSD:
                 "zdarzenia": self.z_cache(f"events/{i}/incidents/", godziny=g, zapisuj=lambda d: bool(d.get("incidents")))}
 
     def zawodnicy_meczu(self, mecz):
-        d = self.z_cache(f"events/{mecz['id']}/player-stats/", zapisuj=lambda d: bool(d.get("player_stats")))
+        swiezy = (dzis() - data_meczu(mecz["event_date"])).days < 2
+        d = self.z_cache(f"events/{mecz['id']}/player-stats/", godziny=6 if swiezy else None, zapisuj=lambda d: bool(d.get("player_stats")), przytnij=_tylko_potrzebne)
         return d.get("player_stats") or []
+
+    def podpis(self, mecz_id, zawodnik_id):
+        """(nazwisko, numer, pozycja) ze składu meczu albo None."""
+        d = self.z_cache(f"events/{mecz_id}/lineups/", zapisuj=lambda d: bool(d.get("lineups")))
+        for s in (d.get("lineups") or {}).values():
+            for p in (s.get("players") or []) + (s.get("substitutes") or []):
+                if p.get("id") == zawodnik_id and p.get("name"):
+                    return p["name"], p.get("jersey_number"), p.get("position") or ""
 
     def rownolegle(self, funkcja, elementy, opis):
         """Pobiera wiele meczów naraz. Błąd jednego nie zatrzymuje reszty."""
@@ -163,7 +185,7 @@ class BSD:
                 log.warning(f"  ! {b}")
                 w = None
             gotowe += 1
-            if gotowe % 10 == 0 or gotowe == len(elementy):
+            if gotowe % max(10, len(elementy) // 10) == 0 or gotowe == len(elementy):
                 log.info(f"  {opis}: {gotowe}/{len(elementy)}")
             return w
 

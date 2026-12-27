@@ -421,7 +421,7 @@ def post_zawodnik(osoba, nazwa, liga, teraz, hist, perc, mecze_hist, zmiana, ust
             b.append(fakt(f"Bez niego drużyna zagrała w pełnych składach {ile} minut. To za mało na porównanie w tym sezonie, próg wynosi {ust['min_minut_poza_boiskiem']}."))
         if teraz.get("udzial"):
             u = teraz["udzial"]
-            b.append(fakt(f"W tym sezonie ma {u['gole']} goli i {u['asysty']} asyst w lidze. Jego strzały i ostatnie podania to {l(100 * u['czesc'], 0)}% xG drużyny z minut, w których grał."))
+            b.append(fakt(f"W tym sezonie w lidze: {odmiana(u['gole'], 'gol', 'gole', 'goli')} i {odmiana(u['asysty'], 'asysta', 'asysty', 'asyst')}. Jego strzały i ostatnie podania to {l(100 * u['czesc'], 0)}% xG drużyny z minut, w których grał."))
     if not b or not any(x["rodzaj"] == "wykres" for x in b):
         return None
     ma = [x for x in (hist and "historia", teraz and "bieżący sezon") if x]

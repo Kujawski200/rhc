@@ -18,9 +18,12 @@
    "power": {
     "id": 44,
     "n": "Barcelona",
-    "power": 91,
+    "miejsce": 1,
+    "power": 88,
     "atak": 100,
     "obrona": 77,
+    "skutecznosc": 98,
+    "bramka": 51,
     "forma": 100,
     "punkty": 94
    },
@@ -149,6 +152,194 @@
      "miernik": "Bilans xG po 75. minucie, średnia z pięciu meczów."
     }
    ],
+   "wielkie": {
+    "mecze": [
+     {
+      "data": "2026-12-08",
+      "rywal": "Man City",
+      "liga": "Liga Mistrzów",
+      "u_siebie": true,
+      "gole": [
+       2,
+       1
+      ],
+      "xg": [
+       1.34,
+       0.82
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-12-02",
+      "rywal": "Atlético Madryt",
+      "liga": "La Liga",
+      "u_siebie": true,
+      "gole": [
+       2,
+       1
+      ],
+      "xg": [
+       2.47,
+       0.43
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-11-08",
+      "rywal": "Atlético Madryt",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       2,
+       1
+      ],
+      "xg": [
+       1.61,
+       1.67
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-11-03",
+      "rywal": "Aston Villa",
+      "liga": "Liga Mistrzów",
+      "u_siebie": true,
+      "gole": [
+       3,
+       0
+      ],
+      "xg": [
+       1.86,
+       0.71
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-10-25",
+      "rywal": "Real Madryt",
+      "liga": "La Liga",
+      "u_siebie": true,
+      "gole": [
+       1,
+       2
+      ],
+      "xg": [
+       1.22,
+       1.95
+      ],
+      "pkt": 0
+     },
+     {
+      "data": "2026-10-20",
+      "rywal": "PSG",
+      "liga": "Liga Mistrzów",
+      "u_siebie": false,
+      "gole": [
+       2,
+       4
+      ],
+      "xg": [
+       2.38,
+       3.84
+      ],
+      "pkt": 0
+     },
+     {
+      "data": "2026-10-17",
+      "rywal": "Betis",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       5,
+       2
+      ],
+      "xg": [
+       3.04,
+       1.08
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-09-19",
+      "rywal": "Sevilla",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       3,
+       1
+      ],
+      "xg": [
+       3.27,
+       0.45
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-08-27",
+      "rywal": "Athletic Bilbao",
+      "liga": "La Liga",
+      "u_siebie": true,
+      "gole": [
+       2,
+       0
+      ],
+      "xg": [
+       3.92,
+       0.25
+      ],
+      "pkt": 3
+     }
+    ],
+    "power": 82,
+    "zwykly": 90,
+    "atak": 90,
+    "obrona": 77,
+    "punkty": 78,
+    "bilans": [
+     7,
+     0,
+     2
+    ],
+    "gole": [
+     22,
+     12
+    ],
+    "xg": [
+     2.35,
+     1.24
+    ],
+    "rosna": [
+     {
+      "n": "Joan García",
+      "nr": 1,
+      "w": 7.14,
+      "z": 6.93,
+      "mecze": 8,
+      "gole": 0,
+      "asysty": 0
+     }
+    ],
+    "slabna": [
+     {
+      "n": "Fermín López",
+      "nr": 7,
+      "w": 7.14,
+      "z": 7.95,
+      "mecze": 8,
+      "gole": 4,
+      "asysty": 3
+     },
+     {
+      "n": "Lamine Yamal",
+      "nr": 10,
+      "w": 7.91,
+      "z": 8.69,
+      "mecze": 8,
+      "gole": 4,
+      "asysty": 4
+     }
+    ]
+   },
    "lm": {
     "miejsce": 2,
     "pkt": 15,
@@ -210,9 +401,12 @@
    "power": {
     "id": 57,
     "n": "Real Madryt",
-    "power": 77,
+    "miejsce": 2,
+    "power": 74,
     "atak": 83,
     "obrona": 75,
+    "skutecznosc": 57,
+    "bramka": 72,
     "forma": 67,
     "punkty": 80
    },
@@ -345,6 +539,164 @@
      "miernik": "xG ze stałych fragmentów na mecz. Dobry poziom: ponad 0,4."
     }
    ],
+   "wielkie": {
+    "mecze": [
+     {
+      "data": "2026-12-09",
+      "rywal": "Arsenal",
+      "liga": "Liga Mistrzów",
+      "u_siebie": false,
+      "gole": [
+       4,
+       2
+      ],
+      "xg": [
+       2.07,
+       1.15
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-12-06",
+      "rywal": "Athletic Bilbao",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       1,
+       1
+      ],
+      "xg": [
+       0.77,
+       1.11
+      ],
+      "pkt": 1
+     },
+     {
+      "data": "2026-10-25",
+      "rywal": "Barcelona",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       2,
+       1
+      ],
+      "xg": [
+       1.95,
+       1.22
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-10-18",
+      "rywal": "Sevilla",
+      "liga": "La Liga",
+      "u_siebie": true,
+      "gole": [
+       4,
+       1
+      ],
+      "xg": [
+       2.23,
+       0.75
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-09-20",
+      "rywal": "Atlético Madryt",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       1,
+       2
+      ],
+      "xg": [
+       0.3,
+       2.36
+      ],
+      "pkt": 0
+     },
+     {
+      "data": "2026-09-08",
+      "rywal": "Inter",
+      "liga": "Liga Mistrzów",
+      "u_siebie": true,
+      "gole": [
+       2,
+       1
+      ],
+      "xg": [
+       3.69,
+       1.73
+      ],
+      "pkt": 3
+     },
+     {
+      "data": "2026-09-04",
+      "rywal": "Betis",
+      "liga": "La Liga",
+      "u_siebie": false,
+      "gole": [
+       0,
+       1
+      ],
+      "xg": [
+       3.32,
+       0.99
+      ],
+      "pkt": 0
+     }
+    ],
+    "power": 70,
+    "zwykly": 79,
+    "atak": 74,
+    "obrona": 69,
+    "punkty": 62,
+    "bilans": [
+     4,
+     1,
+     2
+    ],
+    "gole": [
+     14,
+     9
+    ],
+    "xg": [
+     2.05,
+     1.33
+    ],
+    "rosna": [
+     {
+      "n": "Eduardo Camavinga",
+      "nr": 6,
+      "w": 7.45,
+      "z": 7.28,
+      "mecze": 3,
+      "gole": 0,
+      "asysty": 1
+     }
+    ],
+    "slabna": [
+     {
+      "n": "Arda Güler",
+      "nr": 15,
+      "w": 7.32,
+      "z": 8.35,
+      "mecze": 6,
+      "gole": 1,
+      "asysty": 0
+     },
+     {
+      "n": "Vinícius Júnior",
+      "nr": 7,
+      "w": 6.97,
+      "z": 7.63,
+      "mecze": 4,
+      "gole": 0,
+      "asysty": 0
+     }
+    ]
+   },
    "lm": {
     "miejsce": 1,
     "pkt": 18,
@@ -393,23 +745,23 @@
  "power": [
   {
    "n": "Barcelona",
-   "p": 91
+   "p": 88
   },
   {
    "n": "Real Madryt",
-   "p": 77
-  },
-  {
-   "n": "Villarreal",
-   "p": 66
-  },
-  {
-   "n": "Athletic Bilbao",
-   "p": 65
+   "p": 74
   },
   {
    "n": "Atlético Madryt",
-   "p": 60
+   "p": 61
+  },
+  {
+   "n": "Athletic Bilbao",
+   "p": 61
+  },
+  {
+   "n": "Villarreal",
+   "p": 61
   },
   {
    "n": "Sevilla",
@@ -417,19 +769,13 @@
   },
   {
    "n": "Alavés",
-   "p": 59
+   "p": 56
   },
   {
    "n": "Espanyol",
-   "p": 51
+   "p": 52
   }
  ],
- "wagi": {
-  "atak": 0.35,
-  "obrona": 0.35,
-  "forma": 0.2,
-  "punkty": 0.1
- },
  "pojedynki": [
   {
    "rola": "Atak",

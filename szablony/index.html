@@ -43,8 +43,23 @@
 {% if xi %}
   <article class="pole kafel-xi">
     <a class="przykryj" href="jedenastka.html" aria-label="Drużyna tygodnia"></a>
-    <h2>Drużyna tygodnia</h2><p>{{ xi.formacja }}, najlepszy: {{ xi.gwiazda.n }} ({{ xi.gwiazda.ocena|l(1) }})</p>
+    <h2>Drużyna tygodnia: {{ xi.nazwa|default("wszystkie rozgrywki") }}</h2><p>{{ xi.formacja }}, najlepszy: {{ xi.gwiazda.n }} ({{ xi.gwiazda.ocena|l(1) }})</p>
     {{ m.jedenastka(xi, true) }}
+  </article>
+{% endif %}
+{% if xi_lm %}
+  <article class="pole kafel-xi lm">
+    <a class="przykryj" href="jedenastka.html#LM" aria-label="Drużyna tygodnia Ligi Mistrzów"></a>
+    <h2>Drużyna tygodnia: Liga Mistrzów</h2><p>{{ xi_lm.formacja }}, najlepszy: {{ xi_lm.gwiazda.n }} ({{ xi_lm.gwiazda.ocena|l(1) }})</p>
+    {{ m.jedenastka(xi_lm, true) }}
+  </article>
+{% endif %}
+{% if sezon %}
+  <article class="pole kafel-sezon">
+    <a class="przykryj" href="gracz-sezonu.html" aria-label="Gracz sezonu"></a>
+    <h2>Kto idzie po gracza sezonu</h2>
+    {% set maks = sezon.tabele.razem.gracze[0].pkt %}
+    <ol class="wyscig krotki">{% for z in sezon.tabele.razem.gracze[:5] %}<li><span class="msc l">{{ z.miejsce }}</span>{{ koszulka(z.klub, z.n, z.nr) }}<div><div class="kto"><b>{{ z.n }}</b><span class="l pkt">{{ z.pkt|l(1) }}</span></div><i style="--w:{{ (100 * z.pkt / maks)|round(1) }}%"></i></div></li>{% endfor %}</ol>
   </article>
 {% endif %}
 {% if br %}
@@ -57,7 +72,7 @@
 {% endif %}
 {% set t = (a or posty[0]) %}
   <section class="pole trening-tygodnia">
-    <h2>Trening z tej kolejki</h2>
+    <h2>Schemat tej kolejki</h2>
     {% if t.trener.wnioski %}<p class="wniosek">{{ t.trener.wnioski[0].fakt }}</p>{% endif %}
     {{ m.cwiczenie(t.trener.cwiczenie, "", true) }}
   </section>

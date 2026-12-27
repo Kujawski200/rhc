@@ -1,10 +1,10 @@
 {% extends "baza.html" %}
 {% import "makra.html" as m with context %}
-{% block tytul %}Ćwiczenia{% endblock %}
+{% block tytul %}Schematy gry{% endblock %}
 {% block tresc %}
-<h1>Ćwiczenia z przykładami z meczów</h1>
-<p class="lead">Dla trenerów seniorów, amatorów i półzawodowców. Niebiescy realizują cel, pomarańczowi przeszkadzają. Pod każdym ćwiczeniem są mecze, w których ten schemat zadziałał.</p>
-<nav class="filtry kotwice" aria-label="Sekcje ćwiczeń">{% for s, (n, o) in sekcje.items() %}<a href="#{{ s }}">{{ n }}</a>{% endfor %}</nav>
+<h1>Schematy gry</h1>
+<p class="lead">Powtarzalne sposoby na atak, obronę i odbiór piłki. Każdy ma opis, animację z ćwiczeniem i mecze, w których zadziałał. Niebiescy realizują cel, pomarańczowi przeszkadzają.</p>
+<nav class="filtry kotwice" aria-label="Fazy gry">{% for s, (n, o) in sekcje.items() %}<a href="#{{ s }}">{{ n }}</a>{% endfor %}</nav>
 {% for s, (nazwa, opis) in sekcje.items() %}
 <section class="sekcja-cw" id="{{ s }}">
   <h2>{{ nazwa }}</h2><p class="lead">{{ opis }}</p>

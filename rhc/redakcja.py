@@ -5,7 +5,7 @@ from collections import Counter
 
 from pydantic import ValidationError
 
-from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, jedenastka, lab, posty, przebieg, przyklady, symulacja, zawodnik, zuzycie
+from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, gracz_sezonu, jedenastka, lab, posty, przebieg, przyklady, ranking_power, symulacja, zawodnik, zuzycie
 from .bsd import BSD, BladBSD, BladKlucza
 from .kluby import klub
 from .mecz import uporzadkuj_wiele
@@ -292,12 +292,29 @@ class Redakcja:
 
     def xi(self):
         log.info("\n[5/7] Drużyna tygodnia")
+        st = self.statystyki(self.kolejka)
         okno = jedenastka.wybierz_okno(self.kolejka)
-        j = jedenastka.uloz(okno, self.statystyki(okno), self.ligi) if okno else None
+        j = jedenastka.uloz(okno, st, self.ligi) if okno else None
         if not j:
             return log.warning("  ! Za mało ocen zawodników, zostaje poprzednia jedenastka")
-        jedenastka.zapisz(j)
-        log.info(f"  Ustawienie {j['formacja']}, najlepszy: {j['gwiazda']['n']}")
+        osobne = {}
+        krajowe = [m for m in self.kolejka if not self.ligi[m.liga].get("puchar")]
+        for klucz, nazwa, mecze in [("krajowe", "Ligi krajowe", krajowe), *((k, liga["nazwa"], [m for m in self.kolejka if m.liga == k]) for k, liga in self.ligi.items())]:
+            x = jedenastka.uloz(mecze, st, self.ligi) if mecze else None
+            if x:
+                osobne[klucz] = {"nazwa": nazwa, **x}
+        jedenastka.zapisz(j, osobne)
+        log.info(f"  Ustawienie {j['formacja']}, najlepszy: {j['gwiazda']['n']}. Osobne jedenastki: {len(osobne)}")
+
+    def wyscig(self):
+        log.info("\n  Gracz sezonu (pierwszy raz trwa kilka minut, potem tylko nowe mecze)")
+        d = gracz_sezonu.zbuduj(self)
+        if d and d["tabele"]["razem"]["gracze"]:
+            log.info(f"  Prowadzi: {d['tabele']['razem']['gracze'][0]['n']} ({d['mecze']} meczów)")
+
+    def sila(self):
+        d = ranking_power.zbuduj(self.tabele, self.ligi)
+        log.info("\n  Power: " + ", ".join(f"{x['nazwa']}: {x['druzyny'][0]['n']} {x['druzyny'][0]['power']}" for x in d["ligi"].values()))
 
     def clasico(self):
         log.info("\n[6/7] Barca vs Real")
@@ -310,7 +327,7 @@ class Redakcja:
 
     def pracuj(self):
         self.wczytaj_ligi()
-        for krok in (self.anomalie, self.druzyna, self.gracz, self.xi, self.clasico, self.przyklady):
+        for krok in (self.anomalie, self.druzyna, self.gracz, self.xi, self.wyscig, self.sila, self.clasico, self.przyklady):
             try:
                 krok()
             except BladKlucza:

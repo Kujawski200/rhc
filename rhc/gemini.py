@@ -19,7 +19,7 @@ POLECENIE = """Jesteś redaktorem polskiego portalu o taktyce piłkarskiej. Popr
 Zasady bez wyjątków:
 - nie dodawaj, nie usuwaj i nie zmieniaj żadnej liczby, nazwiska, klubu ani daty,
 - nie dodawaj nowych faktów, przyczyn, porównań ani ocen,
-- teksty typu "rada" to wskazówki dla trenera seniorów amatorów i półzawodowców: konkretnie, w trybie rozkazującym,
+- teksty typu "rada" to wskazówki dla trenera: konkretnie, w trybie rozkazującym,
 - teksty typu "hipoteza" zostają w trybie przypuszczającym (może, mogło),
 - długość podobna do oryginału, bez pogrubień, wykrzykników i pytań retorycznych,
 - pole "tytul" najwyżej 80 znaków.
@@ -64,19 +64,28 @@ def wygladz(post, ust):
         pola += [("rada", c, "zysk"), ("rada", c, "strata"), ("rada", c, "trening")]
     wejscie = [{"nr": i, "typ": t, "tekst": o[k]} for i, (t, o, k) in enumerate(pola)]
     cialo = {"systemInstruction": {"parts": [{"text": POLECENIE}]}, "contents": [{"role": "user", "parts": [{"text": json.dumps(wejscie, ensure_ascii=False)}]}],
-             "generationConfig": {"responseMimeType": "application/json"}}
+             "generationConfig": {"responseMimeType": "application/json", "thinkingConfig": {"thinkingLevel": "low"}}}      # poprawa stylu nie wymaga długiego myślenia
+    o = None
     try:
         for model, pauza in [(ust["model"], 0), (ust["model"], 20), (ust.get("model_zapasowy"), 5)]:       # 503 oznacza chwilowe przeciążenie
             if not model:
                 continue
             time.sleep(pauza if not os.environ.get("RHC_SZYBKO") else 0)
-            o = requests.post(f"{ADRES}/{model}:generateContent", headers={"x-goog-api-key": klucz}, timeout=180, json=cialo)
+            try:
+                o = requests.post(f"{ADRES}/{model}:generateContent", headers={"x-goog-api-key": klucz}, timeout=180, json=cialo)
+                if o.status_code == 400 and "thinking" in o.text.lower():
+                    cialo["generationConfig"].pop("thinkingConfig", None)
+                    o = requests.post(f"{ADRES}/{model}:generateContent", headers={"x-goog-api-key": klucz}, timeout=180, json=cialo)
+            except requests.Timeout:
+                zuzycie.gemini(model, 408, cel=post["tytul"])
+                o = None
+                continue
             u = (o.json().get("usageMetadata") or {}) if o.status_code == 200 else {}
             zuzycie.gemini(model, o.status_code, u.get("promptTokenCount"), (u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0), post["tytul"])
             if o.status_code not in (429, 500, 503):
                 break
-        if o.status_code != 200:
-            log.warning(f"  ! Gemini: HTTP {o.status_code}, zostają zdania programu")
+        if o is None or o.status_code != 200:
+            log.warning(f"  ! Gemini: {'brak odpowiedzi na czas' if o is None else 'HTTP ' + str(o.status_code)}, zostają zdania programu")
             return post
         tekst = "".join(p.get("text", "") for p in o.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
         odp = {int(x["nr"]): str(x["tekst"]).strip() for x in json.loads(tekst)}

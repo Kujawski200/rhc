@@ -11,6 +11,7 @@ from . import pixel, zuzycie
 from .cwiczenia import CWICZENIA, SEKCJE
 from .kluby import klub
 from .redakcja import istniejace
+from .symulacja import SKLADNIKI
 from .wspolne import KATALOG, POSTY, STRONA, data_pl, l, log, lz, odmiana, uprosc, ustawienia, wczytaj_json
 
 TYPY = {"anomalia": "Dziwny mecz", "druzyna": "Analiza drużyny", "zawodnik": "Wpływ zawodnika"}
@@ -27,12 +28,14 @@ def _slug(t):
 def buduj():
     ust, posty = ustawienia(), istniejace()
     ranking = wczytaj_json(POSTY / "ranking.json", {}) or {}
-    tygodnie = (wczytaj_json(POSTY / "jedenastka.json", {}) or {}).get("tygodnie") or []
+    xi = wczytaj_json(POSTY / "jedenastka.json", {}) or {}
+    tygodnie, osobne = xi.get("tygodnie") or [], xi.get("osobne") or {}
+    sezon, sila = wczytaj_json(POSTY / "gracz-sezonu.json"), wczytaj_json(POSTY / "power.json")
     br = wczytaj_json(POSTY / "barca-real.json")
     przyklady = wczytaj_json(POSTY / "przyklady.json", {}) or {}
     env = Environment(loader=FileSystemLoader(KATALOG / "szablony"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True)
-    env.filters |= {"data_pl": data_pl, "l": l, "json": _json, "slug": _slug, "svg": Markup}
-    env.globals |= {"strona": ust["strona"], "typy": TYPY, "cwiczenia": CWICZENIA, "sekcje": SEKCJE, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "zl": lz, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
+    env.filters |= {"data_pl": data_pl, "l": l, "zl": lz, "json": _json, "slug": _slug, "svg": Markup}
+    env.globals |= {"strona": ust["strona"], "typy": TYPY, "cwiczenia": CWICZENIA, "sekcje": SEKCJE, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "skladniki": SKLADNIKI, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
                     "odznaka": lambda n: Markup(pixel.odznaka(n)), "koszulka": lambda *a: Markup(pixel.koszulka(*a)), "napis": lambda t: Markup(pixel.napis(t)),
                     "tablica": lambda a, b: Markup(pixel.tablica(a, b)), "dlon": Markup(pixel.dlon()), "rok": dt.date.today().year}
     nowa = STRONA.with_name(STRONA.name + "_nowa")
@@ -47,13 +50,16 @@ def buduj():
 
     najnowszy = {t: next((p for p in posty if p["typ"] == t), None) for t in TYPY}
     tagi = sorted({t for p in posty for t in p["tagi"]}, key=uprosc)
-    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, ranking=ranking, xi=tygodnie[0] if tygodnie else None, br=br)
-    zapisz("jedenastka.html", "jedenastka.html", tygodnie=tygodnie)
+    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, ranking=ranking, xi=osobne.get("krajowe") or (tygodnie[0] if tygodnie else None), xi_lm=osobne.get("LM"), sezon=sezon, br=br)
+    zapisz("jedenastka.html", "jedenastka.html", tygodnie=tygodnie, osobne=osobne)
+    zapisz("gracz_sezonu.html", "gracz-sezonu.html", d=sezon)
+    zapisz("power.html", "power.html", d=sila)
+    zapisz("o_stronie.html", "o-stronie.html")
     zapisz("barca_real.html", "barca-real.html", d=br)
     zapisz("zuzycie.html", "zuzycie.html", z=zuzycie.podsumowanie(ust))
     zapisz("wszystkie.html", "analizy.html", posty=posty, tagi=tagi)
     zapisz("dziwne.html", "dziwne-mecze.html", ranking=ranking)
-    zapisz("trening.html", "trening.html", posty=posty)
+    zapisz("trening.html", "schematy.html", posty=posty)
     zapisz("metodologia.html", "metodologia.html")
     for i, p in enumerate(posty):
         zapisz("post.html", f"posty/{p['id']}.html", p=p, nastepny=posty[i + 1] if i + 1 < len(posty) else None)
@@ -70,7 +76,7 @@ def buduj():
         shutil.copytree(nowa, STRONA, dirs_exist_ok=True)
         shutil.rmtree(nowa, ignore_errors=True)
     shutil.rmtree(stara, ignore_errors=True)
-    log.info(f"  Strona gotowa: {len(posty)} postów")
+    log.info(f"  Strona gotowa: {odmiana(len(posty), "post", "posty", "postów")}")
     return STRONA / "index.html"
 
 

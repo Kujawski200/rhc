@@ -10,8 +10,9 @@
 </section>
 <section class="br-sekcja">
   <h2>Z czego składa się Power</h2>
-  <p class="opis">Skala 0–100, gdzie 50 to średnia La Liga. Atak i obrona po 35%, forma 20%, punkty 10%.</p>
-  {{ m.lustro([{"n": "Atak", "a": a.power.atak, "b": b.power.atak, "m": 0}, {"n": "Obrona", "a": a.power.obrona, "b": b.power.obrona, "m": 0}, {"n": "Forma", "a": a.power.forma, "b": b.power.forma, "m": 0}, {"n": "Punkty", "a": a.power.punkty, "b": b.power.punkty, "m": 0}]) }}
+  <p class="opis">Skala 0–100, gdzie 50 to średnia La Liga. <a href="power.html">Power wszystkich drużyn</a></p>
+  {% set sk = [] %}{% for k, s in skladniki.items() if k in a.power and k in b.power %}{% set _ = sk.append({"n": s[0], "a": a.power[k], "b": b.power[k], "m": 0}) %}{% endfor %}
+  {{ m.lustro(sk) }}
   <details><summary>Power całej czołówki La Liga</summary><ol class="power-liga">{% for p in d.power %}<li><span>{{ p.n }}</span><i style="--w:{{ p.p }}%"></i><span class="l">{{ p.p }}</span></li>{% endfor %}</ol></details>
 </section>
 <section class="br-sekcja">
@@ -22,6 +23,20 @@
   {% if a.trend|length > 2 and b.trend|length > 2 %}{% set n = [a.trend|length, b.trend|length]|min %}{% set et = [] %}{% for i in range(n) %}{% set _ = et.append("mecz " ~ (i + 5)) %}{% endfor %}
   {{ m.wykres({"typ": "trend", "tytul": "Bilans xG, średnia z 5 meczów", "opis": "Powyżej zera drużyna tworzy więcej, niż oddaje.", "dane": {"etykiety": et, "serie": [{"n": a.n, "w": a.trend[:n]}, {"n": b.n, "w": b.trend[:n]}]}}, "trend") }}{% endif %}
 </section>
+{% if a.wielkie and b.wielkie %}
+<section class="br-sekcja">
+  <h2>Wielkie mecze</h2>
+  <p class="opis">Rywale z pierwszej szóstki La Liga i z najmocniejszej dwunastki Ligi Mistrzów. Liczba obok nazwy to Power tylko z tych spotkań.</p>
+  <div class="dwie-kol">{% for x in [a, b] %}{% set w = x.wielkie %}<div class="wielkie">
+    <div class="wielkie-gora">{{ cyfry(w.power) }}<div><b>{{ x.n }}</b><span>{% if w.power - w.zwykly > 3 %}rośnie w wielkich meczach: {{ (w.power - w.zwykly)|zl(0) }}{% elif w.zwykly - w.power > 3 %}słabsza w wielkich meczach: {{ (w.power - w.zwykly)|zl(0) }}{% else %}gra tak samo jak zwykle{% endif %}</span><span>{{ w.bilans[0] }} W, {{ w.bilans[1] }} R, {{ w.bilans[2] }} P, bramki {{ w.gole[0] }}:{{ w.gole[1] }}</span></div></div>
+    <ul class="spis mecze-w">{% for q in w.mecze %}<li><span class="znak-w w{{ q.pkt }}">{{ {3: "W", 1: "R", 0: "P"}[q.pkt] }}</span><span class="jasny">{{ q.rywal }} <small>{{ "u siebie" if q.u_siebie else "wyjazd" }}, {{ q.liga }}, {{ q.data|data_pl }}</small></span><span class="l jasny">{{ q.gole[0] }}:{{ q.gole[1] }}</span><span class="l">{{ q.xg[0]|l }} : {{ q.xg[1]|l }} xG</span></li>{% endfor %}</ul>
+    {% if w.rosna %}<h3>Kto wtedy rośnie</h3>{% for z in w.rosna %}<div class="kluczowy">{{ koszulka(x.n, z.n, z.nr) }}<div><b>{{ z.n }}</b><span>Ocena {{ z.w|l }} w wielkich meczach, {{ z.z|l }} w pozostałych</span><span>{{ odmiana(z.mecze, "mecz", "mecze", "meczów") }}, {{ odmiana(z.gole, "gol", "gole", "goli") }}, {{ odmiana(z.asysty, "asysta", "asysty", "asyst") }}</span></div></div>{% endfor %}{% endif %}
+    {% if w.slabna %}<p class="opis">Niżej niż zwykle: {% for z in w.slabna %}{{ z.n }} ({{ z.w|l }}, poza nimi {{ z.z|l }}){{ ", " if not loop.last }}{% endfor %}.</p>{% endif %}
+  </div>{% endfor %}</div>
+  {{ m.lustro([{"n": "Atak", "a": a.wielkie.atak, "b": b.wielkie.atak, "m": 0}, {"n": "Obrona", "a": a.wielkie.obrona, "b": b.wielkie.obrona, "m": 0}, {"n": "Punkty", "a": a.wielkie.punkty, "b": b.wielkie.punkty, "m": 0}]) }}
+  <p class="uwaga">xG każdego meczu jest poprawione o siłę rywala: sytuacja stworzona przeciw dobrej obronie liczy się bardziej. Atak i obrona ważą po 40%, punkty 20%. Porównanie ze zwykłą formą używa tych samych trzech składników. To {{ a.wielkie.mecze|length }} i {{ b.wielkie.mecze|length }} meczów, więc traktuj to jako wskazówkę.</p>
+</section>
+{% endif %}
 <section class="br-sekcja">
   <h2>Gdzie skończą sezon</h2>
   {{ m.wykres({"typ": "miejsca", "tytul": "La Liga: szansa na każde miejsce", "opis": "4000 symulacji pozostałych meczów. Przy równej liczbie punktów decyduje bilans bramek, a nie mecze bezpośrednie jak w prawdziwej tabeli.", "dane": {"druzyny": [{"n": a.n, "miejsca": a.sezon.miejsca}, {"n": b.n, "miejsca": b.sezon.miejsca}]}}, "miejsca") }}
@@ -58,7 +73,7 @@
 </section>
 <section class="br-sekcja">
   <h2>Na czym stoją wyniki</h2>
-  <div class="dwie-kol">{% for x in [a, b] %}<div><h3>{{ x.n }}</h3>{% for c in x.filary %}<h4>{{ c.tytul }}</h4><p>{{ c.fakt }}</p><p class="rada"><b>Grasz przeciwko nim:</b> {{ c.strata }} <a href="trening.html#{{ c.cwiczenie }}">Ćwiczenie</a></p>{% endfor %}</div>{% endfor %}</div>
+  <div class="dwie-kol">{% for x in [a, b] %}<div><h3>{{ x.n }}</h3>{% for c in x.filary %}<h4>{{ c.tytul }}</h4><p>{{ c.fakt }}</p><p class="rada"><b>Grasz przeciwko nim:</b> {{ c.strata }} <a href="schematy.html#{{ c.cwiczenie }}">Ćwiczenie</a></p>{% endfor %}</div>{% endfor %}</div>
 </section>
 {% set c = d.clasico %}
 <section class="br-sekcja">

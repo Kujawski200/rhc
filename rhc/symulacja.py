@@ -78,23 +78,45 @@ def sezon(tabela, mecze, etap=None, ziarno=11):
     return w
 
 
-WAGI_POWER = {"atak": 0.35, "obrona": 0.35, "forma": 0.2, "punkty": 0.1}
+SKLADNIKI = {"atak": ("Atak", 0.25, "xG na mecz"), "obrona": ("Obrona", 0.25, "xG oddane rywalom na mecz"), "skutecznosc": ("Skuteczność", 0.1, "gole ponad xG"),
+             "bramka": ("Bramka", 0.1, "gole stracone poniżej xG rywali"), "forma": ("Forma", 0.15, "punkty z pięciu ostatnich meczów"), "punkty": ("Punkty", 0.15, "zdobyte z możliwych")}
+
+
+def _na_mecz(tabela):
+    ma = all(t.get("xg_games") and t.get("xgf") is not None for t in tabela)
+    w = {}
+    for t in tabela:
+        n = max(1, t["played"])
+        g = t.get("xg_games") or n
+        gz, gs = t["gf"] / n, t["ga"] / n
+        w[t["team_id"]] = {"za": t["xgf"] / g if ma else gz, "przeciw": t["xga"] / g if ma else gs, "gz": gz, "gs": gs}
+    return w
+
+
+def skale(tabela):
+    """Średnia i odchylenie ligi dla ataku i obrony. Dzięki temu pojedyncze mecze trafiają na tę samą skalę co Power."""
+    w = _na_mecz(tabela).values()
+    return {k: (mean(x[k] for x in w), pstdev(x[k] for x in w) or 1) for k in ("za", "przeciw")}
+
+
+def na_skali(x, sr, od, odwrotnie=False):
+    return max(0.0, min(100.0, 50 + 18 * (sr - x if odwrotnie else x - sr) / od))
 
 
 def power(tabela):
-    """Power 0–100: 50 to średnia ligi. Każdy składnik to odległość od średniej w odchyleniach standardowych."""
-    def skala(w, odwrotnie=False):
+    """Power 0–100: 50 to średnia rozgrywek. Sześć składników, wagi w SKLADNIKI."""
+    m = _na_mecz(tabela)
+
+    def skala(f, odwrotnie=False):
+        w = {i: f(x) for i, x in m.items()}
         sr, od = mean(w.values()), pstdev(w.values()) or 1
-        return {i: max(0, min(100, 50 + 18 * (sr - x if odwrotnie else x - sr) / od)) for i, x in w.items()}
-    n = {t["team_id"]: max(1, t["played"]) for t in tabela}
-    ma = all(t.get("xg_games") and t.get("xgf") is not None for t in tabela)
-    atak = skala({t["team_id"]: (t["xgf"] / t["xg_games"] if ma else t["gf"] / n[t["team_id"]]) for t in tabela})
-    obrona = skala({t["team_id"]: (t["xga"] / t["xg_games"] if ma else t["ga"] / n[t["team_id"]]) for t in tabela}, True)
-    forma = {t["team_id"]: 100 * sum({"W": 3, "D": 1}.get(z, 0) for z in (t.get("form") or "")) / (3 * max(1, len(t.get("form") or ""))) for t in tabela}
-    pkt = {t["team_id"]: 100 * t["pts"] / (3 * n[t["team_id"]]) for t in tabela}
+        return {i: na_skali(x, sr, od, odwrotnie) for i, x in w.items()}
+    s = {"atak": skala(lambda x: x["za"]), "obrona": skala(lambda x: x["przeciw"], True), "skutecznosc": skala(lambda x: x["gz"] - x["za"]), "bramka": skala(lambda x: x["przeciw"] - x["gs"])}
     w = []
     for t in tabela:
-        i = t["team_id"]
-        c = {"atak": atak[i], "obrona": obrona[i], "forma": forma[i], "punkty": pkt[i]}
-        w.append({"id": i, "n": klub(t["team_name"])["nazwa"], "power": round(sum(WAGI_POWER[k] * v for k, v in c.items())), **{k: round(v) for k, v in c.items()}})
-    return sorted(w, key=lambda x: -x["power"])
+        i, f = t["team_id"], t.get("form") or ""
+        c = {k: v[i] for k, v in s.items()}
+        c["forma"] = 100 * sum({"W": 3, "D": 1}.get(z, 0) for z in f) / (3 * max(1, len(f)))
+        c["punkty"] = 100 * t["pts"] / (3 * max(1, t["played"]))
+        w.append({"id": i, "n": klub(t["team_name"])["nazwa"], "miejsce": t["position"], "power": round(sum(SKLADNIKI[k][1] * v for k, v in c.items())), **{k: round(v) for k, v in c.items()}})
+    return sorted(w, key=lambda x: (-x["power"], x["miejsce"]))

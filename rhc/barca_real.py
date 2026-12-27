@@ -121,6 +121,60 @@ def clasico(liga, lista, ligi):
     return {"mecze": h, "bilans": b, "nastepny": nast}
 
 
+def wielkie(red, n, tid, mecze_ligowe, pow_liga):
+    """Mecze z czołówką: rywale z pierwszej szóstki La Liga i z pierwszej dwunastki Power w Lidze Mistrzów.
+
+    Power wielkich meczów używa tej samej skali co zwykły Power. xG każdego meczu poprawiamy o siłę rywala:
+    1,5 xG przeciw najlepszej obronie znaczy więcej niż przeciw najsłabszej.
+    """
+    tab = red.tabele["LL"]
+    czolo = {t["team_id"] for t in tab if t["position"] <= 6 and t["team_id"] != tid}
+    wybrane = [(m, "LL") for m in mecze_ligowe if (m.gosc_id if m.czy_dom(tid) else m.dom_id) in czolo]
+    if "LM" in red.ligi:
+        mocni = {p["id"] for p in symulacja.power(red.tabele["LM"])[:12]} - {tid}
+        lm = [m for m in red.lista["LM"] if m["status"] == "finished" and m.get("home_score") is not None and tid in (m["home_team_id"], m["away_team_id"])
+              and ({m["home_team_id"], m["away_team_id"]} & mocni) and not str(m.get("stage") or "").startswith(("qualification", "playoff-round"))]
+        wybrane += [(m, "LM") for m in red.pelne("LM", lm, "wielkie mecze")]
+    if len(wybrane) < 3:
+        return None
+    skala = symulacja.skale(tab)
+    sily = {k: symulacja.sila_druzyn(red.tabele[k])[0] for k in {k for _, k in wybrane}}
+    lista, za, pr, pkt = [], [], [], 0
+    for m, k in sorted(wybrane, key=lambda x: x[0].data, reverse=True):
+        d = m.czy_dom(tid)
+        ryw = m.gosc_id if d else m.dom_id
+        atak_r, obrona_r = sily[k].get(ryw, (1, 1))
+        za.append(m.xg(d) / max(0.4, obrona_r))
+        pr.append(m.xg(not d) / max(0.4, atak_r))
+        pkt += m.punkty(d)
+        lista.append({"data": m.data[:10], "rywal": m.nazwa(not d), "liga": red.ligi[k]["nazwa"], "u_siebie": d, "gole": [m.gole_strony(d), m.gole_strony(not d)], "xg": [round(m.xg(d), 2), round(m.xg(not d), 2)], "pkt": m.punkty(d)})
+    ile = len(lista)
+    atak, obrona = symulacja.na_skali(sum(za) / ile, *skala["za"]), symulacja.na_skali(sum(pr) / ile, *skala["przeciw"], True)
+    wynik = 0.4 * atak + 0.4 * obrona + 0.2 * 100 * pkt / (3 * ile)
+    zwykly = 0.4 * pow_liga["atak"] + 0.4 * pow_liga["obrona"] + 0.2 * pow_liga["punkty"]
+    # kto rośnie: ocena w wielkich meczach minus ocena w pozostałych
+    st = red.statystyki([m for m, _ in wybrane] + mecze_ligowe)
+    ids, oc = {m.id for m, _ in wybrane}, defaultdict(lambda: {"w": [], "z": [], "gole": 0, "asysty": 0})
+    for m in {m.id: m for m in [m for m, _ in wybrane] + mecze_ligowe}.values():
+        s = m.sklady["home" if m.czy_dom(tid) else "away"]
+        nazwy = {p["id"]: (p["nazwisko"], p["nr"]) for p in s["xi"] + s["lawka"]}
+        for r in st.get(m.id) or []:
+            if r["player_id"] in nazwy and (r.get("minutes_played") or 0) >= 30 and ocena(r):
+                x = oc[r["player_id"]]
+                x["n"], x["nr"] = nazwy[r["player_id"]]
+                x["w" if m.id in ids else "z"].append(ocena(r))
+                if m.id in ids:
+                    x["gole"] += r.get("goals") or 0
+                    x["asysty"] += r.get("goal_assist") or 0
+    prog = max(3, round(ile * 0.4))
+    kto = [{"n": x["n"], "nr": x["nr"], "w": round(sum(x["w"]) / len(x["w"]), 2), "z": round(sum(x["z"]) / len(x["z"]), 2), "mecze": len(x["w"]), "gole": x["gole"], "asysty": x["asysty"]}
+           for x in oc.values() if len(x["w"]) >= prog and len(x["z"]) >= 3]
+    kto.sort(key=lambda x: x["z"] - x["w"])
+    return {"mecze": lista, "power": round(wynik), "zwykly": round(zwykly), "atak": round(atak), "obrona": round(obrona), "punkty": round(100 * pkt / (3 * ile)), "bilans": [sum(x["pkt"] == p for x in lista) for p in (3, 1, 0)],
+            "gole": [sum(x["gole"][i] for x in lista) for i in (0, 1)], "xg": [round(sum(x["xg"][i] for x in lista) / ile, 2) for i in (0, 1)], "rosna": [x for x in kto[:3] if x["w"] >= x["z"] + 0.1],
+            "slabna": [x for x in reversed(kto[-2:]) if x["w"] < x["z"] - 0.1]}
+
+
 def zbuduj(red):
     """red: Redakcja z wczytanymi ligami. Zapisuje posty/barca-real.json."""
     k = "LL"
@@ -133,7 +187,7 @@ def zbuduj(red):
     ids = [t["team_id"] for t in wiersz]
     pow_ = symulacja.power(tab)
     sym = symulacja.sezon(tab, red.lista[k])
-    d = {"data": dzis().isoformat(), "druzyny": [], "power": [{"n": p["n"], "p": p["power"]} for p in pow_[:8]], "wagi": symulacja.WAGI_POWER}
+    d = {"data": dzis().isoformat(), "druzyny": [], "power": [{"n": p["n"], "p": p["power"]} for p in pow_[:8]]}
     zawodnicy = []
     for t, tid, n in zip(wiersz, ids, DRUZYNY):
         mecze = red._mecze_druzyny(k, tid)
@@ -147,6 +201,7 @@ def zbuduj(red):
         serie = [(m.xg(m.czy_dom(tid)) - m.xg(not m.czy_dom(tid))) for m in sorted(mecze, key=lambda m: m.data)]
         x["trend"] = [round(sum(serie[i - 4:i + 1]) / 5, 2) for i in range(4, len(serie))]
         x["filary"] = przebieg.sezon(mecze, tid)[:3] if len(mecze) >= 5 else []
+        x["wielkie"] = wielkie(red, n, tid, mecze, p)
         # Liga Mistrzów: miejsce po fazie ligowej
         if "LM" in red.ligi:
             tl = next((q for q in red.tabele["LM"] if q["team_id"] == tid or klub(q["team_name"])["nazwa"] == n), None)

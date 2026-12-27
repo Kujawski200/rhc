@@ -19,8 +19,8 @@
     <h3>{{ c.tytul }}</h3>
     <p>{{ c.cel }}</p>
     <ol class="fazy">{% for f in c.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol>
-    {% if skrot %}<p><a href="{{ baza }}trening.html#{{ klucz }}">Organizacja i wskazówki dla trenera</a></p>{% else %}
-    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Przy kadrze seniorów</dt><dd>{{ c.kadra }}</dd><dt>Na co zwracać uwagę</dt><dd><ul>{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></dd><dt>Wariant</dt><dd>{{ c.wariant }}</dd></dl>{% endif %}
+    {% if skrot %}<p><a href="{{ baza }}schematy.html#{{ klucz }}">Organizacja i wskazówki</a></p>{% else %}
+    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Dla całej grupy</dt><dd>{{ c.kadra }}</dd><dt>Na co zwracać uwagę</dt><dd><ul>{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></dd><dt>Wariant</dt><dd>{{ c.wariant }}</dd></dl>{% endif %}
   </div>
 </section>
 {% endmacro %}
@@ -64,7 +64,7 @@
       <div><h4>{{ p.trener.etykiety[0] if p.trener.etykiety else c.zyskal ~ ": co zadziałało" }}</h4><p>{{ c.zysk }}</p></div>
       <div><h4>{{ p.trener.etykiety[1] if p.trener.etykiety else c.stracil ~ ": co poprawić" }}</h4><p>{{ c.strata }}</p></div>
     </div>
-    <dl><dt>Na treningu</dt><dd>{{ c.trening }} <a href="{{ baza }}trening.html#{{ c.cwiczenie }}">Zobacz animację: {{ cwiczenia[c.cwiczenie].tytul|lower }}</a></dd><dt>Jak sprawdzić postęp</dt><dd>{{ c.miernik }}</dd></dl>
+    <dl><dt>Na treningu</dt><dd>{{ c.trening }} <a href="{{ baza }}schematy.html#{{ c.cwiczenie }}">Zobacz animację: {{ cwiczenia[c.cwiczenie].tytul|lower }}</a></dd><dt>Jak sprawdzić postęp</dt><dd>{{ c.miernik }}</dd></dl>
   </section>
   {% endfor %}
   {% if p.trener.wnioski %}<h3 class="cw-tytul">Ćwiczenie do pierwszego wniosku</h3>{{ cwiczenie(p.trener.cwiczenie, baza) }}{% endif %}
