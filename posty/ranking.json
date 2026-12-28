@@ -529,23 +529,6 @@
    "post": null
   },
   {
-   "liga": "Premier League",
-   "data": "2026-12-27",
-   "dom": "Coventry",
-   "gosc": "Chelsea",
-   "gole": [
-    1,
-    3
-   ],
-   "xg": [
-    1.35,
-    1.91
-   ],
-   "wynik": 8.7,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
-  },
-  {
    "liga": "Serie A",
    "data": "2026-12-20",
    "dom": "Genoa",
@@ -594,6 +577,23 @@
    ],
    "wynik": 8.1,
    "powod": "Zaskoczenie względem siły drużyn",
+   "post": null
+  },
+  {
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "dom": "Coventry",
+   "gosc": "Chelsea",
+   "gole": [
+    1,
+    3
+   ],
+   "xg": [
+    1.35,
+    1.99
+   ],
+   "wynik": 8.0,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach",
    "post": null
   },
   {
