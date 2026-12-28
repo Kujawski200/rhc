@@ -6,6 +6,7 @@
 <p class="lead">Powtarzalne sposoby na atak, obronę i odbiór piłki. Każdy kończy się bramką, ale droga do niej zależy od tego, co zrobi rywal. Niebiescy realizują cel, pomarańczowi przeszkadzają.</p>
 {% set ns = namespace(n=0) %}{% for c in cwiczenia.values() %}{% set ns.n = ns.n + c.rozwiazania|length %}{% endfor %}
 <div class="postep" data-postep="{{ ns.n }}" hidden><div><b>Rozpoznane rozwiązania</b><span class="l ile"></span></div><i></i><p>Kliknij „Zagraj” przy schemacie, obejrzyj ruch rywala i wybierz zagranie.</p><button type="button">Zacznij od nowa</button></div>
+<div class="wielkosc-wszystkie" hidden><b>Ilu was jest?</b><div role="group" aria-label="Wielkość grupy">{% for k, n in [("mala", "Mała grupa, 4–9 osób"), ("std", "Pół drużyny, 10–18"), ("duza", "11 na 11")] %}<button type="button" data-wszystkie="{{ k }}" aria-pressed="{{ "true" if k == "std" else "false" }}">{{ n }}</button>{% endfor %}</div></div>
 <nav class="filtry kotwice" aria-label="Fazy gry">{% for s, (n, o) in sekcje.items() %}<a href="#{{ s }}">{{ n }}</a>{% endfor %}</nav>
 {% for s, (nazwa, opis) in sekcje.items() %}
 <section class="sekcja-cw" id="{{ s }}">

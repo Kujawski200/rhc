@@ -41,6 +41,15 @@
 <h2>Gracz sezonu</h2>
 <p>Punkty za mecz to (ocena − 6) razy część meczu spędzona na boisku. Najlepszy na boisku dostaje pół punktu, a mecze Ligi Mistrzów mają wagę 1,25. Liczą się wszystkie mecze z terminarza czterech rozgrywek, bez eliminacji Ligi Mistrzów. Puchary krajowe i reprezentacje nie wchodzą. Bramkarze mają własny ranking z tą samą punktacją, bo źródło ocenia ich inaczej niż graczy z pola.</p>
 
+<h2>Wybór meczu do analizy</h2>
+<p>Pierwszeństwo mają mecze z ostatnich {{ ust.tematy.swieze_dni|default(4) }} dni, jeśli ich Anomaly Score wynosi co najmniej {{ ust.tematy.prog_swiezy|default(15) }}. Starszy mecz wchodzi dopiero wtedy, gdy świeże były zwyczajne albo zostały już opisane. W jednym wydaniu mogą pojawić się dwa świeże mecze, a starszy najwyżej jeden.</p>
+
+<h2>Ćwiczenia z meczów</h2>
+<p>Z danych pochodzą miejsca zawodników, którzy dotykali piłki, i miejsce strzału. Źródło nie podaje, gdzie stali obrońcy, dlatego ustawia ich program. Każdy ruch przechodzi kontrolę: brak spalonego, brak zderzeń i piłka w bramce na końcu. Gdy zapis akcji jest za krótki, program bierze następny najdziwniejszy mecz.</p>
+
+<h2>Ciekawostki z archiwum</h2>
+<p>To dodatek na ciche tygodnie. Ciekawostka ukazuje się, gdy w ostatnich {{ ust.tematy.cisza_dni|default(7) }} dniach we wszystkich czterech rozgrywkach było mniej niż {{ ust.tematy.cisza_mecze|default(10) }} meczów, i nie częściej niż co {{ ust.tematy.przerwa_historia_dni|default(14) }} dni. Program przeszukuje sezony 2017/18–2025/26 na {{ rodzaje }} sposobów, na przykład szuka mistrza słabszego od rywali albo najbardziej pechowego strzelca. Wybiera rodzaj, którego najdawniej nie było.</p>
+
 <h2>Przykłady przy schematach</h2>
 <p>Program czyta zapis akcji bramkowych i szuka w nim wzorca ćwiczenia, na przykład podania cofniętego spod linii końcowej. Źródło podaje najwyżej kilka ostatnich zagrań, więc początek dłuższych akcji jest ucięty.</p>
 

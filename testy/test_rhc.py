@@ -1,10 +1,13 @@
 """Szybkie testy najważniejszych reguł. Uruchomienie: python -m unittest discover testy"""
 import sys
+import datetime as dt
+import os
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rhc import anomalia, gemini, gracz_sezonu, jedenastka, mecz, przebieg, role, symulacja              # noqa: E402
+from rhc import anomalia, cwiczenia, gemini, gracz_sezonu, historia, jedenastka, mecz, przebieg, redakcja, role, symulacja, wielkosci, z_meczu  # noqa: E402
 from rhc.cwiczenia import CWICZENIA, SEKCJE                              # noqa: E402
 from rhc.kluby import ten_sam                                            # noqa: E402
 
@@ -97,6 +100,40 @@ class Testy(unittest.TestCase):
             for wzor, linia in zip(linie, jedenastka._obsadz(linie, pula)):
                 for miejsce, z in zip(wzor, linia):
                     self.assertIn(z["rola"], miejsce, nazwa)
+
+    def test_trzy_wielkosci_cwiczen(self):
+        for k, c in cwiczenia.CWICZENIA.items():
+            w = wielkosci.dolacz(k, c)["wersje"]
+            self.assertEqual(set(w), {"mala", "std", "duza"}, k)
+            self.assertLessEqual(len(w["mala"]["gracze"]), 9, k)
+            self.assertEqual(len(w["duza"]["gracze"]), 21, k)            # drugi bramkarz stoi poza kadrem
+            for n, x in w.items():
+                self.assertEqual(wielkosci.bledy(c, x), [], f"{k}: {n}")
+
+    def test_cwiczenie_z_prawdziwej_akcji(self):
+        akcja = [{"e": "pass", "x": 64.7, "y": 8.5, "kto": "Costa", "x2": 69.3, "y2": 1.5}, {"e": "pass", "x": 70.6, "y": 1.5, "kto": "Froholdt", "x2": 87.5, "y2": 7.8},
+                 {"e": "pass", "x": 89.7, "y": 15.3, "kto": "Costa", "as": True, "x2": 88.6, "y2": 38.8}, {"e": "goal", "x": 95.1, "y": 42.7, "kto": "Sainz"}]
+        m = SimpleNamespace(id=1, dom="Liverpool", gosc="Porto", wynik="1:2", data="2026-12-09", liga="LM", nazwa=lambda dom: "Liverpool" if dom else "Porto")
+        gol = {"akcja": [{"as": False, **a} for a in akcja], "typ": "regular", "sytuacja": "gra otwarta", "minuta": 89, "dom": False, "zawodnik": "Sainz", "xg": 0.3, "asysta": "Costa", "stan": "1:2"}
+        c = z_meczu.zbuduj(m, gol, {"nazwa": "Liga Mistrzów"})
+        self.assertGreaterEqual(len(c["rozwiazania"]), 3)
+        for n, w in z_meczu.wersje(c).items():
+            self.assertEqual(wielkosci.bledy(c, w), [], n)
+
+    def test_swieze_mecze_maja_pierwszenstwo(self):
+        r = redakcja.Redakcja.__new__(redakcja.Redakcja)
+        r.ust = {"tematy": {"swieze_dni": 4, "prog_swiezy": 15}}
+        d = lambda n: SimpleNamespace(data=(redakcja.dzis() - dt.timedelta(days=n)).isoformat())
+        kolejnosc = r.wedlug_swiezosci([{"mecz_id": 1, "wynik": 36}, {"mecz_id": 2, "wynik": 20}, {"mecz_id": 3, "wynik": 27}, {"mecz_id": 4, "wynik": 9}], {1: d(20), 2: d(1), 3: d(2), 4: d(1)})
+        self.assertEqual([a["mecz_id"] for a in kolejnosc], [3, 2, 1, 4])
+
+    def test_cichy_okres(self):
+        os.environ["RHC_DZIS"] = "2027-03-29"
+        try:
+            m = lambda d, s="finished": {"event_date": d + "T20:00", "status": s}
+            self.assertEqual(historia.rozegrane([m("2027-03-21"), m("2027-03-22"), m("2027-03-28"), m("2027-03-28", "postponed"), m("2027-04-02", "notstarted")], 7), 2)
+        finally:
+            del os.environ["RHC_DZIS"]
 
     def test_punkty_gracza_sezonu(self):
         w = [{"player_id": 1, "minutes_played": 90, "rating": 8.0, "bsd_rating": 8.0}, {"player_id": 2, "minutes_played": 45, "rating": 7.0, "bsd_rating": 7.0}, {"player_id": 3, "minutes_played": 0, "rating": 9.0}]

@@ -33,7 +33,7 @@
     <p><a href="dziwne-mecze.html">Wszystkie {{ ranking.mecze|length }} na wykresie</a></p>
   </section>
 {% endif %}
-{% for typ in ["druzyna", "zawodnik"] %}{% set p = naj[typ] %}{% if p %}
+{% for typ in ["drugi", "druzyna", "zawodnik", "historia"] %}{% set p = naj[typ] %}{% if p %}
   <article class="pole karta {{ typ }}">
     <a class="przykryj" href="posty/{{ p.id }}.html" aria-label="{{ p.tytul }}"></a>
     <div class="karta-znak">{{ m.znak_posta(p) }}{% if p.zawodnik %}{{ napis(p.zawodnik.nazwisko.split()[-1]) }}{% endif %}</div>
@@ -73,11 +73,11 @@
 {% set t = (a or posty[0]) %}
   <section class="pole trening-tygodnia">
     <h2>Schemat tej kolejki</h2>
-    {% if t.trener.wnioski %}<p class="wniosek">{{ t.trener.wnioski[0].fakt }}</p>{% endif %}
-    {{ m.cwiczenie(t.trener.cwiczenie, "", true) }}
+    {% if t.trener.wnioski and not nowe_cw %}<p class="wniosek">{{ t.trener.wnioski[0].fakt }}</p>{% endif %}
+    {{ m.cwiczenie(nowe_cw or t.trener.cwiczenie, "", true) }}
   </section>
 </div>
-{% set reszta = posty|rejectattr("id", "in", [naj.anomalia.id if naj.anomalia, naj.druzyna.id if naj.druzyna, naj.zawodnik.id if naj.zawodnik])|list %}
+{% set reszta = posty|rejectattr("id", "in", [naj.anomalia.id if naj.anomalia, naj.druzyna.id if naj.druzyna, naj.zawodnik.id if naj.zawodnik, naj.historia.id if naj.historia, naj.drugi.id if naj.drugi])|list %}
 {% if reszta %}
 <section class="starsze"><h2>Wcześniejsze analizy</h2>
 <ul class="spis">{% for p in reszta[:8] %}<li><a href="posty/{{ p.id }}.html">{{ p.tytul }}</a><span>{{ p.data|data_pl }}</span></li>{% endfor %}</ul>

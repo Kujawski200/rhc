@@ -5,11 +5,11 @@ from collections import Counter
 
 from pydantic import ValidationError
 
-from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, gracz_sezonu, jedenastka, lab, posty, przebieg, przyklady, ranking_power, symulacja, zawodnik, zuzycie
+from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, gracz_sezonu, historia, jedenastka, lab, posty, przebieg, przyklady, ranking_power, symulacja, z_meczu, zawodnik, zuzycie
 from .bsd import BSD, BladBSD, BladKlucza
 from .kluby import klub
 from .mecz import uporzadkuj_wiele
-from .wspolne import DANE, POSTY, data_meczu, dzis, l, log, uprosc, wczytaj_json, zapisz_json
+from .wspolne import DANE, POSTY, data_meczu, dzis, l, log, odmiana, uprosc, wczytaj_json, zapisz_json
 
 
 def istniejace():
@@ -135,18 +135,36 @@ class Redakcja:
         self.kolejka = list(mecze.values())
         uzyte = {p["klucz"] for p in self.stare}
         if pora_na("anomalia", self.stare, self.ust["tematy"]["przerwa_anomalia_dni"]):
-            for a in oceny:
+            ile = 0
+            for a in self.wedlug_swiezosci(oceny, mecze):
                 m = mecze[a["mecz_id"]]
+                if ile and (ile >= self.ust["tematy"].get("ile_dziwnych", 2) or not self.swiezy(a, m)):
+                    break                               # starszy mecz tylko wtedy, gdy nie było świeżego, i najwyżej jeden
                 if f"mecz:{m.id}" not in uzyte:
                     st = self.statystyki([m]).get(m.id)
-                    self.dodaj(posty.post_anomalia(m, a, oceny, wagi, self.ligi[m.liga], st, przebieg.tlo(list(mecze.values())), self.b))
-                    break
+                    ile += self.dodaj(posty.post_anomalia(m, a, oceny, wagi, self.ligi[m.liga], st, przebieg.tlo(list(mecze.values())), self.b))
+        self.nowe_cwiczenia([mecze[a["mecz_id"]] for a in oceny])
         wpisy = {p["klucz"]: p["id"] for p in self.stare + self.nowe}
         zapisz_json(POSTY / "ranking.json", {"data": dzis().isoformat(), "mecze": [{
             "liga": self.ligi[mecze[a["mecz_id"]].liga]["nazwa"], "data": mecze[a["mecz_id"]].data[:10], "dom": mecze[a["mecz_id"]].dom,
             "gosc": mecze[a["mecz_id"]].gosc, "gole": [mecze[a["mecz_id"]].gole_dom, mecze[a["mecz_id"]].gole_gosc],
             "xg": [round(mecze[a["mecz_id"]].xg(d), 2) for d in (True, False)], "wynik": a["wynik"],
             "powod": posty.SKLADNIKI[max(wagi, key=lambda k: wagi[k] * a["skladniki"][k])] if a["wynik"] >= 5 else "Zgodny z oczekiwaniami", "post": wpisy.get(f"mecz:{a['mecz_id']}")} for a in oceny]})
+
+    def swiezy(self, a, m):
+        t = self.ust["tematy"]
+        return data_meczu(m.data) >= dzis() - dt.timedelta(days=t.get("swieze_dni", 4)) and a["wynik"] >= t.get("prog_swiezy", 15)
+
+    def wedlug_swiezosci(self, oceny, mecze):
+        """Świeże mecze mają pierwszeństwo, jeśli są wystarczająco dziwne. Starsze wchodzą dopiero po nich."""
+        return sorted(oceny, key=lambda a: (not self.swiezy(a, mecze[a["mecz_id"]]), -a["wynik"]))
+
+    def nowe_cwiczenia(self, kolejnosc):
+        """Każdy post o dziwnym meczu dostaje jedno nowe ćwiczenie z prawdziwej akcji."""
+        id_w_kolejce = {m.id: m for m in kolejnosc}
+        for p in [*reversed(self.stare), *self.nowe]:               # najnowszy post kończy na górze listy
+            if p["typ"] == "anomalia" and (m := id_w_kolejce.get(int(p["klucz"].split(":")[1]))):
+                z_meczu.dopisz(p["klucz"], [m, *(x for x in kolejnosc if x is not m)], self.ligi)
 
     def _wiersz(self, nazwa):
         for k in self.ligi:
@@ -290,6 +308,21 @@ class Redakcja:
             druz += sum(s.xg for s in m.zgry(dom) if czas[0] <= s.minuta <= czas[1])
         return {"gole": gole, "asysty": asysty, "czesc": min(1, wklad / druz)} if druz else None
 
+    def ciekawostka(self):
+        """Dodatek z archiwum, tylko gdy w piłce klubowej mało się dzieje (np. przerwa na kadrę albo lato)."""
+        t = self.ust["tematy"]
+        if len(self.ligi) < len(self.ust["rozgrywki"]) or not pora_na("historia", self.stare, t.get("przerwa_historia_dni", 14)):
+            return                                      # bez kompletu terminarzy nie wiemy, czy jest cicho
+        ile = historia.rozegrane([m for k in self.lista for m in self.lista[k]], t.get("cisza_dni", 7))
+        if ile >= t.get("cisza_mecze", 10):
+            return
+        log.info(f"\n  Ciekawostka z archiwum (w ostatnich dniach tylko {odmiana(ile, 'mecz', 'mecze', 'meczów')})")
+        b = historia.baza({liga["archiwum"]: liga["nazwa"] for liga in self.ligi.values() if liga.get("archiwum")})
+        for t in historia.tematy(b, self.stare):
+            if self.dodaj(historia.post(t, b)):
+                break
+        b.close()
+
     def xi(self):
         log.info("\n[5/7] Drużyna tygodnia")
         st = self.statystyki(self.kolejka)
@@ -327,7 +360,7 @@ class Redakcja:
 
     def pracuj(self):
         self.wczytaj_ligi()
-        for krok in (self.anomalie, self.druzyna, self.gracz, self.xi, self.wyscig, self.sila, self.clasico, self.przyklady):
+        for krok in (self.anomalie, self.druzyna, self.gracz, self.ciekawostka, self.xi, self.wyscig, self.sila, self.clasico, self.przyklady):
             try:
                 krok()
             except BladKlucza:

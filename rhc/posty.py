@@ -35,6 +35,7 @@ class Post(BaseModel):
     zrodla: list[dict]
     zawodnik: dict | None = None
     mecz: dict | None = None
+    napis: str | None = None
     redakcja: str = "program"
     wersja: int = WERSJA
 
@@ -175,8 +176,8 @@ def post_anomalia(m, a, ranking, wagi, liga, st, tlo, b_sql):
         tytul = f"{para}: więcej goli, niż zapowiadały sytuacje"
     else:
         tytul = f"{para}: wynik nie pasuje do sytuacji"
-    lead = (f"{liga['nazwa']}, {data_pl(m.data)}. Anomaly Score {l(a['wynik'], 0)} na 100, "
-            f"najwyższy z {odmiana(len(ranking), 'ocenionego meczu', 'ocenionych meczów', 'ocenionych meczów')}.")
+    lead = (f"{liga['nazwa']}, {data_pl(m.data)}. Anomaly Score {l(a['wynik'], 0)} na 100, " + (f"najwyższy z {odmiana(len(ranking), 'ocenionego meczu', 'ocenionych meczów', 'ocenionych meczów')}." if ranking[0]["mecz_id"] == a["mecz_id"] else
+               f"{next(i for i, r in enumerate(ranking, 1) if r['mecz_id'] == a['mecz_id'])}. miejsce wśród {len(ranking)} ocenionych meczów."))
     w, r, p = a["szanse_strzaly"]
     nd, ng = len(m.zgry(True)), len(m.zgry(False))
     b = [wykres("os_xg", "Jak narastały sytuacje", "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.", os_xg(m)),

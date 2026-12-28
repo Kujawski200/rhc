@@ -11,6 +11,7 @@
 {% set c = cwiczenia[klucz] %}
 <section class="cwiczenie" data-cwiczenie>
   <div class="boisko-anim">
+    <div class="wielkosc" role="group" aria-label="Ilu zawodników">{% for k, (n, o) in c.opis_wersji.items() %}<button type="button" data-wersja="{{ k }}" aria-pressed="{{ "true" if k == "std" else "false" }}">{{ n }}</button>{% endfor %}</div>
     <div class="scena"></div>
     <div class="ster"><button type="button" class="graj">Odtwórz</button><span class="faza-nr" aria-live="off"></span></div>
     {% if not skrot %}<div class="quiz">
@@ -18,11 +19,12 @@
       <div aria-live="polite"><p class="pytanie"></p><div class="odpowiedzi"></div><p class="wynik"></p></div>
       <button type="button" class="nastepna" hidden>Następna sytuacja</button>
     </div>{% endif %}
-    <script type="application/json">{{ {"klucz": klucz, "gracze": c.gracze, "pilka": c.pilka, "fazy": c.fazy, "tytul": c.tytul, "bramki": c.bramki, "rozwiazania": c.rozwiazania}|json }}</script>
+    <script type="application/json">{{ {"klucz": klucz, "tytul": c.tytul, "bramki": c.bramki, "rozwiazania": c.rozwiazania|map("dictbez", "fazy")|list, "wersje": c.wersje}|json }}</script>
   </div>
   <div class="cwiczenie-opis">
     <h3>{{ c.tytul }}</h3>
     <p>{{ c.cel }}</p>
+    {% if c.uwaga is defined %}<p class="uwaga">{{ c.uwaga }}</p>{% endif %}
     <p class="meta-cw"><b>Zakończenie:</b> {{ c.gra.zakonczenie|lower if not c.gra.zakonczenie.startswith("Piłka") else "piłka w małej bramce na linii środkowej" }}.</p>
     <h4>Początek akcji</h4>
     <ol class="fazy wspolne">{% for f in c.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol>
@@ -35,14 +37,14 @@
     <div class="zasady"><h4>Gra na punkty</h4>
       <ul>{% for n, za in c.gra.punkty|sort(reverse=true, attribute=0) %}<li><span class="l">{{ n }}</span>{{ za }}</li>{% endfor %}</ul>
       <p>{{ c.gra.koniec }}</p><p><b>Finał:</b> {{ c.gra.final }}</p></div>
-    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Dla całej grupy</dt><dd>{{ c.kadra }}</dd><dt>Trudniejsza wersja</dt><dd>{{ c.wariant }}</dd></dl>
+    <div>{% for k, (n, o) in c.opis_wersji.items() %}<dl class="opis-wersji" data-opis="{{ k }}"><dt class="nazwa-wersji">{{ n }}</dt>{% for a, b in o %}<dt>{{ a }}</dt><dd>{{ b }}{{ "." if b[-1] not in ".!" }}</dd>{% endfor %}</dl>{% endfor %}</div>
     <div><h4>Na co zwracać uwagę</h4><ul class="uwagi">{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></div>
   </div>{% endif %}
 </section>
 {% endmacro %}
 
 {% macro znak_posta(p) %}
-{% if p.zawodnik %}{{ koszulka(p.zawodnik.druzyna, p.zawodnik.nazwisko, p.zawodnik.nr) }}{% else %}{% for d in p.druzyny %}{{ odznaka(d) }}{% endfor %}{% endif %}
+{% if p.zawodnik %}{{ koszulka(p.zawodnik.druzyna, p.zawodnik.nazwisko, p.zawodnik.nr) }}{% elif p.napis %}{{ napis(p.napis) }}{% else %}{% for d in p.druzyny %}{{ odznaka(d) }}{% endfor %}{% endif %}
 {% endmacro %}
 
 {% macro przyklad(x, baza, id) %}

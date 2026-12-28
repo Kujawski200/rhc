@@ -7,14 +7,14 @@ import shutil
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from . import pixel, zuzycie
+from . import historia, pixel, wielkosci, z_meczu, zuzycie
 from .cwiczenia import CWICZENIA, SEKCJE
 from .kluby import klub
 from .redakcja import istniejace
 from .symulacja import SKLADNIKI
-from .wspolne import KATALOG, POSTY, STRONA, data_pl, l, log, lz, odmiana, uprosc, ustawienia, wczytaj_json
+from .wspolne import KATALOG, POSTY, STRONA, data_meczu, data_pl, l, log, lz, odmiana, uprosc, ustawienia, wczytaj_json
 
-TYPY = {"anomalia": "Dziwny mecz", "druzyna": "Analiza drużyny", "zawodnik": "Wpływ zawodnika"}
+TYPY = {"anomalia": "Dziwny mecz", "druzyna": "Analiza drużyny", "zawodnik": "Wpływ zawodnika", "historia": "Ciekawostka"}
 
 
 def _json(d):
@@ -33,9 +33,13 @@ def buduj():
     sezon, sila = wczytaj_json(POSTY / "gracz-sezonu.json"), wczytaj_json(POSTY / "power.json")
     br = wczytaj_json(POSTY / "barca-real.json")
     przyklady = wczytaj_json(POSTY / "przyklady.json", {}) or {}
+    nowe = {c["klucz"]: wielkosci.dolacz(c["klucz"], c, z_meczu.wersje(c)) for c in z_meczu.wczytaj()}
+    cwiczenia = nowe | {k: wielkosci.dolacz(k, c) for k, c in CWICZENIA.items()}
+    sekcje = ({"mecze": ("Ze świeżych dziwnych meczów", "Z każdym nowym dziwnym meczem dochodzi jedno ćwiczenie. Program bierze prawdziwą akcję bramkową i pokazuje, jak jeszcze można było ją skończyć.")} if nowe else {}) | SEKCJE
+    przyklady |= {k: [c["przyklad"]] for k, c in nowe.items()}
     env = Environment(loader=FileSystemLoader(KATALOG / "szablony"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True)
-    env.filters |= {"data_pl": data_pl, "l": l, "zl": lz, "json": _json, "slug": _slug, "svg": Markup}
-    env.globals |= {"strona": ust["strona"], "typy": TYPY, "cwiczenia": CWICZENIA, "sekcje": SEKCJE, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "skladniki": SKLADNIKI, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
+    env.filters |= {"data_pl": data_pl, "l": l, "zl": lz, "json": _json, "slug": _slug, "svg": Markup, "dictbez": lambda d, *k: {a: b for a, b in d.items() if a not in k}}
+    env.globals |= {"strona": ust["strona"], "typy": TYPY, "rodzaje": len(historia.RODZAJE), "cwiczenia": cwiczenia, "sekcje": sekcje, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "skladniki": SKLADNIKI, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
                     "odznaka": lambda n: Markup(pixel.odznaka(n)), "koszulka": lambda *a: Markup(pixel.koszulka(*a)), "napis": lambda t: Markup(pixel.napis(t)),
                     "tablica": lambda a, b: Markup(pixel.tablica(a, b)), "dlon": Markup(pixel.dlon()), "rok": dt.date.today().year}
     nowa = STRONA.with_name(STRONA.name + "_nowa")
@@ -49,8 +53,14 @@ def buduj():
         (nowa / plik).write_text(env.get_template(szablon).render(baza=baza, plik=plik, **k), encoding="utf-8")
 
     najnowszy = {t: next((p for p in posty if p["typ"] == t), None) for t in TYPY}
+    dziwne = sorted((p for p in posty if p["typ"] == "anomalia"), key=lambda p: (p["data"], p["mecz"]["score"]), reverse=True)
+    drugi = dziwne[1] if len(dziwne) > 1 and dziwne[1]["data"] == dziwne[0]["data"] else None       # drugi dziwny mecz z tego samego wydania
+    h = najnowszy["historia"]
+    if h and (data_meczu(posty[0]["data"]) - data_meczu(h["data"])).days > 10:
+        najnowszy["historia"] = None                  # stara ciekawostka schodzi z głównej do listy
+    najnowszy |= {"anomalia": dziwne[0] if dziwne else None, "drugi": drugi}
     tagi = sorted({t for p in posty for t in p["tagi"]}, key=uprosc)
-    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, ranking=ranking, xi=osobne.get("krajowe") or (tygodnie[0] if tygodnie else None), xi_lm=osobne.get("LM"), sezon=sezon, br=br)
+    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, ranking=ranking, xi=osobne.get("krajowe") or (tygodnie[0] if tygodnie else None), xi_lm=osobne.get("LM"), sezon=sezon, br=br, nowe_cw=next(iter(nowe), None))
     zapisz("jedenastka.html", "jedenastka.html", tygodnie=tygodnie, osobne=osobne)
     zapisz("gracz_sezonu.html", "gracz-sezonu.html", d=sezon)
     zapisz("power.html", "power.html", d=sila)

@@ -300,10 +300,10 @@ h4{margin:0 0 .35rem;font-size:1rem;font-weight:700}
 .quiz .zagraj,.quiz .nastepna{background:var(--tekst);color:#000;border-color:var(--tekst);font-weight:700;justify-self:start}
 .quiz .pytanie:not(:empty){font-size:1.15rem;font-weight:600;margin-bottom:.8rem}
 .quiz .wynik:not(:empty){margin-top:.8rem;color:#d0d0d0}
-.quiz button:disabled{cursor:default;opacity:.55}
-.quiz button.dobra{opacity:1;background:var(--tekst);color:#000}
-.quiz button.dobra::before{content:"✓ "}
-.quiz button.zla{opacity:1;border-style:dashed;text-decoration:line-through}
+.quiz button:disabled,.zagadka button:disabled{cursor:default;opacity:.55}
+.quiz button.dobra,.zagadka button.dobra{opacity:1;background:var(--tekst);color:#000}
+.quiz button.dobra::before,.zagadka button.dobra::before{content:"✓ "}
+.quiz button.zla,.zagadka button.zla{opacity:1;border-style:dashed;text-decoration:line-through}
 .w-grze .droga,.w-grze .wybor,.w-grze h4:has(+.wybor),.w-grze .ster .graj{display:none}
 .cwiczenie-dol{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem 2.25rem;border-top:1px solid var(--linia);padding-top:1.5rem}
 .cwiczenie-dol dl{margin:0}
@@ -319,6 +319,21 @@ h4{margin:0 0 .35rem;font-size:1rem;font-weight:700}
 .postep p{color:var(--cichy)}
 .postep button{margin-top:.9rem}
 [hidden]{display:none!important}
+.wielkosc{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.wielkosc-wszystkie{display:grid;gap:.7rem;margin-block:1.5rem}
+.wielkosc-wszystkie>div{display:flex;flex-wrap:wrap;gap:.5rem}
+.opis-wersji .nazwa-wersji{color:var(--tekst);font-weight:700;margin-bottom:.4rem}
+.zagadka{border:1px solid var(--linia);padding:1.4rem;display:grid;gap:1rem;margin-bottom:2rem}
+.zagadka .pytanie{font-size:1.2rem;font-weight:600}
+.zagadka .wynik:empty{display:none}
+.nowe-cw{margin-top:3rem}
+.post-znak.ciekawostka{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.post-znak.ciekawostka .napis{max-width:min(100%,24rem);height:auto}
+.karta.drugi,.karta.historia{grid-column:1/-1}
+.karta.drugi .karta-znak,.karta.historia .karta-znak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.karta.historia .karta-znak .odznaka{width:100%}
+.trening-tygodnia>h2{margin-bottom:1.25rem}
+@media (min-width:60rem){.karta.drugi .karta-znak{grid-template-columns:repeat(2,4.6rem);width:auto}.karta.historia .karta-znak{width:auto;grid-template-columns:repeat(4,4.6rem)}}
 /* --- zakładki, wyścig, Power, wielkie mecze --- */
 .zakladki{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:2rem 1.5rem}
 .zakladka[hidden]{display:none}

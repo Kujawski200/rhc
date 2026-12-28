@@ -7,6 +7,8 @@
   <header class="post-gora">
     {% if p.mecz %}
     <div class="tablica-wynik"><div>{{ odznaka(p.mecz.dom) }}<b>{{ p.mecz.dom }}</b></div>{{ tablica(p.mecz.gole[0], p.mecz.gole[1]) }}<div>{{ odznaka(p.mecz.gosc) }}<b>{{ p.mecz.gosc }}</b></div></div>
+    {% elif p.typ == "historia" %}
+    <div class="post-znak ciekawostka">{% if p.napis %}{{ napis(p.napis) }}{% else %}{% for d in p.druzyny %}{{ odznaka(d) }}{% endfor %}{% endif %}</div>
     {% elif p.zawodnik %}
     <div class="post-znak">{{ koszulka(p.zawodnik.druzyna, p.zawodnik.nazwisko, p.zawodnik.nr) }}{{ napis(p.zawodnik.nazwisko) }}</div>
     {% else %}
@@ -21,12 +23,14 @@
     {% if b.rodzaj == "naglowek" %}<h2>{{ b.tekst }}</h2>
     {% elif b.rodzaj == "tekst" %}<p class="akapit {{ b.etykieta }}"><span class="etykieta">{{ {"fakt": "Fakt", "hipoteza": "Hipoteza", "kontekst": "Kontekst"}[b.etykieta] }}</span><span>{{ b.tekst }}</span></p>
     {% elif b.rodzaj == "przyczyny" %}<ol class="przyczyny">{% set mx = b.pozycje|map(attribute="sila")|max %}{% for c in b.pozycje %}<li><h3>{{ c.tytul }}</h3><span class="waga" style="--w:{{ (100 * c.sila / mx)|round }}%" title="Waga przyczyny"></span><p>{{ c.fakt }}</p></li>{% endfor %}</ol>
+    {% elif b.rodzaj == "zagadka" %}<div class="zagadka" data-dobra="{{ b.dobra }}"><p class="pytanie">{{ b.pytanie }}</p><div class="odpowiedzi">{% for o in b.odpowiedzi %}<button type="button">{{ o }}</button>{% endfor %}</div><p class="wynik" aria-live="polite"></p></div>
     {% elif b.rodzaj == "wykres" %}{{ m.wykres(b, "w" ~ loop.index) }}
     {% elif b.rodzaj == "linki" %}<div class="akapit kontekst"><span class="etykieta">Kontekst</span><div><p>{{ b.tekst }}</p><ul>{% for n in b.pozycje %}<li><a href="{{ n.url }}" rel="noopener">{{ n.tytul }}</a> <span class="zrodlo">{{ n.zrodlo }}</span></li>{% endfor %}</ul></div></div>
     {% endif %}
   {% endfor %}
   </div>
-  {{ m.trener(p, "../") }}
+  {% if p.trener.wnioski %}{{ m.trener(p, "../") }}{% endif %}
+  {% for k, c in cwiczenia.items() if c.dla is defined and c.dla == p.klucz %}<section class="trener nowe-cw" id="nowe-cwiczenie"><h2>Nowe ćwiczenie {{ "z tego meczu" if p.klucz == "mecz:" ~ c.mecz_id else "z innego dziwnego meczu" }}</h2>{{ m.cwiczenie(k, "../") }}</section>{% endfor %}
   <section class="inzynier">
     <h2>Laboratorium danych</h2>
     <p class="wstep">Zadania Football Data Engineera, które program wykonał przy tej analizie.</p>

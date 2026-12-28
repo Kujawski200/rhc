@@ -354,14 +354,20 @@
     const d = JSON.parse(c.querySelector("script").textContent), s = el("svg", { viewBox: "-2 -3.5 72 58.5", role: "img", "aria-label": `Animacja: ${d.tytul}` }, c.querySelector(".scena"));
     polowa(s);
     d.bramki.forEach(([x, y]) => el("rect", { x: x - 2.2, y, width: 4.4, height: 1.5, fill: "none", stroke: "#cfcfcf", "stroke-width": .4 }, s));
-    const slady = el("g", {}, s), gracze = {}, przycisk = c.querySelector(".graj"), nr = c.querySelector(".faza-nr");
+    const slady = el("g", {}, s), druzyny = el("g", {}, s), przycisk = c.querySelector(".graj"), nr = c.querySelector(".faza-nr");
     const wybory = [...c.querySelectorAll(".wybor button")], drogi = [...c.querySelectorAll(".droga")], wspolne = [...c.querySelectorAll(".wspolne li")];
-    for (const id of Object.keys(d.gracze)) {
-      const g = el("g", {}, s), kol = id === "gk" ? "#cfcfcf" : id[0] === "a" ? K.dom : K.gosc;
-      if (id[0] === "b") el("rect", { x: -1.55, y: -1.55, width: 3.1, height: 3.1, fill: kol }, g); else el("circle", { r: 1.75, fill: kol }, g);
-      el("text", { y: .75, "text-anchor": "middle", style: "font:700 2.1px Liczby,monospace;fill:#000" }, g, id === "gk" ? "B" : id.slice(1));
-      gracze[id] = g;
-    }
+    const wielkosci = [...c.querySelectorAll("[data-wersja]")], opisy = [...c.querySelectorAll("[data-opis]")];
+    let gracze = {}, W = d.wersje.std;
+    const rysujGraczy = () => {
+      druzyny.replaceChildren(); gracze = {};
+      const tlok = Object.keys(W.gracze).length > 18 ? .86 : 1;           // przy 11 na 11 znaczniki są trochę mniejsze
+      for (const id of Object.keys(W.gracze)) {
+        const z = el("g", {}, druzyny), g = el("g", { transform: `scale(${tlok})` }, z), kol = id === "gk" ? "#cfcfcf" : id[0] === "a" ? K.dom : K.gosc;
+        if (id[0] === "b") el("rect", { x: -1.55, y: -1.55, width: 3.1, height: 3.1, fill: kol }, g); else el("circle", { r: 1.75, fill: kol }, g);
+        el("text", { y: .75, "text-anchor": "middle", style: "font:700 2.1px Liczby,monospace;fill:#000" }, g, id === "gk" ? "B" : id.slice(1));
+        gracze[id] = z;
+      }
+    };
     const blysk = el("circle", { fill: "none", stroke: "#fff", "stroke-width": .5, opacity: 0 }, s);
     const pilka = el("circle", { r: .95, fill: "#fff", stroke: "#000", "stroke-width": .3 }, s);
     const przy = (st, k) => Array.isArray(st.p) ? st.p : [k[st.p][0] + 1.7, k[st.p][1] - 1.5];
@@ -369,12 +375,21 @@
     let droga = 0, stany, punkty, ile, t = 0, gra = false, ostatni = 0, faza = -2, stop = null, poStopie = null, reczny = false;
     const ustawDroge = r => {
       droga = r; faza = -2;
-      stany = [{ g: { ...d.gracze }, p: d.pilka }];
-      [...d.fazy, ...d.rozwiazania[r].fazy].forEach(f => stany.push({ g: { ...stany.at(-1).g, ...f.ruchy }, p: f.pilka }));
+      stany = [{ g: { ...W.gracze }, p: W.pilka }];
+      [...W.fazy, ...W.rozwiazania.find(x => x.nr === r).fazy].forEach(f => stany.push({ g: { ...stany.at(-1).g, ...f.ruchy }, p: f.pilka }));
       ile = stany.length - 1;
-      punkty = [...wspolne, ...drogi[r].querySelectorAll("li")];
+      punkty = [...wspolne.slice(W.od), ...drogi[r].querySelectorAll("li")];
       drogi.forEach((x, i) => { x.hidden = i !== r; });
       wybory.forEach((x, i) => x.setAttribute("aria-pressed", i === r));
+    };
+    const ustawWersje = k => {
+      W = d.wersje[k] || d.wersje.std;
+      const jest = d.wersje[k] ? k : "std", moze = i => W.rozwiazania.some(x => x.nr === i);
+      wielkosci.forEach(b => b.setAttribute("aria-pressed", b.dataset.wersja === jest));
+      opisy.forEach(o => { o.hidden = o.dataset.opis !== jest; });
+      wspolne.forEach((li, i) => { li.hidden = i < W.od; });
+      wybory.forEach((b, i) => { b.hidden = !moze(i); });
+      rysujGraczy(); ustawDroge(moze(droga) ? droga : W.rozwiazania[0].nr);
     };
     const plynnie = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
     const ustaw = () => {
@@ -412,7 +427,7 @@
     const odtworzDo = (od, do_, potem) => { t = od; stop = do_; poStopie = potem; if (spokojnie) { t = do_; ustaw(); stop = poStopie = null; potem(); } else { graj(false); graj(true); } };
 
     przycisk.addEventListener("click", () => { reczny = true; if (gra) graj(false); else { if (t >= ile * KROK) t = 0; graj(true); } });
-    wybory.forEach((b, i) => b.addEventListener("click", () => { reczny = true; graj(false); ustawDroge(i); t = d.fazy.length * KROK; ustaw(); if (!spokojnie) graj(true); }));
+    wybory.forEach((b, i) => b.addEventListener("click", () => { reczny = true; graj(false); ustawDroge(i); t = W.fazy.length * KROK; ustaw(); if (!spokojnie) graj(true); }));
     [...wspolne, ...drogi.flatMap(x => [...x.querySelectorAll("li")])].forEach(li => { li.style.cursor = "pointer"; li.addEventListener("click", () => { reczny = true; graj(false); t = punkty.indexOf(li) * KROK + CZAS; faza = -2; ustaw(); }); });
 
     const q = c.querySelector(".quiz");
@@ -425,16 +440,17 @@
       const runda = () => {
         reczny = true; tryb(true); wynik.textContent = ""; dalej.hidden = true; odp.replaceChildren();
         pyt.textContent = "Patrz, co robi rywal.";
-        let pula = d.rozwiazania.map((_, i) => i).filter(i => !znane.has(klucz(i)));
-        if (!pula.length) pula = d.rozwiazania.map((_, i) => i);
+        const mozliwe = W.rozwiazania.map(x => x.nr);
+        let pula = mozliwe.filter(i => !znane.has(klucz(i)));
+        if (!pula.length) pula = mozliwe;
         if (pula.length > 1) pula = pula.filter(i => i !== poprzednia);
-        const r = poprzednia = pula[Math.floor(Math.random() * pula.length)], x = d.rozwiazania[r], decyzja = (d.fazy.length + 1) * KROK - PAUZA;
+        const r = poprzednia = pula[Math.floor(Math.random() * pula.length)], x = d.rozwiazania[r], decyzja = (W.fazy.length + 1) * KROK - PAUZA;
         graj(false); ustawDroge(r); faza = -2;
         odtworzDo(0, decyzja, () => {
           pyt.textContent = `${x.sygnal} Co wybierasz?`;
-          d.rozwiazania.forEach((y, i) => html("button", { type: "button" }, odp, y.nazwa).addEventListener("click", e => {
+          mozliwe.map(i => [d.rozwiazania[i], i]).forEach(([y, i]) => html("button", { type: "button" }, odp, y.nazwa).addEventListener("click", e => {
             const dobrze = i === r;
-            [...odp.children].forEach((g, j) => { g.disabled = true; if (j === r) g.classList.add("dobra"); });
+            [...odp.children].forEach((g, j) => { g.disabled = true; if (mozliwe[j] === r) g.classList.add("dobra"); });
             if (!dobrze) e.currentTarget.classList.add("zla");
             if (dobrze) { znane.add(klucz(r)); zapiszPostep(); }
             wynik.textContent = dobrze ? `Dobrze. Zobacz zakończenie za ${x.pkt} pkt.` : `Nie tym razem. ${y.nazwa} działa wtedy, gdy: ${y.sygnal.charAt(0).toLowerCase()}${y.sygnal.slice(1)}`;
@@ -444,11 +460,33 @@
         });
       };
       start.addEventListener("click", runda); dalej.addEventListener("click", runda);
-      wyjdz.addEventListener("click", () => { tryb(false); graj(false); ustawDroge(0); t = 0; ustaw(); });
+      wyjdz.addEventListener("click", () => { tryb(false); graj(false); ustawDroge(W.rozwiazania[0].nr); t = 0; ustaw(); });
+      wielkosci.forEach(b => b.addEventListener("click", () => tryb(false)));
+      document.addEventListener("rhc-wielkosc", () => tryb(false));
       document.addEventListener("rhc-postep", pokazStan); pokazStan();
     }
-    ustawDroge(0); ustaw();
+    const zmienWersje = k => { const gral = gra; graj(false); ustawWersje(k); t = 0; ustaw(); if (gral && !spokojnie) graj(true); };
+    wielkosci.forEach(b => b.addEventListener("click", () => zmienWersje(b.dataset.wersja)));
+    document.addEventListener("rhc-wielkosc", e => zmienWersje(e.detail));
+    ustawWersje("std"); ustaw();
     if (!spokojnie) new IntersectionObserver(w => { const widac = w[0].isIntersecting; if (!reczny) graj(widac); else if (!widac && gra && stop === null) graj(false); }, { threshold: .5 }).observe(c.querySelector(".scena"));
+  });
+
+  const wszystkie = document.querySelector(".wielkosc-wszystkie");
+  if (wszystkie) {
+    wszystkie.hidden = false;
+    const g = [...wszystkie.querySelectorAll("button")];
+    g.forEach(b => b.addEventListener("click", () => { g.forEach(x => x.setAttribute("aria-pressed", x === b)); document.dispatchEvent(new CustomEvent("rhc-wielkosc", { detail: b.dataset.wszystkie })); }));
+  }
+
+  /* --- zagadka w ciekawostkach --- */
+  document.querySelectorAll(".zagadka").forEach(z => {
+    const g = [...z.querySelectorAll("button")], dobra = +z.dataset.dobra;
+    g.forEach((b, i) => b.addEventListener("click", () => {
+      g.forEach((x, j) => { x.disabled = true; if (j === dobra) x.classList.add("dobra"); });
+      if (i !== dobra) b.classList.add("zla");
+      z.querySelector(".wynik").textContent = i === dobra ? "Dobrze. Szczegóły są niżej." : `Nie tym razem. Prawidłowa odpowiedź: ${g[dobra].textContent}.`;
+    }));
   });
 
   /* --- zakładki --- */

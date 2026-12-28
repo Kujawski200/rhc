@@ -48,9 +48,16 @@ puchar = true
 [tematy]
 druzyny = ["Brighton"]
 zawodnicy = ["Pascal Groß | Brighton", "Lamine Yamal | Barcelona"]
+swieze_dni = 4                # mecze z tylu ostatnich dni mają pierwszeństwo
+prog_swiezy = 15              # jeśli mają co najmniej taki Anomaly Score
+ile_dziwnych = 2              # najwięcej świeżych dziwnych meczów w jednym wydaniu
 przerwa_anomalia_dni = 2      # co ile dni może powstać nowy post danego typu
 przerwa_druzyna_dni = 6
 przerwa_zawodnik_dni = 6
+# Ciekawostka z archiwum: tylko gdy w ostatnich dniach (cisza_dni) było mniej meczów niż cisza_mecze
+cisza_dni = 7
+cisza_mecze = 10
+przerwa_historia_dni = 14
 
 # --- ANOMALY SCORE -----------------------------------------------------
 # Wagi składników, razem 1.0

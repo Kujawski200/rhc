@@ -108,10 +108,10 @@ CWICZENIA = {
                    "b4": [42, 11], "b5": [33, 11], "gk": [34, 1.5]}, "pilka": "a1",
         "fazy": [{"opis": "Grupa rusza z głębi, każdy w swoją strefę.", "ruchy": {"a2": [45, 10], "a3": [37, 10], "a4": [27, 10]}, "pilka": "a1"}]},
     "trzeci": {
-        "sekcja": "atak", "kadra": "Dla 16–20 osób: dwa kwadraty po 5 na 4, w każdym jeden zmiennik.",
+        "sekcja": "atak", "kadra": "Dla 16–20 osób: dwie połowy boiska po 5 na 4, na każdej jeden zmiennik.",
         "tytul": "Trzeci zawodnik: uwolnienie rozgrywającego",
         "cel": "Dostarczenie piłki najlepszemu podającemu, gdy rywal go kryje.",
-        "organizacja": "Kwadrat 35 na 35 metrów, 5 na 4. Serie po 3 minuty.",
+        "organizacja": "Połowa boiska, 5 na 4 plus bramkarz. Serie po 3 minuty.",
         "wskazowki": ["Podanie do napastnika to sygnał do startu dla rozgrywającego.", "Zgranie z pierwszej piłki, w bieg.", "Rozgrywający ustawia ciało przodem do bramki."],
         "wariant": "Rozgrywającego kryje dwóch rywali, więc rolę trzeciego przejmuje inny pomocnik.",
         "gracze": {"a1": [34, 46], "a2": [22, 36], "a3": [46, 36], "a4": [34, 27], "a5": [54, 24.5], "b1": [25, 33], "b2": [36, 23.5], "b3": [44, 32], "b4": [34, 38], "gk": [34, 2]}, "pilka": "a1",
