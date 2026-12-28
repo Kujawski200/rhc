@@ -7,14 +7,14 @@
   {{ m.jedenastka(t) }}
   <div class="xi-bok">
     <h3>Najlepszy zawodnik</h3>
-    <div class="gwiazda">{{ koszulka(t.gwiazda.klub, t.gwiazda.n, t.gwiazda.nr) }}<div><b>{{ t.gwiazda.n }}</b><p>{{ t.gwiazda.klub }}, ocena <span class="l">{{ t.gwiazda.ocena|l(1) }}</span></p><p>{{ t.gwiazda.mecz }}</p><p>{{ t.gwiazda.za|join(", ") }}</p></div></div>
+    <div class="gwiazda">{{ koszulka(t.gwiazda.klub, t.gwiazda.n, t.gwiazda.nr) }}<div><b>{{ t.gwiazda.n }}</b><p>{% if t.gwiazda.nazwa_roli %}{{ t.gwiazda.nazwa_roli|capitalize }}, {% endif %}{{ t.gwiazda.klub }}, ocena <span class="l">{{ t.gwiazda.ocena|l(1) }}</span></p><p>{{ t.gwiazda.mecz }}</p><p>{{ t.gwiazda.za|join(", ") }}</p></div></div>
     <h3>Tuż za jedenastką</h3>
-    <ul class="spis">{% for z in t.lawka %}<li><span class="jasny">{{ z.n }}, {{ z.klub }}</span><span class="l">{{ z.ocena|l(1) }}</span></li>{% endfor %}</ul>
+    <ul class="spis">{% for z in t.lawka %}<li><span class="jasny">{{ z.n }}, {{ z.klub }}{% if z.nazwa_roli %} <small>{{ z.nazwa_roli }}</small>{% endif %}</span><span class="l">{{ z.ocena|l(1) }}</span></li>{% endfor %}</ul>
   </div>
 </div>
 <h3>Dlaczego oni</h3>
-<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Zawodnik</th><th scope="col">Klub</th><th scope="col">Ocena</th><th scope="col">Mecz</th><th scope="col">Co zrobił</th></tr></thead><tbody>
-{% for linia in t.linie %}{% for z in linia %}<tr><th scope="row">{{ z.n }}</th><td>{{ z.klub }}</td><td class="l">{{ z.ocena|l(1) }}</td><td>{{ z.mecz }}</td><td>{{ z.za|join(", ") or "równy występ bez jednej wyróżniającej liczby" }}</td></tr>{% endfor %}{% endfor %}
+<div class="przewijaj"><table class="dane"><thead><tr><th scope="col">Zawodnik</th><th scope="col">Pozycja w meczu</th><th scope="col">Klub</th><th scope="col">Ocena</th><th scope="col">Mecz</th><th scope="col">Co zrobił</th></tr></thead><tbody>
+{% for linia in t.linie %}{% for z in linia %}<tr><th scope="row">{{ z.n }}</th><td>{{ z.nazwa_roli|default("–") }}</td><td>{{ z.klub }}</td><td class="l">{{ z.ocena|l(1) }}</td><td>{{ z.mecz }}</td><td>{{ z.za|join(", ") or "równy występ bez jednej wyróżniającej liczby" }}</td></tr>{% endfor %}{% endfor %}
 </tbody></table></div>
 {% endmacro %}
 {% block tresc %}
@@ -26,7 +26,7 @@
 <div class="zakladki" role="group" aria-label="Rozgrywki">{% for k in kolejnosc if k in osobne %}<button type="button" data-cel="{{ k }}">{{ osobne[k].nazwa }}</button>{% endfor %}</div>
 {% for k in kolejnosc if k in osobne %}<section class="zakladka" id="{{ k }}"><h2>{{ osobne[k].nazwa }}</h2>{{ tydzien(osobne[k]) }}</section>{% endfor %}
 {% else %}{{ tydzien(tygodnie[0]) }}{% endif %}
-<p class="uwaga">Ocena to średnia dwóch ocen meczowych ze źródła danych, od 60 minut gry. Poniedziałkowe wydanie nie zna meczów z poniedziałkowego wieczoru, czwartkowe je dodaje.</p>
+<p class="uwaga">Ocena to średnia dwóch ocen meczowych ze źródła danych, od 60 minut gry. Każdy stoi tam, gdzie naprawdę zagrał w swoim meczu: skrzydłowy trafia do środka tylko wtedy, gdy grał w środku. Poniedziałkowe wydanie nie zna meczów z poniedziałkowego wieczoru, czwartkowe je dodaje.</p>
 {% if tygodnie|length > 1 %}<h2 class="odstep">Poprzednie tygodnie</h2><ul class="spis">{% for q in tygodnie[1:] %}<li><span class="jasny">{{ q.od|data_pl }} – {{ q.do|data_pl }}: {{ q.gwiazda.n }}, {{ q.gwiazda.klub }}</span><span>{{ q.formacja }}</span></li>{% endfor %}</ul>{% endif %}
 {% else %}<p>Pierwsza jedenastka pojawi się po uruchomieniu programu.</p>{% endif %}
 {% endblock %}

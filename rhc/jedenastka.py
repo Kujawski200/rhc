@@ -1,15 +1,23 @@
 """Drużyna tygodnia: najlepsi zawodnicy ostatnich dni ze wszystkich rozgrywek naraz.
 
 Ocena RHC = średnia dwóch ocen meczowych ze źródła (rating i bsd_rating). Ustawienie nie jest stałe:
-program sprawdza kilka formacji i wybiera tę, która mieści najlepszych.
+program sprawdza kilka formacji i wybiera tę, która mieści najlepszych. Każdy trafia tylko na pozycję,
+na której naprawdę zagrał w swoim meczu (role.py).
 """
 import datetime as dt
 
+from . import role
 from .przebieg import liczba
 from .wspolne import POSTY, data_meczu, dzis, l, odmiana, wczytaj_json, zapisz_json
 
 PLIK = POSTY / "jedenastka.json"
-FORMACJE = [(4, 3, 3), (3, 4, 3), (4, 4, 2), (3, 5, 2), (5, 3, 2), (4, 5, 1)]
+# Miejsca w ustawieniu, w każdej linii od lewej. Jedno miejsce może przyjąć kilka ról.
+_LO, _PO, _SR = ("LO", "LW"), ("PO", "PW"), ("SP", "DP", "OP")
+_CZWORKA, _TROJKA = [_LO, ("SO",), ("SO",), _PO], [("SO",)] * 3
+FORMACJE = {"4-3-3": [_CZWORKA, [_SR] * 3, [("LS",), ("N",), ("PS",)]],
+            "4-4-2": [_CZWORKA, [("LS",), _SR, _SR, ("PS",)], [("N",)] * 2],
+            "3-4-3": [_TROJKA, [_LO, _SR, _SR, _PO], [("LS",), ("N",), ("PS",)]],
+            "3-5-2": [_TROJKA, [_LO, _SR, _SR, _SR, _PO], [("N",)] * 2]}
 
 
 def wybierz_okno(mecze):
@@ -49,47 +57,68 @@ def _dlaczego(p, poz):
     return f[:3]
 
 
+def _obsadz(linie, pula):
+    """Wkłada najwyżej ocenionych na miejsca, na których naprawdę grali. None, gdy kogoś brakuje."""
+    wziete, wynik = set(), []
+    for linia in linie:
+        for miejsce in dict.fromkeys(linia):
+            ile, ofensywni = linia.count(miejsce), 0
+            for z in pula:
+                if not ile:
+                    break
+                if z["rola"] not in miejsce or z["id"] in wziete or (z["rola"] == "OP" and ofensywni):
+                    continue                          # najwyżej jeden ofensywny pomocnik w środku
+                ofensywni += z["rola"] == "OP"
+                wziete.add(z["id"])
+                wynik.append((linie.index(linia), miejsce, z))
+                ile -= 1
+            if ile:
+                return None
+    uklad = []
+    for i, linia in enumerate(linie):
+        kolejka = {m: sorted((z for j, k, z in wynik if j == i and k == m), key=lambda z: -z["y"]) for m in dict.fromkeys(linia)}
+        uklad.append([kolejka[m].pop(0) for m in linia])
+    return uklad
+
+
 def uloz(mecze, statystyki, ligi):
     """statystyki: {id meczu: [wiersze zawodników]}"""
-    pula = {k: [] for k in "GDMF"}
+    pula = []
     for m in mecze:
         sklad = {}
         for s, dom in (("home", True), ("away", False)):
-            for p in m.sklady[s]["xi"] + m.sklady[s]["lawka"]:
-                sklad[p["id"]] = (p, dom)
+            xi = m.sklady[s]["xi"]
+            for nr, p in enumerate(xi + m.sklady[s]["lawka"]):
+                sklad[p["id"]] = (p, dom, nr if nr < len(xi) == 11 else None, m.sklady[s].get("formacja") or "")
         poz_sr = {x["player_id"]: x for s in ("home", "away") for x in m.pozycje[s]}
         for r in statystyki.get(m.id) or []:
             o = ocena(r)
             if o is None or (r.get("minutes_played") or 0) < 60 or r["player_id"] not in sklad:
                 continue
-            p, dom = sklad[r["player_id"]]
-            if p["poz"] not in pula:
+            p, dom, nr, formacja = sklad[r["player_id"]]
+            y = (poz_sr.get(r["player_id"]) or {}).get("y")
+            ro = role.rola(p["poz"], y, formacja, nr)
+            if ro is None:
                 continue
-            ap = poz_sr.get(r["player_id"]) or {}
-            pula[p["poz"]].append({"n": p["nazwisko"], "nr": p["nr"], "klub": m.nazwa(dom), "ocena": round(o, 2), "poz": p["poz"], "mecz": f"{m.dom} – {m.gosc} {m.wynik}",
-                                   "liga": ligi[m.liga]["nazwa"], "min": r["minutes_played"], "za": _dlaczego(r, p["poz"]), "x": ap.get("x") or 50, "y": ap.get("y") or 50, "id": r["player_id"]})
-    for k in pula:
-        naj = {}
-        for z in sorted(pula[k], key=lambda z: -z["ocena"]):
-            naj.setdefault(z["id"], z)                  # jeden zawodnik mógł zagrać dwa mecze
-        pula[k] = list(naj.values())
-    if not pula["G"] or len(pula["D"]) < 3 or len(pula["M"]) < 3 or not pula["F"]:
-        return None
+            pula.append({"n": p["nazwisko"], "nr": p["nr"], "klub": m.nazwa(dom), "ocena": round(o, 2), "poz": p["poz"], "rola": ro, "nazwa_roli": role.NAZWY[ro], "mecz": f"{m.dom} – {m.gosc} {m.wynik}",
+                         "liga": ligi[m.liga]["nazwa"], "min": r["minutes_played"], "za": _dlaczego(r, p["poz"]), "y": 50 if y is None else y, "id": r["player_id"]})
+    naj = {}
+    for z in sorted(pula, key=lambda z: -z["ocena"]):
+        naj.setdefault(z["id"], z)                      # jeden zawodnik mógł zagrać dwa mecze
+    pula = list(naj.values())
+    bramkarz = next((z for z in pula if z["rola"] == "BR"), None)
     opcje = []
-    for d, p, n in FORMACJE:
-        if len(pula["D"]) >= d and len(pula["M"]) >= p and len(pula["F"]) >= n:
-            xi = pula["G"][:1] + pula["D"][:d] + pula["M"][:p] + pula["F"][:n]
-            opcje.append((sum(z["ocena"] for z in xi), f"{d}-{p}-{n}", xi))
+    for nazwa, linie in FORMACJE.items():
+        uklad = bramkarz and _obsadz(linie, pula)
+        if uklad:
+            opcje.append((bramkarz["ocena"] + sum(z["ocena"] for x in uklad for z in x), nazwa, [[bramkarz], *uklad]))
     if not opcje:
         return None
-    suma, formacja, xi = max(opcje, key=lambda o: o[0])
-    linie = []
-    for k in "GDMF":
-        linie.append(sorted((z for z in xi if z["poz"] == k), key=lambda z: -z["y"]))     # wysokie y to lewa strona drużyny
+    suma, formacja, linie = max(opcje, key=lambda o: o[0])
+    xi = [z for x in linie for z in x]
     wziete = {z["id"] for z in xi}
-    lawka = sorted((z for k in pula for z in pula[k] if z["id"] not in wziete), key=lambda z: -z["ocena"])[:5]
     daty = sorted(m.data[:10] for m in mecze)
-    return {"id": f"{daty[-1]}", "od": daty[0], "do": daty[-1], "mecze": len(mecze), "formacja": formacja, "srednia": round(suma / 11, 2), "linie": linie, "lawka": lawka,
+    return {"id": f"{daty[-1]}", "od": daty[0], "do": daty[-1], "mecze": len(mecze), "formacja": formacja, "srednia": round(suma / 11, 2), "linie": linie, "lawka": [z for z in pula if z["id"] not in wziete][:5],
             "gwiazda": max(xi, key=lambda z: z["ocena"])}
 
 

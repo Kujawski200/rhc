@@ -1,5 +1,5 @@
 {
- "data": "2026-12-27",
+ "data": "2026-12-28",
  "mecze": [
   {
    "liga": "Liga Mistrzów",
@@ -88,6 +88,23 @@
   },
   {
    "liga": "Premier League",
+   "data": "2026-12-27",
+   "dom": "Man United",
+   "gosc": "Nottingham Forest",
+   "gole": [
+    2,
+    0
+   ],
+   "xg": [
+    0.58,
+    1.04
+   ],
+   "wynik": 27.7,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach",
+   "post": null
+  },
+  {
+   "liga": "Premier League",
    "data": "2026-12-26",
    "dom": "Everton",
    "gosc": "Sunderland",
@@ -151,6 +168,23 @@
     1.84
    ],
    "wynik": 21.5,
+   "powod": "Zaskoczenie względem siły drużyn",
+   "post": null
+  },
+  {
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "dom": "Crystal Palace",
+   "gosc": "Arsenal",
+   "gole": [
+    1,
+    1
+   ],
+   "xg": [
+    0.44,
+    1.49
+   ],
+   "wynik": 21.4,
    "powod": "Zaskoczenie względem siły drużyn",
    "post": null
   },

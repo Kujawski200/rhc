@@ -228,11 +228,13 @@ h4{margin:0 0 .35rem;font-size:1rem;font-weight:700}
 .maly .gracz-xi .koszulka{width:2.3rem}
 .boisko-xi.maly{margin-top:1.2rem;gap:.7rem;padding:.9rem .25rem}
 .xi-uklad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.5rem;margin-top:2rem}
+.xi-uklad+h3{margin-top:2.5rem}
 .xi-bok h2{margin-bottom:1rem}
 .xi-bok .spis{margin-bottom:2rem}
 .gwiazda{display:flex;gap:1.25rem;align-items:center;margin-bottom:2.5rem}
 .gwiazda .koszulka{width:7rem;flex:none}
 .gwiazda p{color:#cfcfcf}
+.jasny small{color:var(--cichy);font-size:.88rem;margin-left:.4rem}
 .jasny{color:var(--tekst)!important;font-size:1rem!important}
 .odstep{margin:3.5rem 0 1rem}
 .uwaga{color:var(--cichy);margin-top:1.2rem;max-width:68ch}
@@ -285,6 +287,38 @@ h4{margin:0 0 .35rem;font-size:1rem;font-weight:700}
 .licznik{margin:1.2rem 0}
 .licznik>div{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
 .licznik>span{color:var(--cichy);font-size:.95rem}
+/* --- rozwiązania i gra --- */
+.meta-cw{margin-top:.6rem;color:#d0d0d0}
+.cwiczenie-opis h4{margin:1.3rem 0 .5rem}
+.cwiczenie-opis .fazy{margin-block:.5rem}
+.wybor,.odpowiedzi{display:flex;flex-wrap:wrap;gap:.5rem}
+.sygnal{margin-top:1rem;color:#d0d0d0}
+.sygnal span{color:var(--cichy)}
+.quiz{border-top:1px solid var(--linia);margin-top:1rem;padding-top:1rem;display:grid;gap:.8rem}
+.quiz-gora{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.quiz .stan{color:var(--cichy);font-size:.95rem}
+.quiz .zagraj,.quiz .nastepna{background:var(--tekst);color:#000;border-color:var(--tekst);font-weight:700;justify-self:start}
+.quiz .pytanie:not(:empty){font-size:1.15rem;font-weight:600;margin-bottom:.8rem}
+.quiz .wynik:not(:empty){margin-top:.8rem;color:#d0d0d0}
+.quiz button:disabled{cursor:default;opacity:.55}
+.quiz button.dobra{opacity:1;background:var(--tekst);color:#000}
+.quiz button.dobra::before{content:"✓ "}
+.quiz button.zla{opacity:1;border-style:dashed;text-decoration:line-through}
+.w-grze .droga,.w-grze .wybor,.w-grze h4:has(+.wybor),.w-grze .ster .graj{display:none}
+.cwiczenie-dol{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem 2.25rem;border-top:1px solid var(--linia);padding-top:1.5rem}
+.cwiczenie-dol dl{margin:0}
+.zasady ul{list-style:none;padding:0;margin:0 0 .8rem}
+.zasady li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:baseline;padding-block:.35rem;border-top:1px solid var(--linia)}
+.zasady li .l{font-size:1.25rem}
+.zasady p{margin-top:.5rem}
+.uwagi{margin:0;padding-left:1.1rem}
+.postep{border:1px solid var(--linia);padding:1.25rem;margin-block:1.75rem;max-width:46rem}
+.postep>div{display:flex;justify-content:space-between;gap:1rem}
+.postep .ile{font-size:1.15rem}
+.postep i{display:block;height:10px;margin-block:.6rem .8rem;background:linear-gradient(var(--tekst) 0 0) 0/var(--w,0%) 100% no-repeat #242424}
+.postep p{color:var(--cichy)}
+.postep button{margin-top:.9rem}
+[hidden]{display:none!important}
 /* --- zakładki, wyścig, Power, wielkie mecze --- */
 .zakladki{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:2rem 1.5rem}
 .zakladka[hidden]{display:none}

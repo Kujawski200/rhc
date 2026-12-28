@@ -327,28 +327,58 @@
     }).observe(box);
   });
 
-  /* --- animowane ćwiczenia --- */
+  /* --- animowane schematy: wspólny początek, kilka zakończeń i tryb „Zagraj” --- */
   const spokojnie = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Rozpoznane rozwiązania pamięta przeglądarka. Bez pamięci (np. tryb prywatny) licznik działa do zamknięcia strony.
+  const POSTEP = "rhc-rozwiazania";
+  let znane = new Set();
+  try { znane = new Set(JSON.parse(localStorage.getItem(POSTEP) || "[]")); } catch { /* brak pamięci */ }
+  const licznik = document.querySelector("[data-postep]");
+  const pokazPostep = () => {
+    if (!licznik) return;
+    const wszystkie = +licznik.dataset.postep, ile = [...znane].length;
+    licznik.querySelector(".ile").textContent = `${ile} z ${wszystkie}`;
+    licznik.querySelector("i").style.setProperty("--w", `${100 * ile / wszystkie}%`);
+    licznik.querySelector("button").hidden = !ile;
+  };
+  const zapiszPostep = () => { try { localStorage.setItem(POSTEP, JSON.stringify([...znane])); } catch { /* brak pamięci */ } pokazPostep(); document.dispatchEvent(new Event("rhc-postep")); };
+  if (licznik) {
+    const dozwolone = new Set([...document.querySelectorAll("[data-cwiczenie]")].flatMap(c => { const d = JSON.parse(c.querySelector("script").textContent); return d.rozwiazania.map((_, i) => `${d.klucz}:${i}`); }));
+    znane = new Set([...znane].filter(x => dozwolone.has(x)));
+    licznik.hidden = false;
+    licznik.querySelector("button").addEventListener("click", () => { znane.clear(); zapiszPostep(); });
+    pokazPostep();
+  }
+
   document.querySelectorAll("[data-cwiczenie]").forEach(c => {
-    const d = JSON.parse(c.querySelector("script").textContent), s = el("svg", { viewBox: "-2 -3.5 72 57", role: "img", "aria-label": `Animacja: ${d.tytul}` }, c.querySelector(".scena"));
+    const d = JSON.parse(c.querySelector("script").textContent), s = el("svg", { viewBox: "-2 -3.5 72 58.5", role: "img", "aria-label": `Animacja: ${d.tytul}` }, c.querySelector(".scena"));
     polowa(s);
-    const slady = el("g", {}, s), gracze = {}, przycisk = c.querySelector(".graj"), nr = c.querySelector(".faza-nr"), punkty = [...c.querySelectorAll(".fazy li")];
-    // pozycje na koniec każdej fazy
-    const stany = [{ g: { ...d.gracze }, p: d.pilka }];
-    d.fazy.forEach(f => stany.push({ g: { ...stany.at(-1).g, ...f.ruchy }, p: f.pilka }));
+    d.bramki.forEach(([x, y]) => el("rect", { x: x - 2.2, y, width: 4.4, height: 1.5, fill: "none", stroke: "#cfcfcf", "stroke-width": .4 }, s));
+    const slady = el("g", {}, s), gracze = {}, przycisk = c.querySelector(".graj"), nr = c.querySelector(".faza-nr");
+    const wybory = [...c.querySelectorAll(".wybor button")], drogi = [...c.querySelectorAll(".droga")], wspolne = [...c.querySelectorAll(".wspolne li")];
     for (const id of Object.keys(d.gracze)) {
       const g = el("g", {}, s), kol = id === "gk" ? "#cfcfcf" : id[0] === "a" ? K.dom : K.gosc;
       if (id[0] === "b") el("rect", { x: -1.55, y: -1.55, width: 3.1, height: 3.1, fill: kol }, g); else el("circle", { r: 1.75, fill: kol }, g);
       el("text", { y: .75, "text-anchor": "middle", style: "font:700 2.1px Liczby,monospace;fill:#000" }, g, id === "gk" ? "B" : id.slice(1));
       gracze[id] = g;
     }
+    const blysk = el("circle", { fill: "none", stroke: "#fff", "stroke-width": .5, opacity: 0 }, s);
     const pilka = el("circle", { r: .95, fill: "#fff", stroke: "#000", "stroke-width": .3 }, s);
     const przy = (st, k) => Array.isArray(st.p) ? st.p : [k[st.p][0] + 1.7, k[st.p][1] - 1.5];
-    const CZAS = 1900, PAUZA = 700, ile = d.fazy.length;
-    let t = 0, gra = false, ostatni = 0, faza = -2;
+    const CZAS = 1900, PAUZA = 700, KROK = CZAS + PAUZA, KONIEC = 1500;
+    let droga = 0, stany, punkty, ile, t = 0, gra = false, ostatni = 0, faza = -2, stop = null, poStopie = null, reczny = false;
+    const ustawDroge = r => {
+      droga = r; faza = -2;
+      stany = [{ g: { ...d.gracze }, p: d.pilka }];
+      [...d.fazy, ...d.rozwiazania[r].fazy].forEach(f => stany.push({ g: { ...stany.at(-1).g, ...f.ruchy }, p: f.pilka }));
+      ile = stany.length - 1;
+      punkty = [...wspolne, ...drogi[r].querySelectorAll("li")];
+      drogi.forEach((x, i) => { x.hidden = i !== r; });
+      wybory.forEach((x, i) => x.setAttribute("aria-pressed", i === r));
+    };
     const plynnie = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
     const ustaw = () => {
-      const f = Math.min(ile - 1, Math.floor(t / (CZAS + PAUZA))), u = Math.min(1, (t - f * (CZAS + PAUZA)) / CZAS), a = stany[f], b = stany[f + 1], k = {};
+      const f = Math.min(ile - 1, Math.floor(t / KROK)), u = Math.min(1, (t - f * KROK) / CZAS), a = stany[f], b = stany[f + 1], k = {};
       for (const id in gracze) {
         const e = plynnie(u);
         k[id] = [a.g[id][0] + (b.g[id][0] - a.g[id][0]) * e, a.g[id][1] + (b.g[id][1] - a.g[id][1]) * e];
@@ -357,27 +387,68 @@
       // piłka przy nodze, a przy zmianie właściciela leci w drugiej części fazy
       const od = przy(a, k), zmiana = JSON.stringify(a.p) !== JSON.stringify(b.p), v = zmiana ? plynnie(Math.max(0, Math.min(1, (u - .3) / .6))) : 0, cel = zmiana ? przy(b, k) : od;
       pilka.setAttribute("cx", od[0] + (cel[0] - od[0]) * v); pilka.setAttribute("cy", od[1] + (cel[1] - od[1]) * v);
+      const po = f === ile - 1 ? Math.max(0, Math.min(1, (t - f * KROK - CZAS * .9) / 900)) : 0;      // błysk po golu
+      blysk.setAttribute("cx", cel[0]); blysk.setAttribute("cy", cel[1]); blysk.setAttribute("r", 1 + 6 * po); blysk.setAttribute("opacity", po > 0 && po < 1 ? 1 - po : 0);
+      const wGolu = f === ile - 1 && u >= .9;
+      const napis = wGolu ? `Gol: +${d.rozwiazania[droga].pkt} pkt` : `Faza ${f + 1} z ${ile}`;
+      if (nr.textContent !== napis) nr.textContent = napis;
       if (f !== faza) {
         faza = f;
         slady.replaceChildren();
         for (const id in gracze) { const [p, q] = [a.g[id], b.g[id]]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.5) el("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: id[0] === "a" ? K.dom : id === "gk" ? "#aaa" : K.gosc, "stroke-width": .3, "stroke-dasharray": "1 1", opacity: .75 }, slady); }
         if (zmiana) { const p = przy(a, a.g), q = przy(b, b.g); el("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: "#fff", "stroke-width": .3, opacity: .7 }, slady); }
         punkty.forEach((li, i) => li.classList.toggle("teraz", i === f));
-        nr.textContent = `Faza ${f + 1} z ${ile}`;
       }
     };
     const klatka = teraz => {
       if (!gra) return;
       t += Math.min(60, teraz - ostatni); ostatni = teraz;
-      if (t > ile * (CZAS + PAUZA) + 900) t = 0;
+      if (stop !== null && t >= stop) { t = stop; ustaw(); graj(false); const g = poStopie; stop = poStopie = null; g(); return; }
+      if (t > ile * KROK + KONIEC) t = 0;
       ustaw(); requestAnimationFrame(klatka);
     };
-    const graj = x => { gra = x; przycisk.textContent = x ? "Zatrzymaj" : "Odtwórz"; if (x) { ostatni = performance.now(); requestAnimationFrame(klatka); } };
-    let reczny = false;
-    przycisk.addEventListener("click", () => { reczny = true; graj(!gra); });
-    punkty.forEach((li, i) => { li.style.cursor = "pointer"; li.addEventListener("click", () => { reczny = true; graj(false); t = i * (CZAS + PAUZA) + CZAS; faza = -2; ustaw(); }); });
-    ustaw();
-    if (!spokojnie) new IntersectionObserver(w => { if (!reczny) graj(w[0].isIntersecting); else if (!w[0].isIntersecting && gra) graj(false); }, { threshold: .5 }).observe(c.querySelector(".scena"));
+    const graj = x => { if (gra === x) return; gra = x; przycisk.textContent = x ? "Zatrzymaj" : "Odtwórz"; if (x) { ostatni = performance.now(); requestAnimationFrame(klatka); } };
+    // odtwarza do chwili "do"; przy ograniczonym ruchu od razu pokazuje koniec
+    const odtworzDo = (od, do_, potem) => { t = od; stop = do_; poStopie = potem; if (spokojnie) { t = do_; ustaw(); stop = poStopie = null; potem(); } else { graj(false); graj(true); } };
+
+    przycisk.addEventListener("click", () => { reczny = true; if (gra) graj(false); else { if (t >= ile * KROK) t = 0; graj(true); } });
+    wybory.forEach((b, i) => b.addEventListener("click", () => { reczny = true; graj(false); ustawDroge(i); t = d.fazy.length * KROK; ustaw(); if (!spokojnie) graj(true); }));
+    [...wspolne, ...drogi.flatMap(x => [...x.querySelectorAll("li")])].forEach(li => { li.style.cursor = "pointer"; li.addEventListener("click", () => { reczny = true; graj(false); t = punkty.indexOf(li) * KROK + CZAS; faza = -2; ustaw(); }); });
+
+    const q = c.querySelector(".quiz");
+    if (q) {
+      const start = q.querySelector(".zagraj"), pyt = q.querySelector(".pytanie"), odp = q.querySelector(".odpowiedzi"), wynik = q.querySelector(".wynik"), dalej = q.querySelector(".nastepna"), wyjdz = q.querySelector(".wyjdz"), stan = q.querySelector(".stan");
+      let poprzednia = -1;
+      const klucz = i => `${d.klucz}:${i}`;
+      const pokazStan = () => { stan.textContent = `Rozpoznane: ${d.rozwiazania.filter((_, i) => znane.has(klucz(i))).length} z ${d.rozwiazania.length}`; };
+      const tryb = x => { c.classList.toggle("w-grze", x); start.hidden = x; wyjdz.hidden = !x; if (!x) { pyt.textContent = wynik.textContent = ""; odp.replaceChildren(); dalej.hidden = true; stop = poStopie = null; } };
+      const runda = () => {
+        reczny = true; tryb(true); wynik.textContent = ""; dalej.hidden = true; odp.replaceChildren();
+        pyt.textContent = "Patrz, co robi rywal.";
+        let pula = d.rozwiazania.map((_, i) => i).filter(i => !znane.has(klucz(i)));
+        if (!pula.length) pula = d.rozwiazania.map((_, i) => i);
+        if (pula.length > 1) pula = pula.filter(i => i !== poprzednia);
+        const r = poprzednia = pula[Math.floor(Math.random() * pula.length)], x = d.rozwiazania[r], decyzja = (d.fazy.length + 1) * KROK - PAUZA;
+        graj(false); ustawDroge(r); faza = -2;
+        odtworzDo(0, decyzja, () => {
+          pyt.textContent = `${x.sygnal} Co wybierasz?`;
+          d.rozwiazania.forEach((y, i) => html("button", { type: "button" }, odp, y.nazwa).addEventListener("click", e => {
+            const dobrze = i === r;
+            [...odp.children].forEach((g, j) => { g.disabled = true; if (j === r) g.classList.add("dobra"); });
+            if (!dobrze) e.currentTarget.classList.add("zla");
+            if (dobrze) { znane.add(klucz(r)); zapiszPostep(); }
+            wynik.textContent = dobrze ? `Dobrze. Zobacz zakończenie za ${x.pkt} pkt.` : `Nie tym razem. ${y.nazwa} działa wtedy, gdy: ${y.sygnal.charAt(0).toLowerCase()}${y.sygnal.slice(1)}`;
+            odtworzDo(decyzja, ile * KROK + 300, () => { dalej.hidden = false; });
+          }));
+          odp.querySelector("button")?.focus({ preventScroll: true });
+        });
+      };
+      start.addEventListener("click", runda); dalej.addEventListener("click", runda);
+      wyjdz.addEventListener("click", () => { tryb(false); graj(false); ustawDroge(0); t = 0; ustaw(); });
+      document.addEventListener("rhc-postep", pokazStan); pokazStan();
+    }
+    ustawDroge(0); ustaw();
+    if (!spokojnie) new IntersectionObserver(w => { const widac = w[0].isIntersecting; if (!reczny) graj(widac); else if (!widac && gra && stop === null) graj(false); }, { threshold: .5 }).observe(c.querySelector(".scena"));
   });
 
   /* --- zakładki --- */

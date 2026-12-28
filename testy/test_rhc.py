@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rhc import anomalia, gemini, gracz_sezonu, mecz, przebieg, symulacja              # noqa: E402
+from rhc import anomalia, gemini, gracz_sezonu, jedenastka, mecz, przebieg, role, symulacja              # noqa: E402
 from rhc.cwiczenia import CWICZENIA, SEKCJE                              # noqa: E402
 from rhc.kluby import ten_sam                                            # noqa: E402
 
@@ -58,7 +58,12 @@ class Testy(unittest.TestCase):
     def test_kazde_cwiczenie_ma_sekcje_i_poprawne_fazy(self):
         for k, c in CWICZENIA.items():
             self.assertIn(c["sekcja"], SEKCJE, k)
-            for f in c["fazy"]:
+            self.assertGreaterEqual(len(c["rozwiazania"]), 3, k)
+            for r in c["rozwiazania"]:                       # każda droga kończy się piłką w bramce
+                x, y = r["fazy"][-1]["pilka"]
+                self.assertTrue((30.3 < x < 37.7 and y < 0) or any(abs(x - bx) < 2.2 and y > by for bx, by in c["bramki"]), f"{k}: {r['nazwa']}")
+                self.assertIn(r["pkt"], [n for n, _ in c["gra"]["punkty"]], f"{k}: {r['nazwa']}")
+            for f in c["fazy"] + [f for r in c["rozwiazania"] for f in r["fazy"]]:
                 self.assertLessEqual(set(f["ruchy"]), set(c["gracze"]), k)
                 self.assertTrue(isinstance(f["pilka"], list) or f["pilka"] in c["gracze"], k)
         self.assertLessEqual(set(przebieg.ZAMIENNE.values()), set(CWICZENIA))
@@ -79,6 +84,19 @@ class Testy(unittest.TestCase):
         self.assertEqual(symulacja.power(t)[0]["id"], 0)
         self.assertAlmostEqual(sum(w for _, w, _ in symulacja.SKLADNIKI.values()), 1)
         self.assertTrue(all(0 <= x["power"] <= 100 for x in symulacja.power(t)))
+
+    def test_rola_z_ustawienia_i_pozycji(self):
+        for oczekiwana, arg in {"skrzydłowy w 4-3-3": ("LS", ("F", 78, "4-3-3", 10)), "pomocnik z boku w 4-2-3-1": ("LS", ("M", 77, "4-2-3-1", 9)), "ten sam, ale zagrał w środku": ("OP", ("M", 54, "4-2-3-1", 9)),
+                                "środkowy zepchnięty na bok": ("PS", ("M", 22, "4-3-3", 5)), "wahadłowy": ("PW", ("M", 16, "3-4-2-1", 4)), "stoper z trójki": ("SO", ("D", 23, "3-5-2", 1)),
+                                "prawy obrońca": ("PO", ("D", 15, "4-4-2", 1)), "rezerwowy z boku": ("LS", ("M", 80, "4-3-3", None))}.items():
+            self.assertEqual(role.rola(*arg[1]), arg[0], oczekiwana)
+
+    def test_jedenastka_nie_przesuwa_skrzydlowego_do_srodka(self):
+        pula = [{"id": i, "rola": r, "ocena": 9 - i / 10, "y": 50} for i, r in enumerate(["LS", "LS", "LS", "SO", "SO", "SO", "SP", "SP", "OP", "OP", "LO", "PO", "PS", "N", "N", "DP"])]
+        for nazwa, linie in jedenastka.FORMACJE.items():
+            for wzor, linia in zip(linie, jedenastka._obsadz(linie, pula)):
+                for miejsce, z in zip(wzor, linia):
+                    self.assertIn(z["rola"], miejsce, nazwa)
 
     def test_punkty_gracza_sezonu(self):
         w = [{"player_id": 1, "minutes_played": 90, "rating": 8.0, "bsd_rating": 8.0}, {"player_id": 2, "minutes_played": 45, "rating": 7.0, "bsd_rating": 7.0}, {"player_id": 3, "minutes_played": 0, "rating": 9.0}]

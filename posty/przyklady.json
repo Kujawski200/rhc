@@ -1,4 +1,164 @@
 {
+ "dosrodkowanie": [
+  {
+   "mecz": "Real Madryt – Celta Vigo 2:1",
+   "id": 213647,
+   "data": "2026-11-21",
+   "liga": "La Liga",
+   "dom": "Real Madryt",
+   "gosc": "Celta Vigo",
+   "minuta": 85,
+   "sila": 3.38,
+   "opis": "Vinícius Jr. zagrywa z boku 24 m w poprzek boiska. Carlos Espí kończy w polu karnym.",
+   "druzyna": "Real Madryt",
+   "akcja": [
+    {
+     "e": "pass",
+     "x": 92.9,
+     "y": 84.1,
+     "kto": "J. Bellingham",
+     "as": false,
+     "x2": 88.9,
+     "y2": 84.7
+    },
+    {
+     "e": "cross",
+     "x": 87.9,
+     "y": 84.3,
+     "kto": "Vinícius Jr.",
+     "as": false,
+     "x2": 95.4,
+     "y2": 49.5
+    },
+    {
+     "e": "save",
+     "x": 95.4,
+     "y": 49.5,
+     "kto": "C. Espí",
+     "as": false
+    },
+    {
+     "e": "goal",
+     "x": 96.8,
+     "y": 49.6,
+     "kto": "C. Espí",
+     "as": false
+    }
+   ]
+  },
+  {
+   "mecz": "LASK – Fenerbahçe 2:2",
+   "id": 601134,
+   "data": "2026-12-09",
+   "liga": "Liga Mistrzów",
+   "dom": "LASK",
+   "gosc": "Fenerbahçe",
+   "minuta": 76,
+   "sila": 3.18,
+   "opis": "A. Brown zagrywa z boku 22 m w poprzek boiska. Mason Greenwood kończy w polu karnym.",
+   "druzyna": "Fenerbahçe",
+   "akcja": [
+    {
+     "e": "pass",
+     "x": 72.5,
+     "y": 30.9,
+     "kto": "M. Guendouzi",
+     "as": false,
+     "x2": 65.7,
+     "y2": 48.7
+    },
+    {
+     "e": "pass",
+     "x": 65.8,
+     "y": 49.8,
+     "kto": "N. Kanté",
+     "as": false,
+     "x2": 67.2,
+     "y2": 77.7
+    },
+    {
+     "e": "pass",
+     "x": 66.7,
+     "y": 81.1,
+     "kto": "A. Brown",
+     "as": false,
+     "x2": 74.8,
+     "y2": 96.7
+    },
+    {
+     "e": "pass",
+     "x": 75.7,
+     "y": 96.3,
+     "kto": "O. Aydın",
+     "as": false,
+     "x2": 94.9,
+     "y2": 79.8
+    },
+    {
+     "e": "cross",
+     "x": 94.9,
+     "y": 79.8,
+     "kto": "A. Brown",
+     "as": true,
+     "x2": 96.4,
+     "y2": 46.9
+    },
+    {
+     "e": "goal",
+     "x": 96.4,
+     "y": 46.9,
+     "kto": "M. Greenwood",
+     "as": false
+    }
+   ]
+  },
+  {
+   "mecz": "Villarreal – Sabah 4:2",
+   "id": 601161,
+   "data": "2026-12-08",
+   "liga": "Liga Mistrzów",
+   "dom": "Villarreal",
+   "gosc": "Sabah",
+   "minuta": 12,
+   "sila": 3.17,
+   "opis": "G. Moreno zagrywa z boku 30 m w poprzek boiska. Ayoze Pérez kończy w polu karnym.",
+   "druzyna": "Villarreal",
+   "akcja": [
+    {
+     "e": "tackle",
+     "x": 53.3,
+     "y": 26.2,
+     "kto": "P. Gueye",
+     "as": false
+    },
+    {
+     "e": "pass",
+     "x": 58,
+     "y": 14.7,
+     "kto": "N. Pépé",
+     "as": false,
+     "x2": 71.8,
+     "y2": 7.3
+    },
+    {
+     "e": "cross",
+     "x": 79.2,
+     "y": 9.3,
+     "kto": "G. Moreno",
+     "as": true,
+     "x2": 96.1,
+     "y2": 53
+    },
+    {
+     "e": "goal",
+     "x": 96.1,
+     "y": 53,
+     "kto": "A. Pérez",
+     "as": false
+    }
+   ]
+  }
+ ],
  "wycofanie": [
   {
    "mecz": "Slovan Bratysława – Szachtar Donieck 0:3",
@@ -1614,29 +1774,31 @@
    ]
   },
   {
-   "mecz": "Venezia – Monza 1:2",
-   "id": 210216,
-   "data": "2026-12-20",
-   "liga": "Serie A",
-   "dom": "Venezia",
-   "gosc": "Monza",
-   "minuta": 28,
+   "mecz": "Crystal Palace – Arsenal 1:1",
+   "id": 209697,
+   "data": "2026-12-27",
+   "liga": "Premier League",
+   "dom": "Crystal Palace",
+   "gosc": "Arsenal",
+   "minuta": 80,
    "sila": 1.67,
-   "opis": "Zagrywa M. Pessina, trafia Ebenezer Akinsanmiro.",
-   "druzyna": "Monza",
+   "opis": "Zagrywa D. Kamada, trafia Axel Disasi.",
+   "druzyna": "Crystal Palace",
    "akcja": [
     {
-     "e": "miss",
-     "x": 85.9,
-     "y": 55.4,
-     "kto": "M. Pessina",
-     "as": true
+     "e": "cross",
+     "x": 65.1,
+     "y": 24.7,
+     "kto": "D. Kamada",
+     "as": true,
+     "x2": 91,
+     "y2": 49.2
     },
     {
      "e": "goal",
-     "x": 86.9,
-     "y": 45.8,
-     "kto": "E. Akinsanmiro",
+     "x": 91,
+     "y": 49.2,
+     "kto": "A. Disasi",
      "as": false
     }
    ]

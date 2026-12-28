@@ -31,11 +31,11 @@ Klucze zapisuje w pliku `.env`, który nie trafia do repozytorium.
 | `rhc/mecz.py` | porządkowanie i kontrola danych meczu |
 | `rhc/anomalia.py`, `rhc/przebieg.py`, `rhc/zawodnik.py`, `rhc/symulacja.py` | obliczenia: dziwne mecze, przyczyny, wpływ zawodnika, prognoza i Power |
 | `rhc/redakcja.py`, `rhc/posty.py` | wybór tematu i teksty |
-| `rhc/jedenastka.py`, `rhc/gracz_sezonu.py`, `rhc/ranking_power.py` | drużyny tygodnia, wyścig o gracza sezonu, ranking Power |
+| `rhc/jedenastka.py`, `rhc/role.py`, `rhc/gracz_sezonu.py`, `rhc/ranking_power.py` | drużyny tygodnia, role zawodników w meczu, wyścig o gracza sezonu, ranking Power |
 | `rhc/barca_real.py`, `rhc/przyklady.py` | Barca vs Real z wielkimi meczami, przykłady do schematów gry |
 | `rhc/lab.py`, `rhc/zuzycie.py` | cechy i zapytania SQL, licznik limitów |
 | `rhc/gemini.py` | poprawa stylu z kontrolą liczb i nazwisk |
-| `rhc/cwiczenia.py`, `rhc/pixel.py`, `rhc/strona.py` | ćwiczenia, rysunki, budowa strony |
+| `rhc/cwiczenia.py`, `rhc/rozwiazania.py`, `rhc/pixel.py`, `rhc/strona.py` | ćwiczenia, ich rozwiązania i punktacja, rysunki, budowa strony |
 | `posty/` | gotowe analizy, z nich powstaje strona |
 | `dane/` | baza SQLite, pamięć podręczna i dziennik, tylko na Twoim komputerze |
 

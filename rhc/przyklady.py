@@ -26,6 +26,8 @@ def z_gola(g):
     ost = next((k for k in reversed(p) if k["as"]), p[-1] if p else None)
     if otwarta and ost and ost["x"] >= 88 and ost["x"] - ost["x2"] >= 1.5 and 25 <= ost["y2"] <= 75:
         w["wycofanie"] = (2 + (ost["x"] - ost["x2"]) / 10, f"{ost['kto']} wchodzi {l((100 - ost['x']) * METRY_X, 0)} m od linii końcowej i cofa piłkę o {l((ost['x'] - ost['x2']) * METRY_X, 0)} m. {g['zawodnik']} kończy akcję.")
+    if otwarta and ost and ost["x"] >= 72 and min(ost["y"], 100 - ost["y"]) <= 24 and ost["x2"] >= 86 and 30 <= ost["y2"] <= 70 and ost["x2"] >= ost["x"] - 1:
+        w["dosrodkowanie"] = (1.5 + (g.get("xg") or 0) + (ost["e"] == "cross"), f"{ost['kto']} zagrywa z boku {l(abs(ost['y2'] - ost['y']) * METRY_Y, 0)} m w poprzek boiska. {g['zawodnik']} kończy w polu karnym.")
     if otwarta:
         for i in range(len(p) - 2):
             if p[i]["x2"] - p[i]["x"] >= 6 and p[i + 1]["x"] - p[i + 1]["x2"] >= 2 and p[i + 2]["x2"] - p[i + 2]["x"] >= 5:

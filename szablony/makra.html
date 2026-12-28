@@ -13,15 +13,31 @@
   <div class="boisko-anim">
     <div class="scena"></div>
     <div class="ster"><button type="button" class="graj">Odtwórz</button><span class="faza-nr" aria-live="off"></span></div>
-    <script type="application/json">{{ {"gracze": c.gracze, "pilka": c.pilka, "fazy": c.fazy, "tytul": c.tytul}|json }}</script>
+    {% if not skrot %}<div class="quiz">
+      <div class="quiz-gora"><button type="button" class="zagraj">Zagraj: wybierz rozwiązanie</button><button type="button" class="wyjdz" hidden>Zakończ grę</button><span class="stan"></span></div>
+      <div aria-live="polite"><p class="pytanie"></p><div class="odpowiedzi"></div><p class="wynik"></p></div>
+      <button type="button" class="nastepna" hidden>Następna sytuacja</button>
+    </div>{% endif %}
+    <script type="application/json">{{ {"klucz": klucz, "gracze": c.gracze, "pilka": c.pilka, "fazy": c.fazy, "tytul": c.tytul, "bramki": c.bramki, "rozwiazania": c.rozwiazania}|json }}</script>
   </div>
   <div class="cwiczenie-opis">
     <h3>{{ c.tytul }}</h3>
     <p>{{ c.cel }}</p>
-    <ol class="fazy">{% for f in c.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol>
-    {% if skrot %}<p><a href="{{ baza }}schematy.html#{{ klucz }}">Organizacja i wskazówki</a></p>{% else %}
-    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Dla całej grupy</dt><dd>{{ c.kadra }}</dd><dt>Na co zwracać uwagę</dt><dd><ul>{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></dd><dt>Wariant</dt><dd>{{ c.wariant }}</dd></dl>{% endif %}
+    <p class="meta-cw"><b>Zakończenie:</b> {{ c.gra.zakonczenie|lower if not c.gra.zakonczenie.startswith("Piłka") else "piłka w małej bramce na linii środkowej" }}.</p>
+    <h4>Początek akcji</h4>
+    <ol class="fazy wspolne">{% for f in c.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol>
+    <h4>{{ odmiana(c.rozwiazania|length, "rozwiązanie", "rozwiązania", "rozwiązań") }}, wybór zależy od rywala</h4>
+    <div class="wybor">{% for r in c.rozwiazania %}<button type="button" aria-pressed="{{ "true" if loop.first else "false" }}">{{ r.nazwa }}</button>{% endfor %}</div>
+    {% for r in c.rozwiazania %}<div class="droga"><p class="sygnal"><b>Kiedy:</b> {{ r.sygnal }} <span>Gol za {{ r.pkt }} pkt.</span></p><ol class="fazy" start="{{ c.fazy|length + 1 }}">{% for f in r.fazy %}<li>{{ f.opis }}</li>{% endfor %}</ol></div>{% endfor %}
+    {% if skrot %}<p><a href="{{ baza }}schematy.html#{{ klucz }}">Zagraj i zobacz zasady punktacji</a></p>{% endif %}
   </div>
+  {% if not skrot %}<div class="cwiczenie-dol">
+    <div class="zasady"><h4>Gra na punkty</h4>
+      <ul>{% for n, za in c.gra.punkty|sort(reverse=true, attribute=0) %}<li><span class="l">{{ n }}</span>{{ za }}</li>{% endfor %}</ul>
+      <p>{{ c.gra.koniec }}</p><p><b>Finał:</b> {{ c.gra.final }}</p></div>
+    <dl><dt>Organizacja</dt><dd>{{ c.organizacja }}</dd><dt>Dla całej grupy</dt><dd>{{ c.kadra }}</dd><dt>Trudniejsza wersja</dt><dd>{{ c.wariant }}</dd></dl>
+    <div><h4>Na co zwracać uwagę</h4><ul class="uwagi">{% for w in c.wskazowki %}<li>{{ w }}</li>{% endfor %}</ul></div>
+  </div>{% endif %}
 </section>
 {% endmacro %}
 
