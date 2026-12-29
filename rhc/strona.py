@@ -7,7 +7,7 @@ import shutil
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from . import historia, pixel, wielkosci, z_meczu, zuzycie
+from . import fabula, historia, pixel, wielkosci, z_meczu, zuzycie
 from .cwiczenia import CWICZENIA, SEKCJE
 from .kluby import klub
 from .redakcja import istniejace
@@ -39,7 +39,7 @@ def buduj():
     przyklady |= {k: [c["przyklad"]] for k, c in nowe.items()}
     env = Environment(loader=FileSystemLoader(KATALOG / "szablony"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True)
     env.filters |= {"data_pl": data_pl, "l": l, "zl": lz, "json": _json, "slug": _slug, "svg": Markup, "dictbez": lambda d, *k: {a: b for a, b in d.items() if a not in k}}
-    env.globals |= {"strona": ust["strona"], "typy": TYPY, "rodzaje": len(historia.RODZAJE), "cwiczenia": cwiczenia, "sekcje": sekcje, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "skladniki": SKLADNIKI, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
+    env.globals |= {"strona": ust["strona"], "typy": TYPY, "rodzaje": len(historia.RODZAJE), "watki": len(fabula.UKLAD), "cwiczenia": cwiczenia, "sekcje": sekcje, "przyklady": przyklady, "cyfry": lambda n: Markup(pixel.liczba(n)), "skladniki": SKLADNIKI, "odmiana": odmiana, "klub": klub, "wagi": ust["anomalia"], "ust": ust,
                     "odznaka": lambda n: Markup(pixel.odznaka(n)), "koszulka": lambda *a: Markup(pixel.koszulka(*a)), "napis": lambda t: Markup(pixel.napis(t)),
                     "tablica": lambda a, b: Markup(pixel.tablica(a, b)), "dlon": Markup(pixel.dlon()), "rok": dt.date.today().year}
     nowa = STRONA.with_name(STRONA.name + "_nowa")
@@ -59,8 +59,10 @@ def buduj():
     if h and (data_meczu(posty[0]["data"]) - data_meczu(h["data"])).days > 10:
         najnowszy["historia"] = None                  # stara ciekawostka schodzi z głównej do listy
     najnowszy |= {"anomalia": dziwne[0] if dziwne else None, "drugi": drugi}
+    kolejki, calosc = _kolejki(ranking.get("mecze") or []), wczytaj_json(POSTY / "ranking-sezon.json", {}) or {}
+    hero = next((k for k in kolejki if najnowszy["anomalia"] and any(w.get("post") == najnowszy["anomalia"]["id"] for w in k["mecze"])), kolejki[0] if kolejki else None)
     tagi = sorted({t for p in posty for t in p["tagi"]}, key=uprosc)
-    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, ranking=ranking, xi=osobne.get("krajowe") or (tygodnie[0] if tygodnie else None), xi_lm=osobne.get("LM"), sezon=sezon, br=br, nowe_cw=next(iter(nowe), None))
+    zapisz("index.html", "index.html", posty=posty, naj=najnowszy, kolejka=hero, xi=osobne.get("krajowe") or (tygodnie[0] if tygodnie else None), xi_lm=osobne.get("LM"), sezon=sezon, br=br, nowe_cw=next(iter(nowe), None))
     zapisz("jedenastka.html", "jedenastka.html", tygodnie=tygodnie, osobne=osobne)
     zapisz("gracz_sezonu.html", "gracz-sezonu.html", d=sezon)
     zapisz("power.html", "power.html", d=sila)
@@ -68,7 +70,7 @@ def buduj():
     zapisz("barca_real.html", "barca-real.html", d=br)
     zapisz("zuzycie.html", "zuzycie.html", z=zuzycie.podsumowanie(ust))
     zapisz("wszystkie.html", "analizy.html", posty=posty, tagi=tagi)
-    zapisz("dziwne.html", "dziwne-mecze.html", ranking=ranking)
+    zapisz("dziwne.html", "dziwne-mecze.html", kolejki=kolejki, calosc=calosc, rekordy=[k["mecze"][0] for k in _kolejki(calosc.get("mecze") or [], 1, False)])
     zapisz("trening.html", "schematy.html", posty=posty)
     zapisz("metodologia.html", "metodologia.html")
     for i, p in enumerate(posty):
@@ -88,6 +90,19 @@ def buduj():
     shutil.rmtree(stara, ignore_errors=True)
     log.info(f"  Strona gotowa: {odmiana(len(posty), "post", "posty", "postów")}")
     return STRONA / "index.html"
+
+
+def _kolejki(mecze, minimum=3, ostatnie=True):
+    """Mecze pogrupowane w kolejki, od najnowszej. „ostatnie”: tylko jedna, najświeższa kolejka z każdych rozgrywek."""
+    g = {}
+    for w in mecze:
+        g.setdefault(w.get("runda_id") or w["liga"], []).append(w)
+    k = [{"id": re.sub(r"[^A-Za-z0-9]+", "-", i).strip("-"), "liga": w[0]["liga"], "runda": w[0].get("runda") or "ostatnia kolejka", "od": min(x["data"] for x in w), "do": max(x["data"] for x in w), "mecze": sorted(w, key=lambda x: -x["wynik"])} for i, w in g.items() if len(w) >= minimum]
+    k.sort(key=lambda x: (x["do"], len(x["mecze"])), reverse=True)
+    if not ostatnie:
+        return k
+    ligi = set()
+    return [x for x in k if not (x["liga"] in ligi or ligi.add(x["liga"]))]
 
 
 def kontrola(folder):

@@ -1,10 +1,10 @@
 {
- "redakcja": "program",
+ "redakcja": "Gemini",
  "id": "2026-12-26-everton-sunderland",
  "typ": "anomalia",
  "data": "2026-12-29",
- "tytul": "Everton – Sunderland 0:2: przegrał zespół, który miał lepsze sytuacje",
- "lead": "Premier League, 26 grudnia 2026. Anomaly Score 26 na 100, 7. miejsce wśród 48 ocenionych meczów.",
+ "tytul": "Everton – Sunderland 0:2: 1,56 xG i zero goli",
+ "lead": "Premier League, 17. kolejka, 26 grudnia 2026. 2. najdziwniejszy mecz kolejki z wynikiem 26 punktów na 100 w Anomaly Score.",
  "tagi": [
   "Premier League",
   "skuteczność",
@@ -18,173 +18,9 @@
  "klucz": "mecz:209698",
  "bloki": [
   {
-   "rodzaj": "wykres",
-   "typ": "os_xg",
-   "tytul": "Jak narastały sytuacje",
-   "opis": "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.",
-   "dane": {
-    "dom": "Everton",
-    "gosc": "Sunderland",
-    "linia_dom": [
-     [
-      0,
-      0
-     ],
-     [
-      5.0,
-      0.018
-     ],
-     [
-      20.0,
-      0.037
-     ],
-     [
-      22.0,
-      0.124
-     ],
-     [
-      34.0,
-      0.194
-     ],
-     [
-      45.0,
-      0.365
-     ],
-     [
-      47.0,
-      0.388
-     ],
-     [
-      50.0,
-      0.41
-     ],
-     [
-      52.0,
-      0.468
-     ],
-     [
-      53.0,
-      0.479
-     ],
-     [
-      53.0,
-      0.646
-     ],
-     [
-      57.0,
-      0.814
-     ],
-     [
-      59.0,
-      0.847
-     ],
-     [
-      64.0,
-      0.865
-     ],
-     [
-      67.0,
-      0.928
-     ],
-     [
-      82.0,
-      1.045
-     ],
-     [
-      83.0,
-      1.07
-     ],
-     [
-      85.0,
-      1.131
-     ],
-     [
-      86.0,
-      1.557
-     ],
-     [
-      90,
-      1.557
-     ]
-    ],
-    "linia_gosc": [
-     [
-      0,
-      0
-     ],
-     [
-      2.0,
-      0.083
-     ],
-     [
-      2.0,
-      0.109
-     ],
-     [
-      8.0,
-      0.304
-     ],
-     [
-      15.0,
-      0.334
-     ],
-     [
-      24.0,
-      0.722
-     ],
-     [
-      30.0,
-      0.737
-     ],
-     [
-      41.0,
-      0.83
-     ],
-     [
-      62.0,
-      0.878
-     ],
-     [
-      70.0,
-      0.92
-     ],
-     [
-      90.2,
-      0.988
-     ],
-     [
-      90.3,
-      1.012
-     ]
-    ],
-    "gole": [
-     {
-      "m": 41,
-      "d": false,
-      "kto": "Nilson Angulo",
-      "stan": "0:1",
-      "sam": false
-     },
-     {
-      "m": 70,
-      "d": false,
-      "kto": "Noah Sadiki",
-      "stan": "0:2",
-      "sam": false
-     }
-    ],
-    "czerwone": []
-   }
-  },
-  {
    "rodzaj": "tekst",
    "etykieta": "fakt",
-   "tekst": "Suma xG: Everton 1,56, Sunderland 1,01. Strzały: 18 do 11. Wynik meczu: 0:2."
-  },
-  {
-   "rodzaj": "tekst",
-   "etykieta": "fakt",
-   "tekst": "Przy dokładnie takich strzałach Everton wygrywa w 50% symulacji, remis pada w 27%, a Sunderland wygrywa w 23%. Wynik równie odległy od oczekiwań trafia się mniej więcej raz na 7 takich meczów."
+   "tekst": "Okazje miały wartość 1,56 xG, ale same strzały spadły już do 0,46. Piłka leciała obok, w środek bramki albo w obrońcę. Wielkie okazje zmarnował Thierno Barry."
   },
   {
    "rodzaj": "naglowek",
@@ -495,7 +331,660 @@
   {
    "rodzaj": "tekst",
    "etykieta": "fakt",
-   "tekst": "Średnia jakość strzału bez karnych: Everton 0,09 xG, Sunderland 0,09 xG. Z pola karnego: Everton 61% strzałów, Sunderland 45%."
+   "tekst": "Średnia jakość strzału bez karnych to po równo: Everton 0,09 xG, Sunderland 0,09 xG. Z pola karnego Everton oddał 61% strzałów, a Sunderland 45%."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Suma xG wyniosła 1,56 dla Evertonu i 1,01 dla Sunderlandu. W strzałach było 18 do 11."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Przy takich strzałach Everton wygrywa 50% symulacji, remis pada w 27%, a Sunderland bierze 23%. Tak odległy wynik trafia się mniej więcej raz na 7 podobnych meczów."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Z czego wzięły się gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "slupki",
+   "tytul": "Sytuacje, precyzja i bramkarz",
+   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
+   "dane": {
+    "serie": [
+     "Everton",
+     "Sunderland"
+    ],
+    "miejsca": 2,
+    "grupy": [
+     {
+      "n": "Sytuacje (xG)",
+      "w": [
+       1.56,
+       1.01
+      ]
+     },
+     {
+      "n": "Precyzja",
+      "w": [
+       -1.1,
+       0.57
+      ]
+     },
+     {
+      "n": "Bramkarz rywala",
+      "w": [
+       -0.46,
+       0.41
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Dlaczego okazje nie wystarczyły"
+  },
+  {
+   "rodzaj": "przyczyny",
+   "pozycje": [
+    {
+     "tytul": "Przewaga na połowie rywala bez zysku (Everton)",
+     "fakt": "W polu karnym rywala Everton zanotował 33 kontakty z piłką, a Sunderland 20. W wejściach w ostatnią tercję było 59 do 49.",
+     "sila": 0.9
+    },
+    {
+     "tytul": "Obraz gry zmienia się po golu na 0:1",
+     "fakt": "15 minut przed 41. minutą: xG Everton 0,07, Sunderland 0,11. 15 minut później: 0,45 i 0,00. Punkt zwrotny nastąpił po golu na 0:1.",
+     "sila": 0.55
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Czego nie wiemy na pewno"
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Za nieskutecznością może stać pośpiech, presja obrońcy albo zwykły pech. Jeden mecz nie pozwala tego rozstrzygnąć."
+  },
+  {
+   "rodzaj": "linki",
+   "tekst": "Relacje z dni po meczu",
+   "pozycje": [
+    {
+     "tytul": "Everton owners at heart of crisis - but Moyes must also take blame",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-28"
+    },
+    {
+     "tytul": "Everton need to find way out of run we're in - Moyes",
+     "url": "https://www.bbc.co.uk/sport/football/videos/cr7885g9p498o",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-26"
+    },
+    {
+     "tytul": "Everton owners at heart of crisis - but Moyes must also take blame",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-28"
+    }
+   ]
+  }
+ ],
+ "trener": {
+  "wnioski": [
+   {
+    "kat": "precyzja",
+    "zyskal": "Sunderland",
+    "stracil": "Everton",
+    "sila": 1.38,
+    "tytul": "Everton marnuje dobre pozycje",
+    "fakt": "Sytuacje były warte 1,56 xG, ale strzały po oddaniu już tylko 0,46. Reszta poszła obok, w środek bramki albo w obrońcę. Zmarnowane wielkie okazje: Thierno Barry.",
+    "zysk": "Blokuj strzały i zamykaj kąty, bo to działa. Obrońca musi doskoczyć do strzelca przed jego drugim kontaktem.",
+    "strata": "Nie zmieniaj ustawienia, bo budowanie akcji działa. Popraw ostatni kontakt i przygotowanie strzału.",
+    "trening": "Ustaw 2 na 1 w polu karnym z goniącym obrońcą, 3 serie po 6 strzałów. Punktuj tylko celne uderzenia.",
+    "cwiczenie": "wykonczenie",
+    "miernik": "Wartość strzałów po oddaniu podzielona przez xG. Cel: co najmniej 0,9."
+   },
+   {
+    "kat": "teren",
+    "zyskal": "Sunderland",
+    "stracil": "Everton",
+    "sila": 0.9,
+    "tytul": "Przewaga na połowie rywala bez zysku (Everton)",
+    "fakt": "Kontakty z piłką w polu karnym rywala: Everton 33, Sunderland 20. Wejścia w ostatnią tercję: 59 do 49.",
+    "zysk": "Utrzymuj niski blok, zabierając rywalowi przestrzeń mimo jego posiadania piłki. Pilnuj odległości między liniami do 12 metrów.",
+    "strata": "Zrezygnuj z dośrodkowań z miejsca w tłok. Szukaj wejścia za linię obrony i podania wstecznego.",
+    "trening": "Zagraj 8 na 8 na skróconym polu, 5 serii po 4 minuty. Gole po podaniu wstecznym licz podwójnie.",
+    "cwiczenie": "wycofanie",
+    "miernik": "xG na jeden kontakt w polu karnym. Cel: ponad 0,05."
+   },
+   {
+    "kat": "zwrot",
+    "zyskal": "Everton",
+    "stracil": "Sunderland",
+    "sila": 0.55,
+    "tytul": "Obraz gry zmienia się po golu na 0:1",
+    "fakt": "15 minut przed 41. minutą: xG Everton 0,07, Sunderland 0,11. 15 minut później: 0,45 i 0,00. Punkt zwrotny nastąpił po golu na 0:1.",
+    "zysk": "Wyłap swój dobry moment i podkręć tempo. Kolejne trzy akcje rozegraj z pełnym zaangażowaniem w ataku.",
+    "strata": "Przerwij serię rywala w ciągu trzech minut. Użyj dłuższego posiadania, faulu taktycznego daleko od bramki, zmiany albo rozmowy z ławką.",
+    "trening": "Przeprowadź grę 8 na 8 na sygnał trenera. Przez 5 minut jedna drużyna gra w przewadze, a druga ma przetrwać i wrócić do meczu.",
+    "cwiczenie": "koncowka",
+    "miernik": "xG rywala w 10 minut po stracie lub strzeleniu gola. Cel: poniżej 0,3."
+   }
+  ],
+  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
+  "etykiety": null,
+  "cwiczenie": "wykonczenie"
+ },
+ "inzynier": {
+  "cechy": [
+   {
+    "n": "Rzadkość wyniku",
+    "w": "14%",
+    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
+   },
+   {
+    "n": "Precyzja strzałów",
+    "w": "Everton −1,10, Sunderland +0,57",
+    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
+   },
+   {
+    "n": "Wpływ bramkarza rywala",
+    "w": "Everton −0,46, Sunderland +0,41",
+    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
+   },
+   {
+    "n": "Punkty po 70. minucie",
+    "w": "Everton 0, Sunderland 0",
+    "po": "Mierzy, kto zyskał w końcówce."
+   }
+  ],
+  "pytanie": "Czy dziwne wyniki biorą się z sytuacji, precyzji czy bramkarzy?",
+  "sql": "SELECT h.name || ' ' || home_goals || ':' || away_goals || ' ' || a.name AS mecz,\n       ROUND(an.score, 0) AS ocena,\n       ROUND(home_xg - away_xg, 2) AS roznica_xg,\n       ROUND(fh.value - fa.value, 2) AS roznica_precyzji,\n       ROUND(gh.value - ga.value, 2) AS roznica_bramkarzy\nFROM anomalies an\nJOIN matches m USING (match_id)\nJOIN teams h ON h.team_id = m.home_id\nJOIN teams a ON a.team_id = m.away_id\nJOIN features fh ON fh.match_id = m.match_id AND fh.team_id = m.home_id AND fh.feature = 'precyzja'\nJOIN features fa ON fa.match_id = m.match_id AND fa.team_id = m.away_id AND fa.feature = 'precyzja'\nJOIN features gh ON gh.match_id = m.match_id AND gh.team_id = m.home_id AND gh.feature = 'bramkarz_rywala'\nJOIN features ga ON ga.match_id = m.match_id AND ga.team_id = m.away_id AND ga.feature = 'bramkarz_rywala'\nWHERE an.match_id IN (601052, 601068, 601104, 601095, 210213, 209702, 209698, 601118, 210211, 601053, 209697, 601161, 210210, 601057, 215689, 209700, 601066, 215686, 601075, 601082, 209701, 215685, 215687, 215684, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 210212, 215681, 209695, 209696, 209704, 210214, 210216, 601043, 601164, 209699, 601137, 215683, 601023, 215688, 215682, 210215, 209703)\nORDER BY an.score DESC\nLIMIT 6;",
+  "kolumny": [
+   "mecz",
+   "ocena",
+   "roznica_xg",
+   "roznica_precyzji",
+   "roznica_bramkarzy"
+  ],
+  "wiersze": [
+   [
+    "Liverpool 1:2 Porto",
+    "36,00",
+    "0,69",
+    "0,02",
+    "−1,71"
+   ],
+   [
+    "Bayern 3:5 Slavia Praga",
+    "34,00",
+    "0,72",
+    "−0,77",
+    "−1,95"
+   ],
+   [
+    "AEK Ateny 3:3 Galatasaray",
+    "30,00",
+    "1,34",
+    "−0,79",
+    "−0,55"
+   ],
+   [
+    "PSV 1:1 Atlético Madryt",
+    "29,00",
+    "−1,06",
+    "0,53",
+    "0,53"
+   ],
+   [
+    "Lecce 1:5 Inter",
+    "28,00",
+    "−0,17",
+    "−1,79",
+    "−2,04"
+   ],
+   [
+    "Man United 2:0 Nottingham Forest",
+    "28,00",
+    "−0,45",
+    "0,03",
+    "2,42"
+   ]
+  ],
+  "odczyt": "W 20 z 48 ocenionych meczów drużyna z wyższym xG nie wygrała. Plus w kolumnie oznacza korzyść gospodarza: gdy różnica xG idzie w jedną stronę, a precyzja i bramkarze w drugą, wynik rozmija się z grą.",
+  "pulapki": [
+   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."
+  ]
+ },
+ "zrodla": [
+  {
+   "nazwa": "Bzzoiro Sports Data (BSD)",
+   "url": "https://sports.bzzoiro.com/"
+  },
+  {
+   "nazwa": "Football-Data.co.uk (kontrola wyników)",
+   "url": "https://www.football-data.co.uk/"
+  }
+ ],
+ "mecz": {
+  "dom": "Everton",
+  "gosc": "Sunderland",
+  "gole": [
+   0,
+   2
+  ],
+  "xg": [
+   1.56,
+   1.01
+  ],
+  "os_xg": {
+   "dom": "Everton",
+   "gosc": "Sunderland",
+   "linia_dom": [
+    [
+     0,
+     0
+    ],
+    [
+     5.0,
+     0.018
+    ],
+    [
+     20.0,
+     0.037
+    ],
+    [
+     22.0,
+     0.124
+    ],
+    [
+     34.0,
+     0.194
+    ],
+    [
+     45.0,
+     0.365
+    ],
+    [
+     47.0,
+     0.388
+    ],
+    [
+     50.0,
+     0.41
+    ],
+    [
+     52.0,
+     0.468
+    ],
+    [
+     53.0,
+     0.479
+    ],
+    [
+     53.0,
+     0.646
+    ],
+    [
+     57.0,
+     0.814
+    ],
+    [
+     59.0,
+     0.847
+    ],
+    [
+     64.0,
+     0.865
+    ],
+    [
+     67.0,
+     0.928
+    ],
+    [
+     82.0,
+     1.045
+    ],
+    [
+     83.0,
+     1.07
+    ],
+    [
+     85.0,
+     1.131
+    ],
+    [
+     86.0,
+     1.557
+    ],
+    [
+     90,
+     1.557
+    ]
+   ],
+   "linia_gosc": [
+    [
+     0,
+     0
+    ],
+    [
+     2.0,
+     0.083
+    ],
+    [
+     2.0,
+     0.109
+    ],
+    [
+     8.0,
+     0.304
+    ],
+    [
+     15.0,
+     0.334
+    ],
+    [
+     24.0,
+     0.722
+    ],
+    [
+     30.0,
+     0.737
+    ],
+    [
+     41.0,
+     0.83
+    ],
+    [
+     62.0,
+     0.878
+    ],
+    [
+     70.0,
+     0.92
+    ],
+    [
+     90.2,
+     0.988
+    ],
+    [
+     90.3,
+     1.012
+    ]
+   ],
+   "gole": [
+    {
+     "m": 41,
+     "d": false,
+     "kto": "Nilson Angulo",
+     "stan": "0:1",
+     "sam": false
+    },
+    {
+     "m": 70,
+     "d": false,
+     "kto": "Noah Sadiki",
+     "stan": "0:2",
+     "sam": false
+    }
+   ],
+   "czerwone": []
+  },
+  "liga": "Premier League",
+  "runda": "17. kolejka",
+  "score": 25.7
+ },
+ "watek": "precyzja",
+ "dodatki": [
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak narastały sytuacje"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "os_xg",
+   "tytul": "Suma xG minuta po minucie",
+   "opis": "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.",
+   "dane": {
+    "dom": "Everton",
+    "gosc": "Sunderland",
+    "linia_dom": [
+     [
+      0,
+      0
+     ],
+     [
+      5.0,
+      0.018
+     ],
+     [
+      20.0,
+      0.037
+     ],
+     [
+      22.0,
+      0.124
+     ],
+     [
+      34.0,
+      0.194
+     ],
+     [
+      45.0,
+      0.365
+     ],
+     [
+      47.0,
+      0.388
+     ],
+     [
+      50.0,
+      0.41
+     ],
+     [
+      52.0,
+      0.468
+     ],
+     [
+      53.0,
+      0.479
+     ],
+     [
+      53.0,
+      0.646
+     ],
+     [
+      57.0,
+      0.814
+     ],
+     [
+      59.0,
+      0.847
+     ],
+     [
+      64.0,
+      0.865
+     ],
+     [
+      67.0,
+      0.928
+     ],
+     [
+      82.0,
+      1.045
+     ],
+     [
+      83.0,
+      1.07
+     ],
+     [
+      85.0,
+      1.131
+     ],
+     [
+      86.0,
+      1.557
+     ],
+     [
+      90,
+      1.557
+     ]
+    ],
+    "linia_gosc": [
+     [
+      0,
+      0
+     ],
+     [
+      2.0,
+      0.083
+     ],
+     [
+      2.0,
+      0.109
+     ],
+     [
+      8.0,
+      0.304
+     ],
+     [
+      15.0,
+      0.334
+     ],
+     [
+      24.0,
+      0.722
+     ],
+     [
+      30.0,
+      0.737
+     ],
+     [
+      41.0,
+      0.83
+     ],
+     [
+      62.0,
+      0.878
+     ],
+     [
+      70.0,
+      0.92
+     ],
+     [
+      90.2,
+      0.988
+     ],
+     [
+      90.3,
+      1.012
+     ]
+    ],
+    "gole": [
+     {
+      "m": 41,
+      "d": false,
+      "kto": "Nilson Angulo",
+      "stan": "0:1",
+      "sam": false
+     },
+     {
+      "m": 70,
+      "d": false,
+      "kto": "Noah Sadiki",
+      "stan": "0:2",
+      "sam": false
+     }
+    ],
+    "czerwone": []
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak padły gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "akcje",
+   "tytul": "Akcje bramkowe krok po kroku",
+   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
+   "dane": {
+    "dom": "Everton",
+    "gosc": "Sunderland",
+    "akcje": [
+     {
+      "d": false,
+      "t": "41. minuta, Nilson Angulo po 2 podaniach",
+      "stan": "0:1",
+      "kroki": [
+       {
+        "e": "throw-in",
+        "x": 93.9,
+        "y": 0,
+        "kto": "K. Danso",
+        "as": false,
+        "x2": 90.3,
+        "y2": 28.6
+       },
+       {
+        "e": "pass",
+        "x": 89.7,
+        "y": 30.7,
+        "kto": "J. Ahoka",
+        "as": false,
+        "x2": 89.5,
+        "y2": 42.5
+       },
+       {
+        "e": "pass",
+        "x": 88.5,
+        "y": 47,
+        "kto": "L. O'Nien",
+        "as": true,
+        "x2": 85.3,
+        "y2": 54.5
+       },
+       {
+        "e": "goal",
+        "x": 85.3,
+        "y": 54.5,
+        "kto": "N. Angulo",
+        "as": false
+       }
+      ]
+     },
+     {
+      "d": false,
+      "t": "70. minuta, Noah Sadiki",
+      "stan": "0:2",
+      "kroki": [
+       {
+        "e": "pass",
+        "x": 85.4,
+        "y": 75.6,
+        "kto": "T. Tuterov",
+        "as": true,
+        "x2": 76.8,
+        "y2": 72.6
+       },
+       {
+        "e": "goal",
+        "x": 77.4,
+        "y": 64.2,
+        "kto": "N. Sadiki",
+        "as": false
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "rodzaj": "naglowek",
@@ -921,186 +1410,49 @@
   },
   {
    "rodzaj": "naglowek",
-   "tekst": "Dlaczego tak się skończyło"
+   "tekst": "Obie drużyny obok siebie"
   },
   {
-   "rodzaj": "przyczyny",
-   "pozycje": [
+   "rodzaj": "porownanie",
+   "dom": "Everton",
+   "gosc": "Sunderland",
+   "wiersze": [
     {
-     "tytul": "Everton marnuje dobre pozycje",
-     "fakt": "Sytuacje były warte 1,56 xG, ale strzały po oddaniu już tylko 0,46. Reszta poszła obok, w środek bramki albo w obrońcę. Zmarnowane wielkie okazje: Thierno Barry.",
-     "sila": 1.38
+     "n": "Strzały",
+     "a": 18,
+     "b": 11,
+     "m": 0
     },
     {
-     "tytul": "Przewaga na połowie rywala bez zysku (Everton)",
-     "fakt": "Kontakty z piłką w polu karnym rywala: Everton 33, Sunderland 20. Wejścia w ostatnią tercję: 59 do 49.",
-     "sila": 0.9
+     "n": "Strzały z pola karnego",
+     "a": 11,
+     "b": 5,
+     "m": 0
     },
     {
-     "tytul": "Mecz odwraca się po golu na 0:1",
-     "fakt": "15 minut przed 41. minutą: xG Everton 0,07, Sunderland 0,11. 15 minut później: 0,45 i 0,00. Punkt zwrotny nastąpił po golu na 0:1.",
-     "sila": 0.55
+     "n": "Wielkie okazje",
+     "a": 2,
+     "b": 1,
+     "m": 0
+    },
+    {
+     "n": "Kontakty w polu karnym",
+     "a": 33,
+     "b": 20,
+     "m": 0
+    },
+    {
+     "n": "Posiadanie piłki, %",
+     "a": 63,
+     "b": 37,
+     "m": 0
     }
    ]
-  },
-  {
-   "rodzaj": "wykres",
-   "typ": "slupki",
-   "tytul": "Z czego wzięły się gole",
-   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
-   "dane": {
-    "serie": [
-     "Everton",
-     "Sunderland"
-    ],
-    "miejsca": 2,
-    "grupy": [
-     {
-      "n": "Sytuacje (xG)",
-      "w": [
-       1.56,
-       1.01
-      ]
-     },
-     {
-      "n": "Precyzja",
-      "w": [
-       -1.1,
-       0.57
-      ]
-     },
-     {
-      "n": "Bramkarz rywala",
-      "w": [
-       -0.46,
-       0.41
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "rodzaj": "naglowek",
-   "tekst": "Jak padły gole"
-  },
-  {
-   "rodzaj": "wykres",
-   "typ": "akcje",
-   "tytul": "Akcje bramkowe krok po kroku",
-   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
-   "dane": {
-    "dom": "Everton",
-    "gosc": "Sunderland",
-    "akcje": [
-     {
-      "d": false,
-      "t": "41. minuta, Nilson Angulo po 2 podaniach",
-      "stan": "0:1",
-      "kroki": [
-       {
-        "e": "throw-in",
-        "x": 93.9,
-        "y": 0,
-        "kto": "K. Danso",
-        "as": false,
-        "x2": 90.3,
-        "y2": 28.6
-       },
-       {
-        "e": "pass",
-        "x": 89.7,
-        "y": 30.7,
-        "kto": "J. Ahoka",
-        "as": false,
-        "x2": 89.5,
-        "y2": 42.5
-       },
-       {
-        "e": "pass",
-        "x": 88.5,
-        "y": 47,
-        "kto": "L. O'Nien",
-        "as": true,
-        "x2": 85.3,
-        "y2": 54.5
-       },
-       {
-        "e": "goal",
-        "x": 85.3,
-        "y": 54.5,
-        "kto": "N. Angulo",
-        "as": false
-       }
-      ]
-     },
-     {
-      "d": false,
-      "t": "70. minuta, Noah Sadiki",
-      "stan": "0:2",
-      "kroki": [
-       {
-        "e": "pass",
-        "x": 85.4,
-        "y": 75.6,
-        "kto": "T. Tuterov",
-        "as": true,
-        "x2": 76.8,
-        "y2": 72.6
-       },
-       {
-        "e": "goal",
-        "x": 77.4,
-        "y": 64.2,
-        "kto": "N. Sadiki",
-        "as": false
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "rodzaj": "naglowek",
-   "tekst": "Czego nie wiemy na pewno"
-  },
-  {
-   "rodzaj": "tekst",
-   "etykieta": "hipoteza",
-   "tekst": "Przewaga po stronie Everton mogła przegrać ze zwykłym pechem. Po jednym meczu nie da się tego odróżnić, dlatego warto sprawdzić te same liczby za pięć kolejek."
-  },
-  {
-   "rodzaj": "tekst",
-   "etykieta": "hipoteza",
-   "tekst": "Zbieżność w czasie nie dowodzi przyczyny. Odwrócenie gry mogło zacząć się wcześniej, a zmiany albo gol tylko je przyspieszyły."
   },
   {
    "rodzaj": "tekst",
    "etykieta": "kontekst",
    "tekst": "Nieobecni według źródła danych. Everton: Christian Nørgaard, James Garner. Sunderland: Alan Browne, Brian Brobbey, Chemsdine Talbi, Daniel Ballard, Granit Xhaka, Romaine Mundle."
-  },
-  {
-   "rodzaj": "linki",
-   "tekst": "Relacje z dni po meczu",
-   "pozycje": [
-    {
-     "tytul": "Everton owners at heart of crisis - but Moyes must also take blame",
-     "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o",
-     "zrodlo": "BBC Sport",
-     "data": "2026-12-28"
-    },
-    {
-     "tytul": "Everton need to find way out of run we're in - Moyes",
-     "url": "https://www.bbc.co.uk/sport/football/videos/cr7885g9p498o",
-     "zrodlo": "BBC Sport",
-     "data": "2026-12-26"
-    },
-    {
-     "tytul": "Everton owners at heart of crisis - but Moyes must also take blame",
-     "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o",
-     "zrodlo": "BBC Sport",
-     "data": "2026-12-28"
-    }
-   ]
   },
   {
    "rodzaj": "naglowek",
@@ -1143,156 +1495,5 @@
    }
   }
  ],
- "trener": {
-  "wnioski": [
-   {
-    "kat": "precyzja",
-    "zyskal": "Sunderland",
-    "stracil": "Everton",
-    "sila": 1.38,
-    "tytul": "Everton marnuje dobre pozycje",
-    "fakt": "Sytuacje były warte 1,56 xG, ale strzały po oddaniu już tylko 0,46. Reszta poszła obok, w środek bramki albo w obrońcę. Zmarnowane wielkie okazje: Thierno Barry.",
-    "zysk": "Blokowanie strzałów i zamykanie kąta zadziałało. Obrońca ma dojść do strzelca przed jego drugim kontaktem.",
-    "strata": "Problem nie leży w budowaniu akcji, tylko w ostatnim kontakcie. Nie zmieniaj ustawienia, popraw przygotowanie strzału.",
-    "trening": "Pole karne, 2 na 1 z obrońcą goniącym od tyłu, 3 serie po 6 strzałów. Punkt tylko za strzał celny.",
-    "cwiczenie": "wykonczenie",
-    "miernik": "Wartość strzałów po oddaniu podzielona przez xG. Cel: co najmniej 0,9."
-   },
-   {
-    "kat": "teren",
-    "zyskal": "Sunderland",
-    "stracil": "Everton",
-    "sila": 0.9,
-    "tytul": "Przewaga na połowie rywala bez zysku (Everton)",
-    "fakt": "Kontakty z piłką w polu karnym rywala: Everton 33, Sunderland 20. Wejścia w ostatnią tercję: 59 do 49.",
-    "zysk": "Niski blok się opłacił, bo rywal miał piłkę, ale nie miał przestrzeni. Warunek: odległość między liniami do 12 metrów.",
-    "strata": "Przy zagęszczonym polu karnym dośrodkowanie z miejsca to strata. Szukaj wejścia za linię i podania wstecznego.",
-    "trening": "8 na 8 w okrojonym polu, 5 serii po 4 minuty. Gol po podaniu wstecznym liczy się podwójnie.",
-    "cwiczenie": "wycofanie",
-    "miernik": "xG na jeden kontakt w polu karnym. Cel: ponad 0,05."
-   },
-   {
-    "kat": "zwrot",
-    "zyskal": "Everton",
-    "stracil": "Sunderland",
-    "sila": 0.55,
-    "tytul": "Mecz odwraca się po golu na 0:1",
-    "fakt": "15 minut przed 41. minutą: xG Everton 0,07, Sunderland 0,11. 15 minut później: 0,45 i 0,00. Punkt zwrotny nastąpił po golu na 0:1.",
-    "zysk": "Rozpoznaj swój dobry moment i przyspiesz. Kolejne trzy akcje rozegraj z pełnym zaangażowaniem ataku.",
-    "strata": "Przerwij serię rywala: dłuższe posiadanie, faul taktyczny daleko od bramki, zmiana albo rozmowa z ławką w ciągu trzech minut.",
-    "trening": "Gra 8 na 8 z sygnałem trenera: przez 5 minut jedna drużyna ma przewagę zawodnika, druga musi przetrwać i wrócić do gry.",
-    "cwiczenie": "koncowka",
-    "miernik": "xG rywala w 10 minut po stracie lub strzeleniu gola. Cel: poniżej 0,3."
-   }
-  ],
-  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
-  "etykiety": null,
-  "cwiczenie": "wykonczenie"
- },
- "inzynier": {
-  "cechy": [
-   {
-    "n": "Rzadkość wyniku",
-    "w": "14%",
-    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
-   },
-   {
-    "n": "Precyzja strzałów",
-    "w": "Everton −1,10, Sunderland +0,57",
-    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
-   },
-   {
-    "n": "Wpływ bramkarza rywala",
-    "w": "Everton −0,46, Sunderland +0,41",
-    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
-   },
-   {
-    "n": "Punkty po 70. minucie",
-    "w": "Everton 0, Sunderland 0",
-    "po": "Mierzy, kto zyskał w końcówce."
-   }
-  ],
-  "pytanie": "Czy dziwne wyniki biorą się z sytuacji, precyzji czy bramkarzy?",
-  "sql": "SELECT h.name || ' ' || home_goals || ':' || away_goals || ' ' || a.name AS mecz,\n       ROUND(an.score, 0) AS ocena,\n       ROUND(home_xg - away_xg, 2) AS roznica_xg,\n       ROUND(fh.value - fa.value, 2) AS roznica_precyzji,\n       ROUND(gh.value - ga.value, 2) AS roznica_bramkarzy\nFROM anomalies an\nJOIN matches m USING (match_id)\nJOIN teams h ON h.team_id = m.home_id\nJOIN teams a ON a.team_id = m.away_id\nJOIN features fh ON fh.match_id = m.match_id AND fh.team_id = m.home_id AND fh.feature = 'precyzja'\nJOIN features fa ON fa.match_id = m.match_id AND fa.team_id = m.away_id AND fa.feature = 'precyzja'\nJOIN features gh ON gh.match_id = m.match_id AND gh.team_id = m.home_id AND gh.feature = 'bramkarz_rywala'\nJOIN features ga ON ga.match_id = m.match_id AND ga.team_id = m.away_id AND ga.feature = 'bramkarz_rywala'\nWHERE an.match_id IN (601052, 601068, 601104, 601095, 210213, 209702, 209698, 601118, 210211, 601053, 209697, 601161, 210210, 601057, 215689, 209700, 601066, 215686, 601075, 601082, 209701, 215685, 215687, 215684, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 210212, 215681, 209695, 209696, 209704, 210214, 210216, 601043, 601164, 209699, 601137, 215683, 601023, 215688, 215682, 210215, 209703)\nORDER BY an.score DESC\nLIMIT 6;",
-  "kolumny": [
-   "mecz",
-   "ocena",
-   "roznica_xg",
-   "roznica_precyzji",
-   "roznica_bramkarzy"
-  ],
-  "wiersze": [
-   [
-    "Liverpool 1:2 Porto",
-    "36,00",
-    "0,69",
-    "0,02",
-    "−1,71"
-   ],
-   [
-    "Bayern 3:5 Slavia Praga",
-    "34,00",
-    "0,72",
-    "−0,77",
-    "−1,95"
-   ],
-   [
-    "AEK Ateny 3:3 Galatasaray",
-    "30,00",
-    "1,34",
-    "−0,79",
-    "−0,55"
-   ],
-   [
-    "PSV 1:1 Atlético Madryt",
-    "29,00",
-    "−1,06",
-    "0,53",
-    "0,53"
-   ],
-   [
-    "Lecce 1:5 Inter",
-    "28,00",
-    "−0,17",
-    "−1,79",
-    "−2,04"
-   ],
-   [
-    "Man United 2:0 Nottingham Forest",
-    "28,00",
-    "−0,45",
-    "0,03",
-    "2,42"
-   ]
-  ],
-  "odczyt": "W 20 z 48 ocenionych meczów drużyna z wyższym xG nie wygrała. Plus w kolumnie oznacza korzyść gospodarza: gdy różnica xG idzie w jedną stronę, a precyzja i bramkarze w drugą, wynik rozmija się z grą.",
-  "pulapki": [
-   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."
-  ]
- },
- "zrodla": [
-  {
-   "nazwa": "Bzzoiro Sports Data (BSD)",
-   "url": "https://sports.bzzoiro.com/"
-  },
-  {
-   "nazwa": "Football-Data.co.uk (kontrola wyników)",
-   "url": "https://www.football-data.co.uk/"
-  }
- ],
- "mecz": {
-  "dom": "Everton",
-  "gosc": "Sunderland",
-  "gole": [
-   0,
-   2
-  ],
-  "xg": [
-   1.56,
-   1.01
-  ],
-  "liga": "Premier League",
-  "score": 25.7
- },
  "wersja": 2
 }

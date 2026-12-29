@@ -31,6 +31,7 @@ Klucze zapisuje w pliku `.env`, który nie trafia do repozytorium.
 | `rhc/mecz.py` | porządkowanie i kontrola danych meczu |
 | `rhc/anomalia.py`, `rhc/przebieg.py`, `rhc/zawodnik.py`, `rhc/symulacja.py` | obliczenia: dziwne mecze, przyczyny, wpływ zawodnika, prognoza i Power |
 | `rhc/redakcja.py`, `rhc/posty.py` | wybór tematu i teksty |
+| `rhc/fabula.py`, `rhc/rundy.py` | główny wątek meczu, układ i tytuł posta; nazwy kolejek |
 | `rhc/jedenastka.py`, `rhc/role.py`, `rhc/gracz_sezonu.py`, `rhc/ranking_power.py` | drużyny tygodnia, role zawodników w meczu, wyścig o gracza sezonu, ranking Power |
 | `rhc/historia.py` | ciekawostki z archiwum na ciche tygodnie |
 | `rhc/z_meczu.py`, `rhc/wielkosci.py` | ćwiczenia z prawdziwych akcji, wersje dla małej grupy i 11 na 11 |

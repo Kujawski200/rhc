@@ -113,5 +113,5 @@ def ocen(mecz, tabela, wagi):
         s["czerwona_kartka"] = 1.0 if po > 0 else 0.7 if po == 0 and k["minuta"] <= 65 else 0.6 if po <= -2 else 0.2
         kartka = {**k, "bilans_po": po, "stan": f"{sd}:{sg}"}
     return {"mecz_id": mecz.id, "wynik": round(100 * sum(wagi[k] * v for k, v in s.items()), 1),
-            "skladniki": {k: round(v, 3) for k, v in s.items()}, "ogon": ogon, "szansa_przed": przed[ktory], "szanse_strzaly": sz,
+            "skladniki": {k: round(v, 3) for k, v in s.items()}, "ogon": ogon, "szansa_przed": przed[ktory], "szanse_przed": list(przed), "szanse_strzaly": sz,
             "udzial": max(udzial, 1 - udzial), "lepszy_dom": lepszy_dom, "koncowka": kon, "kartka": kartka}

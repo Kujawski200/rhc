@@ -42,7 +42,8 @@
 <p>Punkty za mecz to (ocena − 6) razy część meczu spędzona na boisku. Najlepszy na boisku dostaje pół punktu, a mecze Ligi Mistrzów mają wagę 1,25. Liczą się wszystkie mecze z terminarza czterech rozgrywek, bez eliminacji Ligi Mistrzów. Puchary krajowe i reprezentacje nie wchodzą. Bramkarze mają własny ranking z tą samą punktacją, bo źródło ocenia ich inaczej niż graczy z pola.</p>
 
 <h2>Wybór meczu do analizy</h2>
-<p>Pierwszeństwo mają mecze z ostatnich {{ ust.tematy.swieze_dni|default(4) }} dni, jeśli ich Anomaly Score wynosi co najmniej {{ ust.tematy.prog_swiezy|default(15) }}. Starszy mecz wchodzi dopiero wtedy, gdy świeże były zwyczajne albo zostały już opisane. W jednym wydaniu mogą pojawić się dwa świeże mecze, a starszy najwyżej jeden.</p>
+<p>Pierwszeństwo mają mecze z ostatnich {{ ust.tematy.swieze_dni|default(4) }} dni, jeśli ich Anomaly Score wynosi co najmniej {{ ust.tematy.prog_swiezy|default(15) }}. Starszy mecz wchodzi dopiero wtedy, gdy świeże były zwyczajne albo zostały już opisane. Każda kolejka dostaje jeden post. Drugi pojawia się tylko przy meczu, który ma co najmniej {{ ust.tematy.prog_wyjatkowy|default(35) }} punktów.</p>
+<p>Tekst buduje się wokół jednego wątku, na przykład bramkarza, stałych fragmentów albo końcówki. Program ma ich {{ watki }} i omija te, o których pisał w ostatnich postach. Pozostałe wykresy są w rozwijanej części pod tekstem.</p>
 
 <h2>Ćwiczenia z meczów</h2>
 <p>Z danych pochodzą miejsca zawodników, którzy dotykali piłki, i miejsce strzału. Źródło nie podaje, gdzie stali obrońcy, dlatego ustawia ich program. Każdy ruch przechodzi kontrolę: brak spalonego, brak zderzeń i piłka w bramce na końcu. Gdy zapis akcji jest za krótki, program bierze następny najdziwniejszy mecz.</p>

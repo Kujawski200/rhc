@@ -2,6 +2,20 @@
 {% import "makra.html" as m with context %}
 {% block tytul %}{{ p.tytul }}{% endblock %}
 {% block opis %}{{ p.lead }}{% endblock %}
+{% macro bloki(lista, pref) %}
+  {% for b in lista %}
+    {% if b.rodzaj == "naglowek" %}<h2>{{ b.tekst }}</h2>
+    {% elif b.rodzaj == "tekst" %}<p class="akapit {{ b.etykieta }}"><span class="etykieta">{{ {"fakt": "Fakt", "hipoteza": "Hipoteza", "kontekst": "Kontekst"}[b.etykieta] }}</span><span>{{ b.tekst }}</span></p>
+    {% elif b.rodzaj == "przyczyny" %}<ol class="przyczyny">{% set mx = b.pozycje|map(attribute="sila")|max %}{% for c in b.pozycje %}<li><h3>{{ c.tytul }}</h3><span class="waga" style="--w:{{ (100 * c.sila / mx)|round }}%" title="Waga przyczyny"></span><p>{{ c.fakt }}</p></li>{% endfor %}</ol>
+    {% elif b.rodzaj == "zagadka" %}<div class="zagadka" data-dobra="{{ b.dobra }}"><p class="pytanie">{{ b.pytanie }}</p><div class="odpowiedzi">{% for o in b.odpowiedzi %}<button type="button">{{ o }}</button>{% endfor %}</div><p class="wynik" aria-live="polite"></p></div>
+    {% elif b.rodzaj == "wykres" %}{{ m.wykres(b, pref ~ loop.index) }}
+    {% elif b.rodzaj == "os_czasu" %}<p class="legenda-osi"><span>{{ b.dom }}</span><span>{{ b.gosc }}</span></p><ol class="os-czasu">{% for z in b.pozycje %}<li class="{{ "lewa" if z.d else "prawa" }}{{ " gol" if z.stan }}"><span class="l">{{ z.m }}'</span><div>{% if z.stan %}<b class="l">{{ z.stan }}</b> {% endif %}{{ z.t }}</div></li>{% endfor %}</ol>
+    {% elif b.rodzaj == "porownanie" %}<p class="legenda-osi"><span>{{ b.dom }}</span><span>{{ b.gosc }}</span></p>{{ m.lustro(b.wiersze) }}
+    {% elif b.rodzaj == "bohater" %}<div class="bohater">{{ koszulka(b.klub, b.n, b.nr) }}<div><span>{{ b.opis }}</span><b>{{ b.n }}</b><p>{{ b.klub }}, {{ b.min }} minut, ocena <span class="l">{{ b.ocena|l(1) }}</span></p>{% if b.za %}<p>{{ b.za|join(", ")|capitalize }}</p>{% endif %}</div></div>
+    {% elif b.rodzaj == "linki" %}<div class="akapit kontekst"><span class="etykieta">Kontekst</span><div><p>{{ b.tekst }}</p><ul>{% for n in b.pozycje %}<li><a href="{{ n.url }}" rel="noopener">{{ n.tytul }}</a> <span class="zrodlo">{{ n.zrodlo }}</span></li>{% endfor %}</ul></div></div>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
 {% block tresc %}
 <article class="post">
   <header class="post-gora">
@@ -19,15 +33,8 @@
     <p class="meta"><time datetime="{{ p.data }}">{{ p.data|data_pl }}</time>{% for t in p.tagi %}<a href="../analizy.html#{{ t|slug }}">{{ t }}</a>{% endfor %}</p>
   </header>
   <div class="tekst">
-  {% for b in p.bloki %}
-    {% if b.rodzaj == "naglowek" %}<h2>{{ b.tekst }}</h2>
-    {% elif b.rodzaj == "tekst" %}<p class="akapit {{ b.etykieta }}"><span class="etykieta">{{ {"fakt": "Fakt", "hipoteza": "Hipoteza", "kontekst": "Kontekst"}[b.etykieta] }}</span><span>{{ b.tekst }}</span></p>
-    {% elif b.rodzaj == "przyczyny" %}<ol class="przyczyny">{% set mx = b.pozycje|map(attribute="sila")|max %}{% for c in b.pozycje %}<li><h3>{{ c.tytul }}</h3><span class="waga" style="--w:{{ (100 * c.sila / mx)|round }}%" title="Waga przyczyny"></span><p>{{ c.fakt }}</p></li>{% endfor %}</ol>
-    {% elif b.rodzaj == "zagadka" %}<div class="zagadka" data-dobra="{{ b.dobra }}"><p class="pytanie">{{ b.pytanie }}</p><div class="odpowiedzi">{% for o in b.odpowiedzi %}<button type="button">{{ o }}</button>{% endfor %}</div><p class="wynik" aria-live="polite"></p></div>
-    {% elif b.rodzaj == "wykres" %}{{ m.wykres(b, "w" ~ loop.index) }}
-    {% elif b.rodzaj == "linki" %}<div class="akapit kontekst"><span class="etykieta">Kontekst</span><div><p>{{ b.tekst }}</p><ul>{% for n in b.pozycje %}<li><a href="{{ n.url }}" rel="noopener">{{ n.tytul }}</a> <span class="zrodlo">{{ n.zrodlo }}</span></li>{% endfor %}</ul></div></div>
-    {% endif %}
-  {% endfor %}
+  {{ bloki(p.bloki, "w") }}
+  {% if p.dodatki %}<details class="dodatki"><summary>Pozostałe wykresy i dane z tego meczu</summary>{{ bloki(p.dodatki, "d") }}</details>{% endif %}
   </div>
   {% if p.trener.wnioski %}{{ m.trener(p, "../") }}{% endif %}
   {% for k, c in cwiczenia.items() if c.dla is defined and c.dla == p.klucz %}<section class="trener nowe-cw" id="nowe-cwiczenie"><h2>Nowe ćwiczenie {{ "z tego meczu" if p.klucz == "mecz:" ~ c.mecz_id else "z innego dziwnego meczu" }}</h2>{{ m.cwiczenie(k, "../") }}</section>{% endfor %}

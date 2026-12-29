@@ -4,7 +4,7 @@ from collections import Counter
 
 from pydantic import BaseModel, field_validator
 
-from . import anomalia, lab, przebieg, wiadomosci
+from . import anomalia, fabula, lab, przebieg, wiadomosci
 from .kluby import klub
 from .mecz import POLE_KARNE_X, POLE_KARNE_Y
 from .wspolne import data_pl, dzis, l, lz, odmiana
@@ -12,7 +12,7 @@ from .wspolne import data_pl, dzis, l, lz, odmiana
 WERSJA = 2          # zmiana formatu posta: starsze posty program napisze od nowa
 
 TAGI = {"bramkarz": "bramkarz", "precyzja": "skuteczność", "bledy": "błędy w rozegraniu", "zmiany": "wpływ zmian", "sfg": "stałe fragmenty", "kontra": "kontratak", "budowanie": "atak pozycyjny",
-        "dominacja": "atak pozycyjny", "teren": "niski blok", "pressing": "pressing", "powietrze": "gra w powietrzu", "zwrot": "punkt zwrotny", "kartka": "gra 10 na 11", "koncowka": "końcówka"}
+        "dominacja": "atak pozycyjny", "teren": "niski blok", "pressing": "pressing", "powietrze": "gra w powietrzu", "zwrot": "punkt zwrotny", "kartka": "gra 10 na 11", "koncowka": "końcówka", "zaskoczenie": "niespodzianka", "strzelanina": "dużo goli"}
 
 ZRODLO_BSD = {"nazwa": "Bzzoiro Sports Data (BSD)", "url": "https://sports.bzzoiro.com/"}
 ZRODLO_FD = {"nazwa": "Football-Data.co.uk (kontrola wyników)", "url": "https://www.football-data.co.uk/"}
@@ -36,6 +36,8 @@ class Post(BaseModel):
     zawodnik: dict | None = None
     mecz: dict | None = None
     napis: str | None = None
+    watek: str | None = None
+    dodatki: list[dict] = []
     redakcja: str = "program"
     wersja: int = WERSJA
 
@@ -159,73 +161,51 @@ def nieobecni(m):
 
 
 # --- 1. dziwny mecz ----------------------------------------------------------
-def post_anomalia(m, a, ranking, wagi, liga, st, tlo, b_sql):
+def post_anomalia(m, a, ranking, wagi, liga, st, tlo, b_sql, runda, ostatnie=(), wszystkie=()):
+    """ranking: oceny meczów z tej samej kolejki, ostatnie: wątki poprzednich postów od najnowszego."""
     lep, gor = (m.dom, m.gosc) if a["lepszy_dom"] else (m.gosc, m.dom)
-    glowny = max(wagi, key=lambda k: wagi[k] * a["skladniki"][k])
-    zdobyte = m.punkty(a["lepszy_dom"])
-    para = f"{m.dom} – {m.gosc} {m.wynik}"
-    if zdobyte == 0 and glowny in ("nieprawdopodobny_wynik", "przewaga_bez_wygranej"):
-        tytul = f"{para}: przegrał zespół, który miał lepsze sytuacje"
-    elif glowny == "koncowka":
-        tytul = f"{para}: mecz odwrócony po 70. minucie"
-    elif glowny == "czerwona_kartka":
-        tytul = f"{para}: co się stało po czerwonej kartce"
-    elif glowny == "zaskoczenie":
-        tytul = f"{para}: wynik wbrew sile drużyn"
-    elif m.gole_dom + m.gole_gosc > m.xg(True) + m.xg(False) + 1:
-        tytul = f"{para}: więcej goli, niż zapowiadały sytuacje"
-    else:
-        tytul = f"{para}: wynik nie pasuje do sytuacji"
-    lead = (f"{liga['nazwa']}, {data_pl(m.data)}. Anomaly Score {l(a['wynik'], 0)} na 100, " + (f"najwyższy z {odmiana(len(ranking), 'ocenionego meczu', 'ocenionych meczów', 'ocenionych meczów')}." if ranking[0]["mecz_id"] == a["mecz_id"] else
-               f"{next(i for i, r in enumerate(ranking, 1) if r['mecz_id'] == a['mecz_id'])}. miejsce wśród {len(ranking)} ocenionych meczów."))
-    w, r, p = a["szanse_strzaly"]
-    nd, ng = len(m.zgry(True)), len(m.zgry(False))
-    b = [wykres("os_xg", "Jak narastały sytuacje", "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.", os_xg(m)),
-         fakt(f"Suma xG: {m.dom} {l(m.xg(True))}, {m.gosc} {l(m.xg(False))}. Strzały: {nd} do {ng}. Wynik meczu: {m.wynik}."),
-         fakt(f"Przy dokładnie takich strzałach {m.dom} wygrywa w {l(100 * w, 0)}% symulacji, remis pada w {l(100 * r, 0)}%, a {m.gosc} wygrywa w {l(100 * p, 0)}%."
-              + (f" Wynik równie odległy od oczekiwań trafia się mniej więcej raz na {raz_na(a['ogon'])} takich meczów." if raz_na(a["ogon"]) else ""))]
-    if a["szansa_przed"] < 0.3:
-        b.append(fakt(f"Przed meczem, na podstawie siły obu drużyn w tym sezonie, takie rozstrzygnięcie miało {l(100 * a['szansa_przed'], 0)}% szans."))
-    kon = a["koncowka"]
-    if a["skladniki"]["koncowka"]:
-        b.append(fakt(f"Po 70 minutach było {kon['stan70']}. {m.dom if kon['dom'] else m.gosc} od tego momentu traci "
-                      f"{odmiana(kon['strata'], 'punkt', 'punkty', 'punktów')}."))
-    k = a["kartka"]
-    if k:
-        oslabiony = m.dom if k["dom"] else m.gosc
-        bil = k["bilans_po"]
-        b.append(fakt(f"Czerwona kartka: {k['minuta']}. minuta, {k['zawodnik'] or 'zawodnik'} ({oslabiony}), przy stanie {k['stan']}. "
-                      f"Bilans bramek osłabionej drużyny od tej chwili: {lz(bil, 0) if bil else '0'}."))
-    b += [naglowek("Skąd padały strzały"),
-          wykres("mapa_strzalow", "Mapa strzałów", "Wielkość pola to xG, czyli szansa na gola. Wypełnione pole oznacza gola.", mapa(m))]
-    jl, jg = jakosc(m, a["lepszy_dom"]), jakosc(m, not a["lepszy_dom"])
-    b.append(fakt(f"Średnia jakość strzału bez karnych: {lep} {l(jl[0])} xG, {gor} {l(jg[0])} xG. "
-                  f"Z pola karnego: {lep} {l(100 * jl[1], 0)}% strzałów, {gor} {l(100 * jg[1], 0)}%."))
     prz = przebieg.przyczyny(m, st, tlo)
-    if m.momentum:
-        b += [naglowek("Kto miał przewagę i kiedy"),
-              wykres("momentum", "Przewaga minuta po minucie", f"Słupki w górę: {m.dom}. W dół: {m.gosc}. Znaczniki to gole, kartki i zmiany.", momentum(m))]
-    if prz:
-        b += [naglowek("Dlaczego tak się skończyło"), {"rodzaj": "przyczyny", "pozycje": [{"tytul": c["tytul"], "fakt": c["fakt"], "sila": c["sila"]} for c in prz]}]
-    b += [wykres("slupki", "Z czego wzięły się gole", "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.", bilans_goli(m))]
+    kat, _, c = fabula.wybierz(fabula.watki(m, a, prz), list(ostatnie)) or ("dominacja" if m.punkty(a["lepszy_dom"]) == 3 else "precyzja", 0, None)
+    miejsce = next((i for i, r in enumerate(ranking, 1) if r["mecz_id"] == a["mecz_id"]), 1)
+    lead = f"{liga['nazwa']}, {runda}, {data_pl(m.data)}. " + ("Najdziwniejszy mecz tej kolejki" if miejsce == 1 else f"{miejsce}. najdziwniejszy mecz tej kolejki") + f", {l(a['wynik'], 0)} punktów na 100 w Anomaly Score."
+    w, r, p = a["szanse_strzaly"]
+    podstawa = [fakt(f"Suma xG: {m.dom} {l(m.xg(True))}, {m.gosc} {l(m.xg(False))}. Strzały: {len(m.zgry(True))} do {len(m.zgry(False))}."),
+                fakt(f"Przy dokładnie takich strzałach {m.dom} wygrywa w {l(100 * w, 0)}% symulacji, remis pada w {l(100 * r, 0)}%, a {m.gosc} wygrywa w {l(100 * p, 0)}%."
+                     + (f" Wynik równie odległy od oczekiwań trafia się mniej więcej raz na {raz_na(a['ogon'])} takich meczów." if raz_na(a["ogon"]) else ""))]
+    jl, jg = jakosc(m, a["lepszy_dom"]), jakosc(m, not a["lepszy_dom"])
     ak = akcje(m)
-    if ak["akcje"]:
-        b += [naglowek("Jak padły gole"), wykres("akcje", "Akcje bramkowe krok po kroku", "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.", ak)]
-    b.append(naglowek("Czego nie wiemy na pewno"))
-    if a["udzial"] > 0.55 and zdobyte < 3:
-        b.append(hipoteza(f"{lep} mogło zabraknąć szczęścia, a nie jakości. Po jednym meczu nie da się tego odróżnić, dlatego warto sprawdzić te same liczby za pięć kolejek." if lep[-1] == "o" else
-                          f"Przewaga po stronie {lep} mogła przegrać ze zwykłym pechem. Po jednym meczu nie da się tego odróżnić, dlatego warto sprawdzić te same liczby za pięć kolejek."))
-    else:
-        b.append(hipoteza("Rozmiar wyniku może zawyżać różnicę między drużynami. Dane o strzałach nie pokazują ruchu bez piłki ani poleceń z ławki."))
-    if any(c["kat"] == "zwrot" for c in prz):
-        b.append(hipoteza("Zbieżność w czasie nie dowodzi przyczyny. Odwrócenie gry mogło zacząć się wcześniej, a zmiany albo gol tylko je przyspieszyły."))
-    nb = nieobecni(m)
-    if nb:
-        b.append(kontekst("Nieobecni według źródła danych. " + ". ".join(nb) + "."))
+    reszta = [x for x in prz if x is not c]
+    czesci = {
+        "strzaly": [naglowek("Jak narastały sytuacje"), wykres("os_xg", "Suma xG minuta po minucie", "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.", os_xg(m))],
+        "mapa": [naglowek("Skąd padały strzały"), wykres("mapa_strzalow", "Mapa strzałów", "Wielkość pola to xG, czyli szansa na gola. Wypełnione pole oznacza gola.", mapa(m)),
+                 fakt(f"Średnia jakość strzału bez karnych: {lep} {l(jl[0])} xG, {gor} {l(jg[0])} xG. Z pola karnego: {lep} {l(100 * jl[1], 0)}% strzałów, {gor} {l(100 * jg[1], 0)}%.")],
+        "momentum": [naglowek("Kto miał przewagę i kiedy"), wykres("momentum", "Przewaga minuta po minucie", f"Słupki w górę: {m.dom}. W dół: {m.gosc}. Znaczniki to gole, kartki i zmiany.", momentum(m))] if m.momentum else [],
+        "bilans": [naglowek("Z czego wzięły się gole"), wykres("slupki", "Sytuacje, precyzja i bramkarz", "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.", bilans_goli(m))],
+        "akcje": [naglowek("Jak padły gole"), wykres("akcje", "Akcje bramkowe krok po kroku", "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.", ak)] if ak["akcje"] else [],
+        "przyczyny": [naglowek(fabula.UKLAD[kat][1]), {"rodzaj": "przyczyny", "pozycje": [{"tytul": x["tytul"], "fakt": x["fakt"], "sila": x["sila"]} for x in reszta]}] if reszta else [],
+        "szanse": [naglowek("Co mówiły szanse"), wykres("slupki", "Szanse przed meczem i po strzałach", "Procent szans na każde rozstrzygnięcie. Pierwszy słupek liczy siłę drużyn, drugi jakość strzałów.", {
+            "serie": ["Przed meczem", "Po strzałach"], "miejsca": 0, "grupy": [{"n": n, "w": [round(100 * x), round(100 * y)]} for n, x, y in zip((m.dom, "Remis", m.gosc), a["szanse_przed"], (w, r, p))]})],
+    }
+    for k, blok, nag in (("os_czasu", fabula.os_czasu(m), "Mecz w najważniejszych minutach"), ("porownanie", fabula.porownanie(m, kat), "Obie drużyny obok siebie"), ("bohater", fabula.bohater(m, kat, c, st), None)):
+        czesci[k] = ([naglowek(nag)] if nag else []) + [blok] if blok else []
+    glowne = [k for k in fabula.UKLAD[kat][0] if czesci[k]]
+    if not any(x["rodzaj"] == "wykres" for k in glowne for x in czesci[k]):
+        glowne.insert(1, "strzaly")
+    b = [fakt(fabula.otwarcie(m, a, kat, c)), *czesci[glowne[0]], *podstawa]
+    for k in glowne[1:]:
+        b += czesci[k]
+    if a["kartka"] and kat != "kartka":
+        k = a["kartka"]
+        b.append(fakt(f"Czerwona kartka: {k['minuta']}. minuta, {k['zawodnik'] or 'zawodnik'} ({m.dom if k['dom'] else m.gosc}), przy stanie {k['stan']}."))
+    b += [naglowek("Czego nie wiemy na pewno"), hipoteza(fabula.HIPOTEZY[kat])]
     newsy = wiadomosci.o_meczu(m)
     if newsy:
         b.append({"rodzaj": "linki", "tekst": "Relacje z dni po meczu", "pozycje": newsy})
-    b += [naglowek("Skąd taka ocena"), wykres("skladniki", "Składniki Anomaly Score", "Ile punktów dołożył każdy składnik i ile maksymalnie mógł.", skladniki(a, wagi))]
+    dodatki = [x for k in ("strzaly", "mapa", "bilans", "akcje", "momentum", "porownanie") if k not in glowne for x in czesci[k]]
+    nb = nieobecni(m)
+    if nb:
+        dodatki.append(kontekst("Nieobecni według źródła danych. " + ". ".join(nb) + "."))
+    dodatki += [naglowek("Skąd taka ocena"), wykres("skladniki", "Składniki Anomaly Score", "Ile punktów dołożył każdy składnik i ile maksymalnie mógł.", skladniki(a, wagi))]
 
     pulapki = ["Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."]
     if any(s.samobojczy for s in m.strzaly):
@@ -236,14 +216,15 @@ def post_anomalia(m, a, ranking, wagi, liga, st, tlo, b_sql):
         pulapki.append("Minuty 10 na 11 zaburzają średnie. W porównaniach sezonowych trzeba je oddzielić.")
     if any(s.szacowane for s in m.strzaly):
         pulapki.append("Część xG w tym meczu to szacunek dostawcy z geometrii strzału, a nie pomiar.")
-    tagi = list(dict.fromkeys(TAGI[c["kat"]] for c in prz))[:3]
-    return {"id": f"{m.data[:10]}-{slug(m.dom + ' ' + m.gosc)}", "typ": "anomalia", "data": dzis().isoformat(), "tytul": tytul, "lead": lead,
+    kolej = ([c] if c else []) + reszta
+    tagi = list(dict.fromkeys(TAGI[x] for x in [kat, *(x["kat"] for x in kolej)] if x in TAGI))[:3]
+    return {"id": f"{m.data[:10]}-{slug(m.dom + ' ' + m.gosc)}", "typ": "anomalia", "data": dzis().isoformat(), "tytul": fabula.tytul(m, a, kat, c), "lead": lead,
             "tagi": [liga["nazwa"], *tagi] + (["gra 10 na 11"] if m.czerwone and "gra 10 na 11" not in tagi else []), "druzyny": [m.dom, m.gosc],
-            "klucz": f"mecz:{m.id}", "bloki": b, "trener": sekcja_trenera(prz[:3], "średnia: fakty są pewne, ale to jeden mecz"),
-            "inzynier": lab.dla_meczu(b_sql, m, a, [r["mecz_id"] for r in ranking], pulapki),
+            "klucz": f"mecz:{m.id}", "watek": kat, "bloki": b, "dodatki": dodatki, "trener": sekcja_trenera(kolej[:3], "średnia: fakty są pewne, ale to jeden mecz"),
+            "inzynier": lab.dla_meczu(b_sql, m, a, [x["mecz_id"] for x in (wszystkie or ranking)], pulapki, kat),
             "zrodla": [ZRODLO_BSD] + ([ZRODLO_FD] if liga.get("football_data") else []),
-            "mecz": {"dom": m.dom, "gosc": m.gosc, "gole": [m.gole_dom, m.gole_gosc], "xg": [round(m.xg(True), 2), round(m.xg(False), 2)],
-                     "liga": liga["nazwa"], "score": a["wynik"]}}
+            "mecz": {"dom": m.dom, "gosc": m.gosc, "gole": [m.gole_dom, m.gole_gosc], "xg": [round(m.xg(True), 2), round(m.xg(False), 2)], "os_xg": os_xg(m),
+                     "liga": liga["nazwa"], "runda": runda, "score": a["wynik"]}}
 
 
 # --- 2. analiza drużyny -------------------------------------------------------

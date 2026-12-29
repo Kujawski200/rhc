@@ -2,7 +2,10 @@
  "data": "2026-12-29",
  "mecze": [
   {
+   "id": 601052,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Liverpool",
    "gosc": "Porto",
@@ -15,11 +18,14 @@
     1.45
    ],
    "wynik": 36.0,
-   "powod": "Zwrot po 70. minucie",
-   "post": "2026-12-09-liverpool-porto"
+   "post": "2026-12-09-liverpool-porto",
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 601068,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Bayern",
    "gosc": "Slavia Praga",
@@ -32,11 +38,14 @@
     0.93
    ],
    "wynik": 34.0,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 601104,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "AEK Ateny",
    "gosc": "Galatasaray",
@@ -49,11 +58,14 @@
     1.32
    ],
    "wynik": 30.3,
-   "powod": "Zwrot po 70. minucie",
-   "post": null
+   "post": null,
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 601095,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "PSV",
    "gosc": "Atlético Madryt",
@@ -66,11 +78,14 @@
     1.83
    ],
    "wynik": 28.9,
-   "powod": "Zwrot po 70. minucie",
-   "post": null
+   "post": null,
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 210213,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-18",
    "dom": "Lecce",
    "gosc": "Inter",
@@ -83,11 +98,14 @@
     1.89
    ],
    "wynik": 28.4,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209702,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-27",
    "dom": "Man United",
    "gosc": "Nottingham Forest",
@@ -100,11 +118,14 @@
     1.04
    ],
    "wynik": 27.7,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": "2026-12-27-man-united-nottingham-forest"
+   "post": "2026-12-27-man-united-nottingham-forest",
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209698,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Everton",
    "gosc": "Sunderland",
@@ -117,11 +138,14 @@
     1.01
    ],
    "wynik": 25.7,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": "2026-12-26-everton-sunderland"
+   "post": "2026-12-26-everton-sunderland",
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 601118,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Lens",
    "gosc": "Bodø/Glimt",
@@ -134,11 +158,14 @@
     0.88
    ],
    "wynik": 25.4,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 210211,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-18",
    "dom": "Frosinone",
    "gosc": "Lazio",
@@ -151,11 +178,14 @@
     2.87
    ],
    "wynik": 24.5,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 601053,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Aston Villa",
    "gosc": "PSG",
@@ -168,11 +198,14 @@
     1.84
    ],
    "wynik": 21.5,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 209697,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-27",
    "dom": "Crystal Palace",
    "gosc": "Arsenal",
@@ -185,11 +218,14 @@
     1.49
    ],
    "wynik": 21.4,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601161,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Villarreal",
    "gosc": "Sabah",
@@ -202,11 +238,14 @@
     1.32
    ],
    "wynik": 20.3,
-   "powod": "Czerwona kartka",
-   "post": null
+   "post": null,
+   "powod": "Czerwona kartka"
   },
   {
+   "id": 210210,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-20",
    "dom": "Fiorentina",
    "gosc": "Bologna",
@@ -219,11 +258,14 @@
     1.53
    ],
    "wynik": 18.9,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601057,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Man United",
    "gosc": "RB Lipsk",
@@ -236,11 +278,14 @@
     2.41
    ],
    "wynik": 17.4,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 215689,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-19",
    "dom": "Valencia",
    "gosc": "Espanyol",
@@ -253,11 +298,14 @@
     0.87
    ],
    "wynik": 17.3,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209700,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Hull",
    "gosc": "Liverpool",
@@ -270,11 +318,14 @@
     2.63
    ],
    "wynik": 16.5,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601066,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Borussia Dortmund",
    "gosc": "Inter",
@@ -287,11 +338,14 @@
     2.37
    ],
    "wynik": 15.2,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 215686,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-19",
    "dom": "Osasuna",
    "gosc": "Villarreal",
@@ -304,11 +358,14 @@
     2.27
    ],
    "wynik": 14.9,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 601075,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Roma",
    "gosc": "Sporting",
@@ -321,11 +378,14 @@
     1.52
    ],
    "wynik": 13.9,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601082,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Betis",
    "gosc": "Como",
@@ -338,11 +398,14 @@
     0.73
    ],
    "wynik": 13.0,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 209701,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Ipswich",
    "gosc": "Brentford",
@@ -355,11 +418,14 @@
     0.99
    ],
    "wynik": 12.2,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 215685,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-20",
    "dom": "Getafe",
    "gosc": "Levante",
@@ -372,11 +438,14 @@
     0.2
    ],
    "wynik": 12.2,
-   "powod": "Zwrot po 70. minucie",
-   "post": null
+   "post": null,
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 215687,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-20",
    "dom": "Rayo Vallecano",
    "gosc": "Málaga",
@@ -389,11 +458,14 @@
     2.18
    ],
    "wynik": 12.2,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 215684,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-19",
    "dom": "Barcelona",
    "gosc": "Real Sociedad",
@@ -406,11 +478,14 @@
     0.94
    ],
    "wynik": 11.7,
-   "powod": "Czerwona kartka",
-   "post": null
+   "post": null,
+   "powod": "Czerwona kartka"
   },
   {
+   "id": 210208,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-19",
    "dom": "Roma",
    "gosc": "Juventus",
@@ -423,11 +498,14 @@
     2.58
    ],
    "wynik": 10.6,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 215680,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-21",
    "dom": "Athletic Bilbao",
    "gosc": "Betis",
@@ -440,11 +518,14 @@
     1.81
    ],
    "wynik": 10.4,
-   "powod": "Czerwona kartka",
-   "post": null
+   "post": null,
+   "powod": "Czerwona kartka"
   },
   {
+   "id": 210209,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-20",
    "dom": "Atalanta",
    "gosc": "Napoli",
@@ -457,11 +538,14 @@
     1.6
    ],
    "wynik": 9.7,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601145,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "VfB Stuttgart",
    "gosc": "Lille",
@@ -474,11 +558,14 @@
     0.96
    ],
    "wynik": 9.7,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601121,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Napoli",
    "gosc": "Club Brugge",
@@ -491,11 +578,14 @@
     1.2
    ],
    "wynik": 9.7,
-   "powod": "Zwrot po 70. minucie",
-   "post": null
+   "post": null,
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 601134,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "LASK",
    "gosc": "Fenerbahçe",
@@ -508,11 +598,14 @@
     2.55
    ],
    "wynik": 9.5,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 210207,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-19",
    "dom": "Milan",
    "gosc": "Como",
@@ -525,11 +618,14 @@
     1.4
    ],
    "wynik": 9.2,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 210212,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-20",
    "dom": "Genoa",
    "gosc": "Udinese",
@@ -542,11 +638,14 @@
     1.6
    ],
    "wynik": 8.5,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 215681,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-20",
    "dom": "Celta Vigo",
    "gosc": "Atlético Madryt",
@@ -559,11 +658,14 @@
     1.04
    ],
    "wynik": 8.4,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209695,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Aston Villa",
    "gosc": "Leeds",
@@ -576,11 +678,14 @@
     0.74
    ],
    "wynik": 8.1,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 209696,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-27",
    "dom": "Coventry",
    "gosc": "Chelsea",
@@ -593,11 +698,14 @@
     1.99
    ],
    "wynik": 8.0,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209704,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Tottenham",
    "gosc": "Bournemouth",
@@ -610,11 +718,14 @@
     1.22
    ],
    "wynik": 6.8,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 210214,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-19",
    "dom": "Sassuolo",
    "gosc": "Parma",
@@ -627,11 +738,14 @@
     0.93
    ],
    "wynik": 6.8,
-   "powod": "Zwrot po 70. minucie",
-   "post": null
+   "post": null,
+   "powod": "Zwrot po 70. minucie"
   },
   {
+   "id": 210216,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-20",
    "dom": "Venezia",
    "gosc": "Monza",
@@ -644,11 +758,14 @@
     1.52
    ],
    "wynik": 5.7,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601043,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Arsenal",
    "gosc": "Real Madryt",
@@ -661,11 +778,14 @@
     2.07
    ],
    "wynik": 5.3,
-   "powod": "Zaskoczenie względem siły drużyn",
-   "post": null
+   "post": null,
+   "powod": "Zaskoczenie względem siły drużyn"
   },
   {
+   "id": 601164,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-09",
    "dom": "Slovan Bratysława",
    "gosc": "Szachtar Donieck",
@@ -678,11 +798,14 @@
     2.28
    ],
    "wynik": 5.3,
-   "powod": "Wynik mało prawdopodobny przy takich strzałach",
-   "post": null
+   "post": null,
+   "powod": "Wynik mało prawdopodobny przy takich strzałach"
   },
   {
+   "id": 209699,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Fulham",
    "gosc": "Brighton",
@@ -695,11 +818,14 @@
     3.36
    ],
    "wynik": 4.2,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 601137,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Viking",
    "gosc": "Feyenoord",
@@ -712,11 +838,14 @@
     1.95
    ],
    "wynik": 3.7,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 215683,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-20",
    "dom": "Deportivo La Coruña",
    "gosc": "Real Madryt",
@@ -729,11 +858,14 @@
     3.12
    ],
    "wynik": 2.7,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 601023,
    "liga": "Liga Mistrzów",
+   "runda_id": "LM:league-phase:6",
+   "runda": "6. kolejka fazy ligowej",
    "data": "2026-12-08",
    "dom": "Barcelona",
    "gosc": "Man City",
@@ -746,11 +878,14 @@
     0.82
    ],
    "wynik": 2.4,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 215688,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-19",
    "dom": "Sevilla",
    "gosc": "Racing Santander",
@@ -763,11 +898,14 @@
     0.54
    ],
    "wynik": 2.2,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 215682,
    "liga": "La Liga",
+   "runda_id": "LL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-20",
    "dom": "Alavés",
    "gosc": "Elche",
@@ -780,11 +918,14 @@
     0.31
    ],
    "wynik": 1.6,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 210215,
    "liga": "Serie A",
+   "runda_id": "SA:regular-season:16",
+   "runda": "16. kolejka",
    "data": "2026-12-20",
    "dom": "Torino",
    "gosc": "Cagliari",
@@ -797,11 +938,14 @@
     1.0
    ],
    "wynik": 0.9,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   },
   {
+   "id": 209703,
    "liga": "Premier League",
+   "runda_id": "PL:regular-season:17",
+   "runda": "17. kolejka",
    "data": "2026-12-26",
    "dom": "Newcastle",
    "gosc": "Man City",
@@ -814,8 +958,8 @@
     2.07
    ],
    "wynik": 0.6,
-   "powod": "Zgodny z oczekiwaniami",
-   "post": null
+   "post": null,
+   "powod": "Zgodny z oczekiwaniami"
   }
  ]
 }

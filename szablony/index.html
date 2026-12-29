@@ -19,18 +19,18 @@
     <p class="xg-wiersz"><span class="l">{{ a.mecz.xg[0]|l }}</span> xG <span class="l">{{ a.mecz.xg[1]|l }}</span></p>
     <h2>{{ a.tytul.split(": ", 1)[-1]|capitalize if ": " in a.tytul else a.tytul }}</h2>
     <p>{{ a.lead }}</p>
-    {% for b in a.bloki if b.typ == "os_xg" %}{{ m.wykres(b, "hero") }}{% endfor %}
+    {% if a.mecz.os_xg %}{{ m.wykres({"typ": "os_xg", "tytul": "", "opis": "", "dane": a.mecz.os_xg}, "hero") }}{% else %}{% for b in a.bloki if b.typ == "os_xg" %}{{ m.wykres(b, "hero") }}{% endfor %}{% endif %}
   </article>
 {% endif %}
-{% if ranking.mecze %}
+{% if kolejka %}
   <section class="pole lista-dziwnych">
-    <h2>Najdziwniejsze mecze kolejki</h2>
+    <h2>Najdziwniejsze mecze kolejki</h2><p>{{ kolejka.liga }}, {{ kolejka.runda }}</p>
     <ol>
-    {% for r in ranking.mecze[:12] %}
+    {% for r in kolejka.mecze[:10] %}
       <li><span class="para">{{ r.dom }} <span class="l">{{ r.gole[0] }}:{{ r.gole[1] }}</span> {{ r.gosc }}</span><span class="pasek" style="--w:{{ r.wynik }}%"></span><span class="l">{{ r.wynik|l(0) }}</span></li>
     {% endfor %}
     </ol>
-    <p><a href="dziwne-mecze.html">Wszystkie {{ ranking.mecze|length }} na wykresie</a></p>
+    <p><a href="dziwne-mecze.html">Inne ligi i tabela od startu strony</a></p>
   </section>
 {% endif %}
 {% for typ in ["drugi", "druzyna", "zawodnik", "historia"] %}{% set p = naj[typ] %}{% if p %}

@@ -23,11 +23,51 @@
    "we": 1547,
    "wy": 8954,
    "cel": "Brighton na 3. miejscu: skąd ten wynik?"
+  },
+  {
+   "dzien": "2026-12-29",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1449,
+   "wy": 988,
+   "cel": "Man United – Nottingham Forest 2:0: przegrał zespół, który miał lepsze sytuacje"
+  },
+  {
+   "dzien": "2026-12-29",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1437,
+   "wy": 985,
+   "cel": "Everton – Sunderland 0:2: przegrał zespół, który miał lepsze sytuacje"
+  },
+  {
+   "dzien": "2026-12-29",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1310,
+   "wy": 867,
+   "cel": "Liverpool – Porto 1:2: wszystko zmieniło się w 89. minucie"
+  },
+  {
+   "dzien": "2026-12-29",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1306,
+   "wy": 917,
+   "cel": "Everton – Sunderland 0:2: 1,56 xG i ani jednego gola"
+  },
+  {
+   "dzien": "2026-12-29",
+   "model": "gemini-helium",
+   "status": 200,
+   "we": 1315,
+   "wy": 915,
+   "cel": "Man United – Nottingham Forest 2:0: strzały warte 0,15 gola dały 2"
   }
  ],
  "bsd": {
   "2026-12-27": 748,
   "2026-12-28": 27,
-  "2026-12-29": 13
+  "2026-12-29": 12
  }
 }

@@ -9,6 +9,7 @@ from . import anomalia, archiwum, barca_real, baza, drugie_zrodlo, gemini, gracz
 from .bsd import BSD, BladBSD, BladKlucza
 from .kluby import klub
 from .mecz import uporzadkuj_wiele
+from .rundy import runda
 from .wspolne import DANE, POSTY, data_meczu, dzis, l, log, odmiana, uprosc, wczytaj_json, zapisz_json
 
 
@@ -133,23 +134,51 @@ class Redakcja:
         oceny.sort(key=lambda a: -a["wynik"])
         baza.zapisz_anomalie(self.b, oceny)
         self.kolejka = list(mecze.values())
+        temat, tlo = self.ust["tematy"], przebieg.tlo(self.kolejka)
+        rundy = {m["id"]: runda(k, m) for k in self.lista for m in self.lista[k]}
+        w_rundzie = lambda a: [x for x in oceny if rundy[x["mecz_id"]]["id"] == rundy[a["mecz_id"]]["id"]]
+        dziwne = sorted((p for p in self.stare if p["typ"] == "anomalia"), key=lambda p: p["data"], reverse=True)
+
+        def pisz(a, ostatnie):
+            m = mecze[a["mecz_id"]]
+            return posty.post_anomalia(m, a, w_rundzie(a), wagi, self.ligi[m.liga], self.statystyki([m]).get(m.id), tlo, self.b, rundy[m.id]["nazwa"], ostatnie, oceny)
+        # posty w dawnym, jednakowym układzie dostają własną opowieść (ten sam adres i data)
+        ocena = {f"mecz:{a['mecz_id']}": a for a in oceny}
+        for p in [p for p in reversed(dziwne) if not p.get("watek") and p["klucz"] in ocena]:
+            nowy = pisz(ocena[p["klucz"]], [q["watek"] for q in dziwne if q.get("watek")])
+            if self.dodaj({**nowy, "id": p["id"], "data": p["data"]}):
+                z_meczu.usun(p["klucz"])
+                p.clear()
+                p.update(self.nowe.pop())
         uzyte = {p["klucz"] for p in self.stare}
-        if pora_na("anomalia", self.stare, self.ust["tematy"]["przerwa_anomalia_dni"]):
+        opisane = {rundy[i]["id"] for p in dziwne if (i := int(p["klucz"].split(":")[1])) in rundy}
+        if pora_na("anomalia", self.stare, temat["przerwa_anomalia_dni"]):
             ile = 0
             for a in self.wedlug_swiezosci(oceny, mecze):
-                m = mecze[a["mecz_id"]]
-                if ile and (ile >= self.ust["tematy"].get("ile_dziwnych", 2) or not self.swiezy(a, m)):
-                    break                               # starszy mecz tylko wtedy, gdy nie było świeżego, i najwyżej jeden
-                if f"mecz:{m.id}" not in uzyte:
-                    st = self.statystyki([m]).get(m.id)
-                    ile += self.dodaj(posty.post_anomalia(m, a, oceny, wagi, self.ligi[m.liga], st, przebieg.tlo(list(mecze.values())), self.b))
+                r, wyjatek = rundy[a["mecz_id"]]["id"], a["wynik"] >= temat.get("prog_wyjatkowy", 35)
+                if f"mecz:{a['mecz_id']}" in uzyte or (r in opisane and not wyjatek):
+                    continue                            # jedna kolejka to jeden post, chyba że mecz był wyjątkowo dziwny
+                if ile and not (wyjatek and self.swiezy(a, mecze[a["mecz_id"]])):
+                    continue
+                if self.dodaj(pisz(a, [p["watek"] for p in [*reversed(self.nowe), *dziwne] if p.get("watek")])):
+                    opisane.add(r)
+                    ile += 1
+                if ile >= temat.get("ile_dziwnych", 2):
+                    break
         self.nowe_cwiczenia([mecze[a["mecz_id"]] for a in oceny])
         wpisy = {p["klucz"]: p["id"] for p in self.stare + self.nowe}
-        zapisz_json(POSTY / "ranking.json", {"data": dzis().isoformat(), "mecze": [{
-            "liga": self.ligi[mecze[a["mecz_id"]].liga]["nazwa"], "data": mecze[a["mecz_id"]].data[:10], "dom": mecze[a["mecz_id"]].dom,
-            "gosc": mecze[a["mecz_id"]].gosc, "gole": [mecze[a["mecz_id"]].gole_dom, mecze[a["mecz_id"]].gole_gosc],
-            "xg": [round(mecze[a["mecz_id"]].xg(d), 2) for d in (True, False)], "wynik": a["wynik"],
-            "powod": posty.SKLADNIKI[max(wagi, key=lambda k: wagi[k] * a["skladniki"][k])] if a["wynik"] >= 5 else "Zgodny z oczekiwaniami", "post": wpisy.get(f"mecz:{a['mecz_id']}")} for a in oceny]})
+
+        def wiersz(a):
+            m = mecze[a["mecz_id"]]
+            return {"id": m.id, "liga": self.ligi[m.liga]["nazwa"], "runda_id": rundy[m.id]["id"], "runda": rundy[m.id]["nazwa"], "data": m.data[:10], "dom": m.dom, "gosc": m.gosc, "gole": [m.gole_dom, m.gole_gosc],
+                    "xg": [round(m.xg(d), 2) for d in (True, False)], "wynik": a["wynik"], "post": wpisy.get(f"mecz:{m.id}"),
+                    "powod": posty.SKLADNIKI[max(wagi, key=lambda k: wagi[k] * a["skladniki"][k])] if a["wynik"] >= 5 else "Zgodny z oczekiwaniami"}
+        wiersze = [wiersz(a) for a in oceny]
+        zapisz_json(POSTY / "ranking.json", {"data": dzis().isoformat(), "mecze": wiersze})
+        # tabela od startu strony: dokładamy każdą nową kolejkę, stare zostają
+        s = wczytaj_json(POSTY / "ranking-sezon.json", {}) or {"od": min([p["data"] for p in self.stare], default=dzis().isoformat()), "mecze": []}
+        razem = {w["id"]: w for w in s["mecze"]} | {w["id"]: w for w in wiersze}
+        zapisz_json(POSTY / "ranking-sezon.json", {"od": s["od"], "data": dzis().isoformat(), "mecze": sorted(razem.values(), key=lambda w: -w["wynik"])})
 
     def swiezy(self, a, m):
         t = self.ust["tematy"]

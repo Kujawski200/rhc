@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rhc import anomalia, cwiczenia, gemini, gracz_sezonu, historia, jedenastka, mecz, przebieg, redakcja, role, symulacja, wielkosci, z_meczu  # noqa: E402
+from rhc import anomalia, cwiczenia, fabula, gemini, gracz_sezonu, historia, jedenastka, mecz, przebieg, redakcja, role, rundy, strona, symulacja, wielkosci, z_meczu  # noqa: E402
 from rhc.cwiczenia import CWICZENIA, SEKCJE                              # noqa: E402
 from rhc.kluby import ten_sam                                            # noqa: E402
 
@@ -134,6 +134,27 @@ class Testy(unittest.TestCase):
             self.assertEqual(historia.rozegrane([m("2027-03-21"), m("2027-03-22"), m("2027-03-28"), m("2027-03-28", "postponed"), m("2027-04-02", "notstarted")], 7), 2)
         finally:
             del os.environ["RHC_DZIS"]
+
+    def test_kolejne_posty_dostaja_inny_watek(self):
+        kandydaci = [("precyzja", 3.0, None), ("sfg", 2.4, None), ("koncowka", 2.0, None)]
+        historia_, wybrane = [], []
+        for _ in range(3):
+            wybrane.append(fabula.wybierz(kandydaci, historia_)[0])
+            historia_.insert(0, wybrane[-1])
+        self.assertEqual(wybrane, ["precyzja", "sfg", "koncowka"])
+        # bardzo mocny wątek może się powtórzyć, bo ważniejsza jest prawda o meczu
+        self.assertEqual(fabula.wybierz([("precyzja", 9.0, None), ("sfg", 1.0, None)], ["precyzja"])[0], "precyzja")
+
+    def test_nazwy_kolejek(self):
+        self.assertEqual(rundy.runda("PL", {"stage": "regular-season", "round_number": 18})["nazwa"], "18. kolejka")
+        self.assertEqual(rundy.runda("LM", {"stage": "league-phase", "round_number": 6})["nazwa"], "6. kolejka fazy ligowej")
+        self.assertNotEqual(rundy.runda("PL", {"stage": "regular-season", "round_number": 18})["id"], rundy.runda("LL", {"stage": "regular-season", "round_number": 18})["id"])
+
+    def test_tabela_pokazuje_najnowsza_kolejke_kazdej_ligi(self):
+        w = lambda liga, nr, d: {"liga": liga, "runda_id": f"{liga}:{nr}", "runda": f"{nr}. kolejka", "data": d, "wynik": nr}
+        mecze = [w("PL", 17, "2026-12-26")] * 3 + [w("PL", 18, "2026-12-30")] * 3 + [w("LL", 17, "2026-12-20")] * 3
+        self.assertEqual([(k["liga"], k["runda"]) for k in strona._kolejki(mecze)], [("PL", "18. kolejka"), ("LL", "17. kolejka")])
+        self.assertEqual(len(strona._kolejki(mecze, 1, False)), 3)
 
     def test_punkty_gracza_sezonu(self):
         w = [{"player_id": 1, "minutes_played": 90, "rating": 8.0, "bsd_rating": 8.0}, {"player_id": 2, "minutes_played": 45, "rating": 7.0, "bsd_rating": 7.0}, {"player_id": 3, "minutes_played": 0, "rating": 9.0}]

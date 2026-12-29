@@ -33,7 +33,26 @@ def _sekcja(b, cechy, pytanie, sql, odczyt, pulapki):
     return {"cechy": cechy, "pytanie": pytanie, "sql": sql, "kolumny": kol, "wiersze": wiersze, "odczyt": odczyt(wiersze), "pulapki": pulapki}
 
 
-def dla_meczu(b, m, a, idki, pulapki):
+def _z_cechy(cecha, nazwa, dodatek, porzadek):
+    return ("SELECT t.name AS druzyna, r.name AS rywal, " + f"f.value AS {nazwa}, {dodatek}\nFROM features f\nJOIN matches m USING (match_id)\nJOIN teams t ON t.team_id = f.team_id\n"
+            "JOIN teams r ON r.team_id = CASE WHEN m.home_id = f.team_id THEN m.away_id ELSE m.home_id END\nJOIN features x ON x.match_id = f.match_id AND x.team_id = f.team_id AND x.feature = 'xg'\n"
+            f"JOIN features p ON p.match_id = f.match_id AND p.team_id = f.team_id AND p.feature = 'pkt'\nWHERE f.feature = '{cecha}' AND f.match_id IN ({{idki}})\nORDER BY {porzadek}\nLIMIT 8;")
+
+
+PYTANIA = {
+    "stale": ("Kto w ostatnich kolejkach strzelał ze stałych fragmentów?", _z_cechy("gole_ze_stalych", "gole_ze_stalych", "ROUND(x.value, 2) AS xg_w_meczu, p.value AS punkty", "f.value DESC, x.value"),
+              "Na górze są drużyny, którym stałe fragmenty dały najwięcej przy najmniejszym xG. Kolumna z punktami pokazuje, czy to wystarczyło."),
+    "koncowka": ("Kto w ostatnich kolejkach zyskał najwięcej po 70. minucie?", _z_cechy("pkt_po_70", "punkty_po_70_minucie", "ROUND(x.value, 2) AS xg_w_meczu, p.value AS punkty", "f.value DESC, x.value"),
+                 "Plus oznacza punkty zdobyte dopiero w końcówce. Ten sam mecz widziany od strony rywala to taki sam minus."),
+    "pole": ("Kto w ostatnich kolejkach najgorzej zamieniał pole karne na sytuacje?", _z_cechy("kontakty_pole_karne", "kontakty_w_polu_karnym", "ROUND(x.value, 2) AS xg_w_meczu, ROUND(x.value / f.value, 3) AS xg_na_kontakt, p.value AS punkty", "CASE WHEN f.value >= 20 THEN x.value / f.value ELSE 9 END"),
+             "To drużyny, które często były w polu karnym, ale mało z tego miały. Liczymy tylko mecze z co najmniej 20 kontaktami."),
+    "bramkarz": ("Komu w ostatnich kolejkach bramkarz rywala zabrał najwięcej goli?", _z_cechy("bramkarz_rywala", "gole_minus_wartosc_strzalow", "ROUND(x.value, 2) AS xg_w_meczu, p.value AS punkty", "f.value"),
+                 "Minus oznacza, że bramkarz rywala zatrzymał więcej, niż wynikało z jakości strzałów."),
+}
+WATKI = {"sfg": "stale", "powietrze": "stale", "koncowka": "koncowka", "zwrot": "koncowka", "kartka": "koncowka", "zmiany": "koncowka", "teren": "pole", "pressing": "pole", "budowanie": "pole", "dominacja": "pole", "bramkarz": "bramkarz"}
+
+
+def dla_meczu(b, m, a, idki, pulapki, watek=""):
     x, y = przebieg.bilans(m, True), przebieg.bilans(m, False)
     cechy = [{"n": "Rzadkość wyniku", "w": f"{l(100 * a['ogon'], 0)}%", "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."},
              {"n": "Precyzja strzałów", "w": f"{m.dom} {lz(x['precyzja'])}, {m.gosc} {lz(y['precyzja'])}", "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."},
@@ -46,6 +65,9 @@ def dla_meczu(b, m, a, idki, pulapki):
            "JOIN features gh ON gh.match_id = m.match_id AND gh.team_id = m.home_id AND gh.feature = 'bramkarz_rywala'\n"
            "JOIN features ga ON ga.match_id = m.match_id AND ga.team_id = m.away_id AND ga.feature = 'bramkarz_rywala'\n"
            f"WHERE an.match_id IN ({', '.join(map(str, idki))})\nORDER BY an.score DESC\nLIMIT 6;")
+    if watek in WATKI:
+        pytanie, sql, odczyt = PYTANIA[WATKI[watek]]
+        return _sekcja(b, cechy, pytanie, sql.format(idki=", ".join(map(str, idki))), lambda w: odczyt, pulapki)
     bez = b.execute(f"SELECT SUM((home_xg - away_xg) * (home_goals - away_goals) <= 0), COUNT(*) FROM matches WHERE match_id IN ({','.join(map(str, idki))})").fetchone()
     return _sekcja(b, cechy, "Czy dziwne wyniki biorą się z sytuacji, precyzji czy bramkarzy?", sql,
                    lambda w: f"W {bez[0]} z {bez[1]} ocenionych meczów drużyna z wyższym xG nie wygrała. Plus w kolumnie oznacza korzyść gospodarza: gdy różnica xG idzie w jedną stronę, a precyzja i bramkarze w drugą, wynik rozmija się z grą.", pulapki)

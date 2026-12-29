@@ -270,7 +270,7 @@ def przyczyny(m, statystyki=None, t=None, ile=4):
     z = zwrot(m)
     if z:
         x = z["x"]
-        dodaj("zwrot", z["dom"], 0.35 + abs(z["dx"]), f"Mecz odwraca się po {z['opis'].split(' (')[0]}",
+        dodaj("zwrot", z["dom"], 0.35 + abs(z["dx"]), f"Obraz gry zmienia się po {z['opis'].split(' (')[0]}",
               f"15 minut przed {z['t']}. minutą: xG {m.dom} {l(x[True, 'przed'])}, {m.gosc} {l(x[False, 'przed'])}. 15 minut później: {l(x[True, 'po'])} i {l(x[False, 'po'])}. Punkt zwrotny nastąpił po {z['opis']}.",
               "Rozpoznaj swój dobry moment i przyspiesz. Kolejne trzy akcje rozegraj z pełnym zaangażowaniem ataku.",
               "Przerwij serię rywala: dłuższe posiadanie, faul taktyczny daleko od bramki, zmiana albo rozmowa z ławką w ciągu trzech minut.",

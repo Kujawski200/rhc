@@ -54,6 +54,8 @@ def dopuszczalne(stary, nowy, typ):
 def wygladz(post, ust):
     klucz = os.environ.get("GEMINI_API_KEY")
     if not ust.get("wlaczony") or not klucz:
+        if ust.get("wlaczony"):
+            log.warning("  ! Gemini: brak klucza GEMINI_API_KEY, zostają zdania programu")
         return post
     pola = [("tytul", post, "tytul"), ("lead", post, "lead")]
     pola += [(b.get("etykieta") or "tekst", b, "tekst") for b in post["bloki"] if b["rodzaj"] == "tekst"]

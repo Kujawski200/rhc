@@ -1,15 +1,33 @@
 {% extends "baza.html" %}
 {% import "makra.html" as m with context %}
 {% block tytul %}Dziwne mecze{% endblock %}
-{% block tresc %}
-<h1>Dziwne mecze ostatniej kolejki</h1>
-{% if ranking.mecze %}
-<p class="lead">Anomaly Score mówi, jak daleko mecz odszedł od tego, co zapowiadały sytuacje i siła drużyn. Typowy mecz ma około 10 punktów, a powyżej 27 trafia się co dziesiąty.</p>
-{% set pk = [] %}
-{% for r in ranking.mecze %}{% set _ = pk.append({"n": r.dom ~ " " ~ r.gole[0] ~ ":" ~ r.gole[1] ~ " " ~ r.gosc, "s": klub(r.dom).skrot ~ "-" ~ klub(r.gosc).skrot, "x": (r.xg[0] - r.xg[1])|round(2), "y": r.gole[0] - r.gole[1], "w": loop.index <= 5, "r": r.wynik}) %}{% endfor %}
-{{ m.wykres({"typ": "rozrzut", "tytul": "Różnica xG i różnica bramek", "opis": "Mecze blisko przekątnej skończyły się zgodnie z sytuacjami. Im dalej od niej, tym dziwniej. Wyróżnione: pięć najwyższych ocen.", "dane": {"os_x": "Różnica xG (gospodarz minus gość)", "os_y": "Różnica bramek", "przekatna": true, "punkty": pk}}, "mapa") }}
-<div class="przewijaj"><table class="dane"><caption>Wszystkie ocenione mecze</caption><thead><tr><th scope="col">Mecz</th><th scope="col">Rozgrywki</th><th scope="col">xG</th><th scope="col">Score</th><th scope="col">Główny powód</th></tr></thead><tbody>
-{% for r in ranking.mecze %}<tr><th scope="row">{% if r.post %}<a href="posty/{{ r.post }}.html">{{ r.dom }} {{ r.gole[0] }}:{{ r.gole[1] }} {{ r.gosc }}</a>{% else %}{{ r.dom }} {{ r.gole[0] }}:{{ r.gole[1] }} {{ r.gosc }}{% endif %}</th><td>{{ r.liga }}</td><td class="l">{{ r.xg[0]|l }} : {{ r.xg[1]|l }}</td><td class="l">{{ r.wynik|l(0) }}</td><td>{{ r.powod }}</td></tr>
+{% macro tabela(mecze, opis, zkolejka=false) %}
+<div class="przewijaj"><table class="dane mecze"><caption>{{ opis }}</caption><thead><tr><th scope="col">Mecz</th>{% if zkolejka %}<th scope="col" class="na-duzym">Kolejka</th>{% endif %}<th scope="col">xG</th><th scope="col">Score</th><th scope="col" class="na-duzym">Główny powód</th></tr></thead><tbody>
+{% for r in mecze %}<tr><th scope="row">{% if r.post %}<a href="posty/{{ r.post }}.html">{{ r.dom }} {{ r.gole[0] }}:{{ r.gole[1] }} {{ r.gosc }}</a>{% else %}{{ r.dom }} {{ r.gole[0] }}:{{ r.gole[1] }} {{ r.gosc }}{% endif %}<small class="na-tel">{% if zkolejka %}{{ r.liga }}, {{ r.runda|default("ostatnia kolejka") }}. {% endif %}{{ r.powod }}</small></th>{% if zkolejka %}<td class="na-duzym">{{ r.liga }}, {{ r.runda|default("ostatnia kolejka") }}</td>{% endif %}<td class="l">{{ r.xg[0]|l }} : {{ r.xg[1]|l }}</td><td class="l">{{ r.wynik|l(0) }}</td><td class="na-duzym">{{ r.powod }}</td></tr>
 {% endfor %}</tbody></table></div>
+{% endmacro %}
+{% block tresc %}
+<h1>Dziwne mecze</h1>
+{% if kolejki %}
+<p class="lead">Anomaly Score mówi, jak daleko mecz odszedł od tego, co zapowiadały sytuacje i siła drużyn. Typowy mecz ma około 10 punktów, a powyżej 27 trafia się co dziesiąty.</p>
+<div class="zakladki" role="group" aria-label="Kolejka">{% for k in kolejki %}<button type="button" data-cel="{{ k.id }}">{{ k.liga }}, {{ k.runda }}</button>{% endfor %}{% if calosc.mecze %}<button type="button" data-cel="od-startu">Od startu strony</button>{% endif %}</div>
+{% for k in kolejki %}
+<section class="zakladka" id="{{ k.id }}">
+<h2>{{ k.liga }}, {{ k.runda }}</h2>
+<p>{% if k.od == k.do %}{{ k.od|data_pl }}{% else %}{{ k.od|data_pl }} – {{ k.do|data_pl }}{% endif %}, {{ odmiana(k.mecze|length, "mecz", "mecze", "meczów") }}.</p>
+{% set pk = [] %}{% for r in k.mecze %}{% set _ = pk.append({"n": r.dom ~ " " ~ r.gole[0] ~ ":" ~ r.gole[1] ~ " " ~ r.gosc, "s": klub(r.dom).skrot ~ "-" ~ klub(r.gosc).skrot, "x": (r.xg[0] - r.xg[1])|round(2), "y": r.gole[0] - r.gole[1], "w": loop.index <= 3, "r": r.wynik}) %}{% endfor %}
+{{ m.wykres({"typ": "rozrzut", "tytul": "Różnica xG i różnica bramek", "opis": "Mecze blisko przekątnej skończyły się zgodnie z sytuacjami. Im dalej od niej, tym dziwniej. Wyróżnione: trzy najwyższe oceny.", "dane": {"os_x": "Różnica xG (gospodarz minus gość)", "os_y": "Różnica bramek", "przekatna": true, "punkty": pk}}, "mapa-" ~ k.id) }}
+{{ tabela(k.mecze, "Wszystkie mecze tej kolejki") }}
+</section>
+{% endfor %}
+{% if calosc.mecze %}
+<section class="zakladka" id="od-startu">
+<h2>Od startu strony</h2>
+<p>Strona działa od {{ calosc.od|data_pl }} i oceniła już {{ odmiana(calosc.mecze|length, "mecz", "mecze", "meczów") }}. Tabela rośnie z każdą kolejką.</p>
+{{ tabela(calosc.mecze[:30], "30 najdziwniejszych meczów" if calosc.mecze|length > 30 else "Wszystkie ocenione mecze", true) }}
+<h3 class="odstep">Najdziwniejszy mecz każdej kolejki</h3>
+<ul class="spis">{% for r in rekordy %}<li><span class="jasny">{{ r.dom }} {{ r.gole[0] }}:{{ r.gole[1] }} {{ r.gosc }}<small>{{ r.liga }}, {{ r.runda|default("ostatnia kolejka") }}</small></span><span class="l">{{ r.wynik|l(0) }}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
 {% else %}<p>Ranking pojawi się po pierwszym uruchomieniu programu z kluczem BSD.</p>{% endif %}
 {% endblock %}

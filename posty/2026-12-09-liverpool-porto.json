@@ -3,13 +3,13 @@
  "id": "2026-12-09-liverpool-porto",
  "typ": "anomalia",
  "data": "2026-12-27",
- "tytul": "Liverpool – Porto 1:2: wynik odwrócony po 70. minucie",
- "lead": "Liga Mistrzów, 9 grudnia 2026. Anomaly Score: 36 na 100, najwyższy wynik z 46 ocenionych meczów.",
+ "tytul": "Liverpool – Porto 1:2: zwrot w 89. minucie",
+ "lead": "Liga Mistrzów, 6. kolejka fazy ligowej, 9 grudnia 2026. Najdziwniejszy mecz kolejki: 36 punktów na 100 w Anomaly Score.",
  "tagi": [
   "Liga Mistrzów",
+  "końcówka",
   "wpływ zmian",
-  "bramkarz",
-  "niski blok"
+  "bramkarz"
  ],
  "druzyny": [
   "Liverpool",
@@ -18,9 +18,63 @@
  "klucz": "mecz:601052",
  "bloki": [
   {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Po 70 minutach było 1:0, na koniec 1:2. Liverpool oddaje 3 punkty. Gole w końcówce: 80. minuta Pepê, 89. minuta Borja Sainz po 4 podaniach."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Mecz w najważniejszych minutach"
+  },
+  {
+   "rodzaj": "os_czasu",
+   "dom": "Liverpool",
+   "gosc": "Porto",
+   "pozycje": [
+    {
+     "m": 60,
+     "stan": "1:0",
+     "d": true,
+     "t": "Florian Wirtz, podanie: B. Barcola. Kontratak"
+    },
+    {
+     "m": 80,
+     "stan": "1:1",
+     "d": false,
+     "t": "Pepê"
+    },
+    {
+     "m": 85,
+     "stan": "",
+     "d": false,
+     "t": "Wchodzi Borja Sainz, schodzi Pepê"
+    },
+    {
+     "m": 89,
+     "stan": "1:2",
+     "d": false,
+     "t": "Borja Sainz"
+    }
+   ]
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Suma xG: Liverpool 2,14, Porto 1,45. Strzały: 21 do 14."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Przy tych strzałach Liverpool wygrywa w 55% symulacji. Remis pada w 23%, Porto wygrywa w 22%."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak narastały sytuacje"
+  },
+  {
    "rodzaj": "wykres",
    "typ": "os_xg",
-   "tytul": "Jak narastały sytuacje",
+   "tytul": "Suma xG minuta po minucie",
    "opis": "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.",
    "dane": {
     "dom": "Liverpool",
@@ -208,25 +262,392 @@
    }
   },
   {
-   "rodzaj": "tekst",
-   "etykieta": "fakt",
-   "tekst": "Suma xG: Liverpool 2,14, Porto 1,45. W strzałach 21 do 14. Wynik: 1:2."
+   "rodzaj": "naglowek",
+   "tekst": "Skąd taki finisz"
+  },
+  {
+   "rodzaj": "przyczyny",
+   "pozycje": [
+    {
+     "tytul": "Gol z ławki rozstrzyga mecz",
+     "fakt": "Borja Sainz wszedł w 85. minucie za Pepê i trafił w 89. minucie. Liverpool zrobił 5 zmian, ale bez gola.",
+     "sila": 1.62
+    },
+    {
+     "tytul": "Liverpool traci gole ze strzałów do obrony",
+     "fakt": "Celne strzały Porto były warte 1,09 gola, a padły 2. W bramce stał Alisson.",
+     "sila": 1.14
+    },
+    {
+     "tytul": "Przewaga na połowie rywala bez zysku (Liverpool)",
+     "fakt": "Kontakty w polu karnym rywala: Liverpool 43, Porto 20. Wejścia w ostatnią tercję: 62 do 38. To większa różnica niż w 81% ocenionych meczów.",
+     "sila": 1.1
+    },
+    {
+     "tytul": "Porto rozrywa ustawioną obronę podaniami",
+     "fakt": "Porto: 89. minuta, gol Borjy Sainza po 4 podaniach.",
+     "sila": 0.69
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Czego nie wiemy na pewno"
   },
   {
    "rodzaj": "tekst",
-   "etykieta": "fakt",
-   "tekst": "Z dokładnie takimi strzałami Liverpool wygrywa w 55% symulacji, 23% to remisy, a 22% wygrywa Porto."
-  },
+   "etykieta": "hipoteza",
+   "tekst": "O końcówce mogło zdecydować zmęczenie, ryzyko przegrywającego lub jedna zmiana. Dane wskazują moment, nie powód."
+  }
+ ],
+ "trener": {
+  "wnioski": [
+   {
+    "kat": "zmiany",
+    "zyskal": "Porto",
+    "stracil": "Liverpool",
+    "sila": 1.62,
+    "tytul": "Gol z ławki rozstrzyga mecz",
+    "fakt": "Borja Sainz (od 85. minuty, zmienił: Pepê) trafia w 89. minucie. Zmiany po stronie Liverpool: 5, bez gola.",
+    "zysk": "Zaplanuj zmianę pod zmęczonego obrońcę. Wpuść świeżego, szybkiego gracza na stronę z kartką albo po dużym wysiłku rywala.",
+    "strata": "Reaguj na zmianę rywala od razu, choćby korektą asekuracji. Dziesięć minut zwłoki to często o jedną sytuację za dużo.",
+    "trening": "Graj 8 na 8 przez ostatnie 12 minut. Po 6. minucie wpuść dwóch świeżych graczy, a broniącym daj 30 sekund na ustawienie.",
+    "cwiczenie": "koncowka",
+    "miernik": "Bilans strzałów w 15 minut po pierwszej zmianie. Cel: co najmniej zero."
+   },
+   {
+    "kat": "bramkarz",
+    "zyskal": "Porto",
+    "stracil": "Liverpool",
+    "sila": 1.14,
+    "tytul": "Liverpool traci gole ze strzałów do obrony",
+    "fakt": "Strzały celne drużyny Porto były warte 1,09 gola, a wpadło 2. W bramce stał Alisson.",
+    "zysk": "Uderzaj z każdej czystej pozycji w polu karnym. Od razu atakuj odbitą piłkę.",
+    "strata": "Sprawdź na wideo ustawienie bramkarza i czy obrońcy go nie zasłaniali. Same dane tego nie pokażą.",
+    "trening": "Przeznacz 15 minut na pracę bramkarza z dwoma obrońcami: strzał zza zasłony, odbicie do boku i asekuracja dobitki.",
+    "cwiczenie": "obrona_pola",
+    "miernik": "Gole stracone minus wartość strzałów celnych. Cel: nie więcej niż +1 na pięć meczów."
+   },
+   {
+    "kat": "teren",
+    "zyskal": "Porto",
+    "stracil": "Liverpool",
+    "sila": 1.1,
+    "tytul": "Przewaga na połowie rywala bez zysku (Liverpool)",
+    "fakt": "Kontakty z piłką w polu karnym rywala: Liverpool 43, Porto 20. Wejścia w ostatnią tercję: 62 do 38. To większa różnica niż w 81% ocenionych meczów.",
+    "zysk": "Graj nisko, gdy chcesz oddać piłkę bez oddawania przestrzeni. Trzymaj odległość między liniami do 12 metrów.",
+    "strata": "Nie dośrodkowuj z miejsca w zagęszczone pole karne. Szukaj wejścia za linię i podania wstecznego.",
+    "trening": "Graj 8 na 8 w okrojonym polu, 5 serii po 4 minuty. Gol po podaniu wstecznym licz podwójnie.",
+    "cwiczenie": "wycofanie",
+    "miernik": "xG na jeden kontakt w polu karnym. Cel: ponad 0,05."
+   }
+  ],
+  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
+  "etykiety": null,
+  "cwiczenie": "koncowka"
+ },
+ "inzynier": {
+  "cechy": [
+   {
+    "n": "Rzadkość wyniku",
+    "w": "45%",
+    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
+   },
+   {
+    "n": "Precyzja strzałów",
+    "w": "Liverpool −0,33, Porto −0,35",
+    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
+   },
+   {
+    "n": "Wpływ bramkarza rywala",
+    "w": "Liverpool −0,80, Porto +0,91",
+    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
+   },
+   {
+    "n": "Punkty po 70. minucie",
+    "w": "Liverpool −3, Porto +3",
+    "po": "Mierzy, kto zyskał w końcówce."
+   }
+  ],
+  "pytanie": "Kto w ostatnich kolejkach zyskał najwięcej po 70. minucie?",
+  "sql": "SELECT t.name AS druzyna, r.name AS rywal, f.value AS punkty_po_70_minucie, ROUND(x.value, 2) AS xg_w_meczu, p.value AS punkty\nFROM features f\nJOIN matches m USING (match_id)\nJOIN teams t ON t.team_id = f.team_id\nJOIN teams r ON r.team_id = CASE WHEN m.home_id = f.team_id THEN m.away_id ELSE m.home_id END\nJOIN features x ON x.match_id = f.match_id AND x.team_id = f.team_id AND x.feature = 'xg'\nJOIN features p ON p.match_id = f.match_id AND p.team_id = f.team_id AND p.feature = 'pkt'\nWHERE f.feature = 'pkt_po_70' AND f.match_id IN (601052, 601068, 601104, 601095, 210213, 209702, 209698, 601118, 210211, 601053, 209697, 601161, 210210, 601057, 215689, 209700, 601066, 215686, 601075, 601082, 209701, 215685, 215687, 215684, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 210212, 215681, 209695, 209696, 209704, 210214, 210216, 601043, 601164, 209699, 601137, 215683, 601023, 215688, 215682, 210215, 209703)\nORDER BY f.value DESC, x.value\nLIMIT 8;",
+  "kolumny": [
+   "druzyna",
+   "rywal",
+   "punkty_po_70_minucie",
+   "xg_w_meczu",
+   "punkty"
+  ],
+  "wiersze": [
+   [
+    "Porto",
+    "Liverpool",
+    "3,00",
+    "1,45",
+    "3,00"
+   ],
+   [
+    "Getafe",
+    "Levante",
+    "2,00",
+    "1,45",
+    "3,00"
+   ],
+   [
+    "Borussia Dortmund",
+    "Inter",
+    "2,00",
+    "1,85",
+    "3,00"
+   ],
+   [
+    "Napoli",
+    "Club Brugge",
+    "2,00",
+    "2,00",
+    "3,00"
+   ],
+   [
+    "Sassuolo",
+    "Parma",
+    "2,00",
+    "3,28",
+    "3,00"
+   ],
+   [
+    "Villarreal",
+    "Sabah",
+    "2,00",
+    "4,93",
+    "3,00"
+   ],
+   [
+    "PSV",
+    "Atlético Madryt",
+    "1,00",
+    "0,77",
+    "1,00"
+   ],
+   [
+    "PSG",
+    "Aston Villa",
+    "1,00",
+    "1,84",
+    "1,00"
+   ]
+  ],
+  "odczyt": "Plus oznacza punkty zdobyte dopiero w końcówce. Ten sam mecz widziany od strony rywala to taki sam minus.",
+  "pulapki": [
+   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."
+  ]
+ },
+ "zrodla": [
   {
-   "rodzaj": "tekst",
-   "etykieta": "fakt",
-   "tekst": "Przed meczem taki wynik miał 22% szans, patrząc na siłę obu drużyn w tym sezonie."
+   "nazwa": "Bzzoiro Sports Data (BSD)",
+   "url": "https://sports.bzzoiro.com/"
+  }
+ ],
+ "mecz": {
+  "dom": "Liverpool",
+  "gosc": "Porto",
+  "gole": [
+   1,
+   2
+  ],
+  "xg": [
+   2.14,
+   1.45
+  ],
+  "os_xg": {
+   "dom": "Liverpool",
+   "gosc": "Porto",
+   "linia_dom": [
+    [
+     0,
+     0
+    ],
+    [
+     9.0,
+     0.081
+    ],
+    [
+     10.0,
+     0.141
+    ],
+    [
+     13.0,
+     0.201
+    ],
+    [
+     15.0,
+     0.257
+    ],
+    [
+     16.0,
+     0.391
+    ],
+    [
+     28.0,
+     0.407
+    ],
+    [
+     30.0,
+     0.437
+    ],
+    [
+     31.0,
+     0.554
+    ],
+    [
+     32.0,
+     0.628
+    ],
+    [
+     37.0,
+     1.399
+    ],
+    [
+     40.0,
+     1.462
+    ],
+    [
+     53.0,
+     1.49
+    ],
+    [
+     53.0,
+     1.502
+    ],
+    [
+     53.0,
+     1.524
+    ],
+    [
+     54.0,
+     1.556
+    ],
+    [
+     60.0,
+     1.603
+    ],
+    [
+     66.0,
+     1.681
+    ],
+    [
+     66.0,
+     1.805
+    ],
+    [
+     67.0,
+     2.008
+    ],
+    [
+     75.0,
+     2.088
+    ],
+    [
+     80.0,
+     2.138
+    ],
+    [
+     90,
+     2.138
+    ]
+   ],
+   "linia_gosc": [
+    [
+     0,
+     0
+    ],
+    [
+     23.0,
+     0.035
+    ],
+    [
+     34.0,
+     0.104
+    ],
+    [
+     35.0,
+     0.211
+    ],
+    [
+     42.0,
+     0.484
+    ],
+    [
+     48.0,
+     0.497
+    ],
+    [
+     51.0,
+     0.617
+    ],
+    [
+     58.0,
+     0.665
+    ],
+    [
+     72.0,
+     0.686
+    ],
+    [
+     80.0,
+     0.799
+    ],
+    [
+     82.0,
+     0.945
+    ],
+    [
+     89.0,
+     1.213
+    ],
+    [
+     89.0,
+     1.349
+    ],
+    [
+     90.3,
+     1.411
+    ],
+    [
+     90.3,
+     1.448
+    ]
+   ],
+   "gole": [
+    {
+     "m": 60,
+     "d": true,
+     "kto": "Florian Wirtz",
+     "stan": "1:0",
+     "sam": false
+    },
+    {
+     "m": 80,
+     "d": false,
+     "kto": "Pepê",
+     "stan": "1:1",
+     "sam": false
+    },
+    {
+     "m": 89,
+     "d": false,
+     "kto": "Borja Sainz",
+     "stan": "1:2",
+     "sam": false
+    }
+   ],
+   "czerwone": []
   },
-  {
-   "rodzaj": "tekst",
-   "etykieta": "fakt",
-   "tekst": "Po 70 minutach było 1:0. Od tego momentu Liverpool traci 3 punkty."
-  },
+  "liga": "Liga Mistrzów",
+  "runda": "6. kolejka fazy ligowej",
+  "score": 36.0
+ },
+ "watek": "koncowka",
+ "dodatki": [
   {
    "rodzaj": "naglowek",
    "tekst": "Skąd padały strzały"
@@ -596,7 +1017,175 @@
   {
    "rodzaj": "tekst",
    "etykieta": "fakt",
-   "tekst": "Średnia jakość strzału bez karnych: 0,10 xG u Liverpoolu i 0,10 xG u Porto. Z pola karnego padło 71% uderzeń Liverpoolu i 71% Porto."
+   "tekst": "Średnia jakość strzału bez karnych: Liverpool 0,10 xG, Porto 0,10 xG. Z pola karnego: Liverpool 71% strzałów, Porto 71%."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Z czego wzięły się gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "slupki",
+   "tytul": "Sytuacje, precyzja i bramkarz",
+   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
+   "dane": {
+    "serie": [
+     "Liverpool",
+     "Porto"
+    ],
+    "miejsca": 2,
+    "grupy": [
+     {
+      "n": "Sytuacje (xG)",
+      "w": [
+       2.14,
+       1.45
+      ]
+     },
+     {
+      "n": "Precyzja",
+      "w": [
+       -0.33,
+       -0.35
+      ]
+     },
+     {
+      "n": "Bramkarz rywala",
+      "w": [
+       -0.8,
+       0.91
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak padły gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "akcje",
+   "tytul": "Akcje bramkowe krok po kroku",
+   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
+   "dane": {
+    "dom": "Liverpool",
+    "gosc": "Porto",
+    "akcje": [
+     {
+      "d": true,
+      "t": "60. minuta, Florian Wirtz po kontrataku",
+      "stan": "1:0",
+      "kroki": [
+       {
+        "e": "ball-touch",
+        "x": 12.3,
+        "y": 72.9,
+        "kto": "K. Tsimikas",
+        "as": false
+       },
+       {
+        "e": "pass",
+        "x": 23.8,
+        "y": 67.7,
+        "kto": "A. Mac Allister",
+        "as": false,
+        "x2": 36,
+        "y2": 77.7
+       },
+       {
+        "e": "ball-movement",
+        "x": 36,
+        "y": 77.7,
+        "kto": "B. Barcola",
+        "as": false,
+        "x2": 77,
+        "y2": 76.7
+       },
+       {
+        "e": "pass",
+        "x": 59.3,
+        "y": 61.7,
+        "kto": "B. Barcola",
+        "as": true,
+        "x2": 77,
+        "y2": 76.7
+       },
+       {
+        "e": "ball-movement",
+        "x": 77,
+        "y": 76.7,
+        "kto": "F. Wirtz",
+        "as": false
+       },
+       {
+        "e": "goal",
+        "x": 95.8,
+        "y": 67.1,
+        "kto": "F. Wirtz",
+        "as": false
+       }
+      ]
+     },
+     {
+      "d": false,
+      "t": "89. minuta, Borja Sainz po 4 podaniach",
+      "stan": "1:2",
+      "kroki": [
+       {
+        "e": "pass",
+        "x": 42.6,
+        "y": 13.5,
+        "kto": "J. Bednarek",
+        "as": false,
+        "x2": 55,
+        "y2": 12.6
+       },
+       {
+        "e": "pass",
+        "x": 64.7,
+        "y": 8.5,
+        "kto": "A. Costa",
+        "as": false,
+        "x2": 69.3,
+        "y2": 1.5
+       },
+       {
+        "e": "pass",
+        "x": 70.6,
+        "y": 1.5,
+        "kto": "V. Froholdt",
+        "as": false,
+        "x2": 87.5,
+        "y2": 7.8
+       },
+       {
+        "e": "pass",
+        "x": 89.7,
+        "y": 15.3,
+        "kto": "A. Costa",
+        "as": false,
+        "x2": 88.6,
+        "y2": 38.8
+       },
+       {
+        "e": "save",
+        "x": 90.1,
+        "y": 37.8,
+        "kto": "B. Sainz",
+        "as": false
+       },
+       {
+        "e": "goal",
+        "x": 95.1,
+        "y": 42.7,
+        "kto": "B. Sainz",
+        "as": false
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "rodzaj": "naglowek",
@@ -1048,210 +1637,49 @@
   },
   {
    "rodzaj": "naglowek",
-   "tekst": "Dlaczego tak się skończyło"
+   "tekst": "Obie drużyny obok siebie"
   },
   {
-   "rodzaj": "przyczyny",
-   "pozycje": [
+   "rodzaj": "porownanie",
+   "dom": "Liverpool",
+   "gosc": "Porto",
+   "wiersze": [
     {
-     "tytul": "Gol z ławki rozstrzyga mecz",
-     "fakt": "Borja Sainz wszedł w 85. minucie za Pepê i trafił w 89. minucie. Po stronie Liverpoolu 5 zmian, bez gola.",
-     "sila": 1.62
+     "n": "Strzały",
+     "a": 21,
+     "b": 14,
+     "m": 0
     },
     {
-     "tytul": "Liverpool traci gole ze strzałów do obrony",
-     "fakt": "Celne strzały Porto były warte 1,09 gola, a padły 2. W bramce stał Alisson.",
-     "sila": 1.14
+     "n": "Strzały z pola karnego",
+     "a": 15,
+     "b": 10,
+     "m": 0
     },
     {
-     "tytul": "Przewaga na połowie rywala bez zysku (Liverpool)",
-     "fakt": "Kontakty w polu karnym rywala: 43 dla Liverpoolu i 20 dla Porto. Wejścia w ostatnią tercję: 62 do 38. To większa różnica niż w 80% ocenionych meczów.",
-     "sila": 1.1
+     "n": "Wielkie okazje",
+     "a": 3,
+     "b": 3,
+     "m": 0
     },
     {
-     "tytul": "Porto rozrywa ustawioną obronę podaniami",
-     "fakt": "Porto, 89. minuta: Borja Sainz po 4 podaniach.",
-     "sila": 0.69
+     "n": "Kontakty w polu karnym",
+     "a": 43,
+     "b": 20,
+     "m": 0
+    },
+    {
+     "n": "Posiadanie piłki, %",
+     "a": 59,
+     "b": 41,
+     "m": 0
     }
    ]
   },
   {
-   "rodzaj": "wykres",
-   "typ": "slupki",
-   "tytul": "Z czego wzięły się gole",
-   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
-   "dane": {
-    "serie": [
-     "Liverpool",
-     "Porto"
-    ],
-    "miejsca": 2,
-    "grupy": [
-     {
-      "n": "Sytuacje (xG)",
-      "w": [
-       2.14,
-       1.45
-      ]
-     },
-     {
-      "n": "Precyzja",
-      "w": [
-       -0.33,
-       -0.35
-      ]
-     },
-     {
-      "n": "Bramkarz rywala",
-      "w": [
-       -0.8,
-       0.91
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "rodzaj": "naglowek",
-   "tekst": "Jak padły gole"
-  },
-  {
-   "rodzaj": "wykres",
-   "typ": "akcje",
-   "tytul": "Akcje bramkowe krok po kroku",
-   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
-   "dane": {
-    "dom": "Liverpool",
-    "gosc": "Porto",
-    "akcje": [
-     {
-      "d": true,
-      "t": "60. minuta, Florian Wirtz po kontrataku",
-      "stan": "1:0",
-      "kroki": [
-       {
-        "e": "ball-touch",
-        "x": 12.3,
-        "y": 72.9,
-        "kto": "K. Tsimikas",
-        "as": false
-       },
-       {
-        "e": "pass",
-        "x": 23.8,
-        "y": 67.7,
-        "kto": "A. Mac Allister",
-        "as": false,
-        "x2": 36,
-        "y2": 77.7
-       },
-       {
-        "e": "ball-movement",
-        "x": 36,
-        "y": 77.7,
-        "kto": "B. Barcola",
-        "as": false,
-        "x2": 77,
-        "y2": 76.7
-       },
-       {
-        "e": "pass",
-        "x": 59.3,
-        "y": 61.7,
-        "kto": "B. Barcola",
-        "as": true,
-        "x2": 77,
-        "y2": 76.7
-       },
-       {
-        "e": "ball-movement",
-        "x": 77,
-        "y": 76.7,
-        "kto": "F. Wirtz",
-        "as": false
-       },
-       {
-        "e": "goal",
-        "x": 95.8,
-        "y": 67.1,
-        "kto": "F. Wirtz",
-        "as": false
-       }
-      ]
-     },
-     {
-      "d": false,
-      "t": "89. minuta, Borja Sainz po 4 podaniach",
-      "stan": "1:2",
-      "kroki": [
-       {
-        "e": "pass",
-        "x": 42.6,
-        "y": 13.5,
-        "kto": "J. Bednarek",
-        "as": false,
-        "x2": 55,
-        "y2": 12.6
-       },
-       {
-        "e": "pass",
-        "x": 64.7,
-        "y": 8.5,
-        "kto": "A. Costa",
-        "as": false,
-        "x2": 69.3,
-        "y2": 1.5
-       },
-       {
-        "e": "pass",
-        "x": 70.6,
-        "y": 1.5,
-        "kto": "V. Froholdt",
-        "as": false,
-        "x2": 87.5,
-        "y2": 7.8
-       },
-       {
-        "e": "pass",
-        "x": 89.7,
-        "y": 15.3,
-        "kto": "A. Costa",
-        "as": false,
-        "x2": 88.6,
-        "y2": 38.8
-       },
-       {
-        "e": "save",
-        "x": 90.1,
-        "y": 37.8,
-        "kto": "B. Sainz",
-        "as": false
-       },
-       {
-        "e": "goal",
-        "x": 95.1,
-        "y": 42.7,
-        "kto": "B. Sainz",
-        "as": false
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "rodzaj": "naglowek",
-   "tekst": "Czego nie wiemy na pewno"
-  },
-  {
-   "rodzaj": "tekst",
-   "etykieta": "hipoteza",
-   "tekst": "Przewaga Liverpoolu mogła przegrać ze zwykłym pechem. Jeden mecz nie daje odpowiedzi, więc warto sprawdzić te same liczby za pięć kolejek."
-  },
-  {
    "rodzaj": "tekst",
    "etykieta": "kontekst",
-   "tekst": "Braki kadrowe według źródła danych. Liverpool: Cody Gakpo, Conor Bradley, Giovanni Leoni, Hugo Ekitiké, Ryan Gravenberch. Porto: Gabriel Mec, João Costa, Santiago Giménez."
+   "tekst": "Nieobecni według źródła danych. Liverpool: Cody Gakpo, Conor Bradley, Giovanni Leoni, Hugo Ekitiké, Ryan Gravenberch. Porto: Gabriel Mec, João Costa, Santiago Giménez."
   },
   {
    "rodzaj": "naglowek",
@@ -1294,152 +1722,5 @@
    }
   }
  ],
- "trener": {
-  "wnioski": [
-   {
-    "kat": "zmiany",
-    "zyskal": "Porto",
-    "stracil": "Liverpool",
-    "sila": 1.62,
-    "tytul": "Gol z ławki rozstrzyga mecz",
-    "fakt": "Borja Sainz (od 85. minuty, zmienił: Pepê) trafia w 89. minucie. Zmiany po stronie Liverpool: 5, bez gola.",
-    "zysk": "Zaplanuj zmianę pod zmęczonego obrońcę. Wpuść szybkiego, świeżego zawodnika na stronę, gdzie rywal ma kartkę albo już dużo nabiegał.",
-    "strata": "Reaguj na zmianę rywala od razu, choćby przesunięciem asekuracji. Dziesięć minut zwłoki to najczęściej jedna sytuacja za dużo.",
-    "trening": "Zagraj 8 na 8 przez ostatnie 12 minut. Po 6. minucie wpuść dwóch świeżych zawodników i daj broniącym 30 sekund na nowe ustawienie.",
-    "cwiczenie": "koncowka",
-    "miernik": "Bilans strzałów w 15 minut po pierwszej zmianie. Cel: co najmniej zero."
-   },
-   {
-    "kat": "bramkarz",
-    "zyskal": "Porto",
-    "stracil": "Liverpool",
-    "sila": 1.14,
-    "tytul": "Liverpool traci gole ze strzałów do obrony",
-    "fakt": "Strzały celne drużyny Porto były warte 1,09 gola, a wpadło 2. W bramce stał Alisson.",
-    "zysk": "Uderzaj z każdej czystej pozycji w polu karnym i od razu ruszaj do odbitej piłki.",
-    "strata": "Sprawdź na wideo ustawienie bramkarza i zobacz, czy obrońcy go nie zasłaniali. Same dane tego nie pokażą.",
-    "trening": "Poświęć 15 minut na pracę bramkarza z dwoma obrońcami: strzał zza zasłony, odbicie do boku i asekuracja dobitki.",
-    "cwiczenie": "obrona_pola",
-    "miernik": "Gole stracone minus wartość strzałów celnych. Cel: nie więcej niż +1 na pięć meczów."
-   },
-   {
-    "kat": "teren",
-    "zyskal": "Porto",
-    "stracil": "Liverpool",
-    "sila": 1.1,
-    "tytul": "Przewaga na połowie rywala bez zysku (Liverpool)",
-    "fakt": "Kontakty z piłką w polu karnym rywala: Liverpool 43, Porto 20. Wejścia w ostatnią tercję: 62 do 38. To większa różnica niż w 80% ocenionych meczów.",
-    "zysk": "Ustawiaj niski blok tak, by rywal miał piłkę, ale bez przestrzeni. Pilnuj odległości między liniami do 12 metrów.",
-    "strata": "Przy zagęszczonym polu karnym nie wrzucaj z miejsca, bo to strata. Szukaj wejścia za linię i podania wstecznego.",
-    "trening": "Zagraj 8 na 8 w okrojonym polu, 5 serii po 4 minuty. Gola po podaniu wstecznym licz podwójnie.",
-    "cwiczenie": "wycofanie",
-    "miernik": "xG na jeden kontakt w polu karnym. Cel: ponad 0,05."
-   }
-  ],
-  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
-  "etykiety": null,
-  "cwiczenie": "koncowka"
- },
- "inzynier": {
-  "cechy": [
-   {
-    "n": "Rzadkość wyniku",
-    "w": "45%",
-    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
-   },
-   {
-    "n": "Precyzja strzałów",
-    "w": "Liverpool −0,33, Porto −0,35",
-    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
-   },
-   {
-    "n": "Wpływ bramkarza rywala",
-    "w": "Liverpool −0,80, Porto +0,91",
-    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
-   },
-   {
-    "n": "Punkty po 70. minucie",
-    "w": "Liverpool −3, Porto +3",
-    "po": "Mierzy, kto zyskał w końcówce."
-   }
-  ],
-  "pytanie": "Czy dziwne wyniki biorą się z sytuacji, precyzji czy bramkarzy?",
-  "sql": "SELECT h.name || ' ' || home_goals || ':' || away_goals || ' ' || a.name AS mecz,\n       ROUND(an.score, 0) AS ocena,\n       ROUND(home_xg - away_xg, 2) AS roznica_xg,\n       ROUND(fh.value - fa.value, 2) AS roznica_precyzji,\n       ROUND(gh.value - ga.value, 2) AS roznica_bramkarzy\nFROM anomalies an\nJOIN matches m USING (match_id)\nJOIN teams h ON h.team_id = m.home_id\nJOIN teams a ON a.team_id = m.away_id\nJOIN features fh ON fh.match_id = m.match_id AND fh.team_id = m.home_id AND fh.feature = 'precyzja'\nJOIN features fa ON fa.match_id = m.match_id AND fa.team_id = m.away_id AND fa.feature = 'precyzja'\nJOIN features gh ON gh.match_id = m.match_id AND gh.team_id = m.home_id AND gh.feature = 'bramkarz_rywala'\nJOIN features ga ON ga.match_id = m.match_id AND ga.team_id = m.away_id AND ga.feature = 'bramkarz_rywala'\nWHERE an.match_id IN (601052, 601068, 601104, 601095, 210213, 209698, 601118, 210211, 601053, 601161, 210210, 601057, 215689, 209700, 601066, 215686, 601075, 601082, 209701, 215685, 215687, 215684, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 209696, 210212, 215681, 209695, 209704, 210214, 210216, 601043, 601164, 209699, 601137, 215683, 601023, 215688, 215682, 210215, 209703)\nORDER BY an.score DESC\nLIMIT 6;",
-  "kolumny": [
-   "mecz",
-   "ocena",
-   "roznica_xg",
-   "roznica_precyzji",
-   "roznica_bramkarzy"
-  ],
-  "wiersze": [
-   [
-    "Liverpool 1:2 Porto",
-    "36,00",
-    "0,69",
-    "0,02",
-    "−1,71"
-   ],
-   [
-    "Bayern 3:5 Slavia Praga",
-    "34,00",
-    "0,72",
-    "−0,77",
-    "−1,95"
-   ],
-   [
-    "AEK Ateny 3:3 Galatasaray",
-    "30,00",
-    "1,34",
-    "−0,79",
-    "−0,55"
-   ],
-   [
-    "PSV 1:1 Atlético Madryt",
-    "29,00",
-    "−1,06",
-    "0,53",
-    "0,53"
-   ],
-   [
-    "Lecce 1:5 Inter",
-    "28,00",
-    "−0,17",
-    "−1,79",
-    "−2,04"
-   ],
-   [
-    "Everton 0:2 Sunderland",
-    "26,00",
-    "0,54",
-    "−1,67",
-    "−0,88"
-   ]
-  ],
-  "odczyt": "W 18 z 46 ocenionych meczów drużyna z wyższym xG nie wygrała. Plus w kolumnie oznacza korzyść gospodarza: gdy różnica xG idzie w jedną stronę, a precyzja i bramkarze w drugą, wynik rozmija się z grą.",
-  "pulapki": [
-   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."
-  ]
- },
- "zrodla": [
-  {
-   "nazwa": "Bzzoiro Sports Data (BSD)",
-   "url": "https://sports.bzzoiro.com/"
-  }
- ],
- "mecz": {
-  "dom": "Liverpool",
-  "gosc": "Porto",
-  "gole": [
-   1,
-   2
-  ],
-  "xg": [
-   2.14,
-   1.45
-  ],
-  "liga": "Liga Mistrzów",
-  "score": 36.0
- },
  "wersja": 2
 }
