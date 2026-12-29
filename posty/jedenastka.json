@@ -2,9 +2,9 @@
  "tygodnie": [
   {
    "id": "2026-12-27",
-   "od": "2026-12-21",
+   "od": "2026-12-26",
    "do": "2026-12-27",
-   "mecze": 11,
+   "mecze": 10,
    "formacja": "4-4-2",
    "srednia": 8.24,
    "linie": [
@@ -216,25 +216,6 @@
    ],
    "lawka": [
     {
-     "n": "Robert Navarro",
-     "nr": 23,
-     "klub": "Athletic Bilbao",
-     "ocena": 8.15,
-     "poz": "M",
-     "rola": "PS",
-     "nazwa_roli": "prawy skrzydłowy",
-     "mecz": "Athletic Bilbao – Betis 2:1",
-     "liga": "La Liga",
-     "min": 80,
-     "za": [
-      "1 gol",
-      "5 udanych dryblingów",
-      "10 wygranych pojedynków"
-     ],
-     "y": 34.8,
-     "id": 2132
-    },
-    {
      "n": "Nilson Angulo",
      "nr": 10,
      "klub": "Sunderland",
@@ -307,6 +288,25 @@
      ],
      "y": 53.0,
      "id": 809
+    },
+    {
+     "n": "Jérémy Doku",
+     "nr": 11,
+     "klub": "Man City",
+     "ocena": 7.9,
+     "poz": "M",
+     "rola": "LS",
+     "nazwa_roli": "lewy skrzydłowy",
+     "mecz": "Newcastle – Man City 1:2",
+     "liga": "Premier League",
+     "min": 81,
+     "za": [
+      "1 gol",
+      "4 udane dryblingi",
+      "8 odzyskanych piłek"
+     ],
+     "y": 78.7,
+     "id": 853
     }
    ],
    "gwiazda": {

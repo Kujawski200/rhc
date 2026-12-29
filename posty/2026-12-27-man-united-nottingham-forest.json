@@ -1,0 +1,1271 @@
+{
+ "redakcja": "program",
+ "id": "2026-12-27-man-united-nottingham-forest",
+ "typ": "anomalia",
+ "data": "2026-12-29",
+ "tytul": "Man United – Nottingham Forest 2:0: przegrał zespół, który miał lepsze sytuacje",
+ "lead": "Premier League, 27 grudnia 2026. Anomaly Score 28 na 100, 6. miejsce wśród 48 ocenionych meczów.",
+ "tagi": [
+  "Premier League",
+  "bramkarz",
+  "stałe fragmenty",
+  "punkt zwrotny"
+ ],
+ "druzyny": [
+  "Man United",
+  "Nottingham Forest"
+ ],
+ "klucz": "mecz:209702",
+ "bloki": [
+  {
+   "rodzaj": "wykres",
+   "typ": "os_xg",
+   "tytul": "Jak narastały sytuacje",
+   "opis": "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.",
+   "dane": {
+    "dom": "Man United",
+    "gosc": "Nottingham Forest",
+    "linia_dom": [
+     [
+      0,
+      0
+     ],
+     [
+      12.0,
+      0.047
+     ],
+     [
+      12.0,
+      0.092
+     ],
+     [
+      14.0,
+      0.107
+     ],
+     [
+      14.0,
+      0.116
+     ],
+     [
+      16.0,
+      0.181
+     ],
+     [
+      21.0,
+      0.214
+     ],
+     [
+      29.0,
+      0.24
+     ],
+     [
+      47.0,
+      0.289
+     ],
+     [
+      47.0,
+      0.327
+     ],
+     [
+      47.0,
+      0.364
+     ],
+     [
+      50.0,
+      0.423
+     ],
+     [
+      51.0,
+      0.44
+     ],
+     [
+      76.0,
+      0.466
+     ],
+     [
+      78.0,
+      0.49
+     ],
+     [
+      90.2,
+      0.53
+     ],
+     [
+      90.2,
+      0.581
+     ]
+    ],
+    "linia_gosc": [
+     [
+      0,
+      0
+     ],
+     [
+      4.0,
+      0.018
+     ],
+     [
+      38.0,
+      0.067
+     ],
+     [
+      56.0,
+      0.345
+     ],
+     [
+      61.0,
+      0.383
+     ],
+     [
+      63.0,
+      0.604
+     ],
+     [
+      63.0,
+      0.699
+     ],
+     [
+      64.0,
+      0.726
+     ],
+     [
+      68.0,
+      0.758
+     ],
+     [
+      70.0,
+      0.796
+     ],
+     [
+      72.0,
+      0.9
+     ],
+     [
+      82.0,
+      0.92
+     ],
+     [
+      82.0,
+      0.991
+     ],
+     [
+      90.4,
+      1.035
+     ]
+    ],
+    "gole": [
+     {
+      "m": 47,
+      "d": true,
+      "kto": "Youri Tielemans",
+      "stan": "1:0",
+      "sam": false
+     },
+     {
+      "m": 51,
+      "d": true,
+      "kto": "Marcus Rashford",
+      "stan": "2:0",
+      "sam": false
+     }
+    ],
+    "czerwone": []
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Suma xG: Man United 0,58, Nottingham Forest 1,04. Strzały: 16 do 13. Wynik meczu: 2:0."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Przy dokładnie takich strzałach Man United wygrywa w 19% symulacji, remis pada w 33%, a Nottingham Forest wygrywa w 47%. Wynik równie odległy od oczekiwań trafia się mniej więcej raz na 11 takich meczów."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Skąd padały strzały"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "mapa_strzalow",
+   "tytul": "Mapa strzałów",
+   "opis": "Wielkość pola to xG, czyli szansa na gola. Wypełnione pole oznacza gola.",
+   "dane": {
+    "dom": "Man United",
+    "gosc": "Nottingham Forest",
+    "strzaly": [
+     {
+      "d": false,
+      "x": 72.2,
+      "y": 57.4,
+      "xg": 0.018,
+      "g": false,
+      "m": 4,
+      "kto": "Dan Ndoye",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 80.9,
+      "y": 38.1,
+      "xg": 0.047,
+      "g": false,
+      "m": 12,
+      "kto": "Mason Mount",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 92.2,
+      "y": 56.4,
+      "xg": 0.045,
+      "g": false,
+      "m": 12,
+      "kto": "Harry Maguire",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 72.5,
+      "y": 65.6,
+      "xg": 0.015,
+      "g": false,
+      "m": 14,
+      "kto": "Youri Tielemans",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 71.6,
+      "y": 35.6,
+      "xg": 0.009,
+      "g": false,
+      "m": 14,
+      "kto": "Noussair Mazraoui",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 92.1,
+      "y": 54.9,
+      "xg": 0.065,
+      "g": false,
+      "m": 16,
+      "kto": "Harry Maguire",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 87.8,
+      "y": 75.4,
+      "xg": 0.033,
+      "g": false,
+      "m": 21,
+      "kto": "Marcus Rashford",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 72.9,
+      "y": 33.7,
+      "xg": 0.026,
+      "g": false,
+      "m": 29,
+      "kto": "Noussair Mazraoui",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 90.1,
+      "y": 56.9,
+      "xg": 0.048,
+      "g": false,
+      "m": 38,
+      "kto": "Liam Delap",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 97.4,
+      "y": 65.8,
+      "xg": 0.049,
+      "g": true,
+      "m": 47,
+      "kto": "Youri Tielemans",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 83.9,
+      "y": 47.2,
+      "xg": 0.038,
+      "g": false,
+      "m": 47,
+      "kto": "Mason Mount",
+      "s": "rzut rożny"
+     },
+     {
+      "d": true,
+      "x": 78.2,
+      "y": 54.6,
+      "xg": 0.037,
+      "g": false,
+      "m": 47,
+      "kto": "Bruno Fernandes",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 93.4,
+      "y": 65.8,
+      "xg": 0.059,
+      "g": false,
+      "m": 50,
+      "kto": "Bruno Fernandes",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 80.9,
+      "y": 74.9,
+      "xg": 0.017,
+      "g": true,
+      "m": 51,
+      "kto": "Marcus Rashford",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 93.3,
+      "y": 55.4,
+      "xg": 0.278,
+      "g": false,
+      "m": 56,
+      "kto": "Morgan Gibbs-White",
+      "s": "kontratak"
+     },
+     {
+      "d": false,
+      "x": 88.4,
+      "y": 69.3,
+      "xg": 0.038,
+      "g": false,
+      "m": 61,
+      "kto": "Luca Netz",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 92.6,
+      "y": 51.7,
+      "xg": 0.221,
+      "g": false,
+      "m": 63,
+      "kto": "Morgan Gibbs-White",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 96.5,
+      "y": 58.5,
+      "xg": 0.094,
+      "g": false,
+      "m": 63,
+      "kto": "Liam Delap",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 72.9,
+      "y": 59.6,
+      "xg": 0.027,
+      "g": false,
+      "m": 64,
+      "kto": "Murillo",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 96.3,
+      "y": 64.6,
+      "xg": 0.033,
+      "g": false,
+      "m": 68,
+      "kto": "Murillo",
+      "s": "stały fragment"
+     },
+     {
+      "d": false,
+      "x": 87.2,
+      "y": 69.9,
+      "xg": 0.038,
+      "g": false,
+      "m": 70,
+      "kto": "Morgan Gibbs-White",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 82.1,
+      "y": 50.6,
+      "xg": 0.104,
+      "g": false,
+      "m": 72,
+      "kto": "Morgan Gibbs-White",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 74.9,
+      "y": 58.8,
+      "xg": 0.026,
+      "g": false,
+      "m": 76,
+      "kto": "Diogo Dalot",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 76.7,
+      "y": 63.4,
+      "xg": 0.024,
+      "g": false,
+      "m": 78,
+      "kto": "Diogo Dalot",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 88.2,
+      "y": 41.9,
+      "xg": 0.02,
+      "g": false,
+      "m": 82,
+      "kto": "Morgan Gibbs-White",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 90.7,
+      "y": 39.5,
+      "xg": 0.071,
+      "g": false,
+      "m": 82,
+      "kto": "Liam Delap",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 79.1,
+      "y": 63.9,
+      "xg": 0.04,
+      "g": false,
+      "m": 90,
+      "kto": "Mason Mount",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 86.4,
+      "y": 34.0,
+      "xg": 0.051,
+      "g": false,
+      "m": 90,
+      "kto": "Bruno Fernandes",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 74.7,
+      "y": 45.2,
+      "xg": 0.044,
+      "g": false,
+      "m": 90,
+      "kto": "Ibrahim Sangaré",
+      "s": "gra otwarta"
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Średnia jakość strzału bez karnych: Nottingham Forest 0,08 xG, Man United 0,04 xG. Z pola karnego: Nottingham Forest 69% strzałów, Man United 38%."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Kto miał przewagę i kiedy"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "momentum",
+   "tytul": "Przewaga minuta po minucie",
+   "opis": "Słupki w górę: Man United. W dół: Nottingham Forest. Znaczniki to gole, kartki i zmiany.",
+   "dane": {
+    "dom": "Man United",
+    "gosc": "Nottingham Forest",
+    "wartosci": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      -24
+     ],
+     [
+      5,
+      -19
+     ],
+     [
+      6,
+      -2
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      10,
+      17
+     ],
+     [
+      11,
+      54
+     ],
+     [
+      12,
+      100
+     ],
+     [
+      13,
+      66
+     ],
+     [
+      14,
+      49
+     ],
+     [
+      15,
+      87
+     ],
+     [
+      16,
+      100
+     ],
+     [
+      17,
+      52
+     ],
+     [
+      18,
+      41
+     ],
+     [
+      19,
+      34
+     ],
+     [
+      20,
+      26
+     ],
+     [
+      21,
+      98
+     ],
+     [
+      22,
+      57
+     ],
+     [
+      23,
+      33
+     ],
+     [
+      24,
+      21
+     ],
+     [
+      25,
+      9
+     ],
+     [
+      26,
+      -11
+     ],
+     [
+      27,
+      8
+     ],
+     [
+      28,
+      4
+     ],
+     [
+      29,
+      10
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      31,
+      8
+     ],
+     [
+      32,
+      4
+     ],
+     [
+      33,
+      -9
+     ],
+     [
+      34,
+      27
+     ],
+     [
+      35,
+      24
+     ],
+     [
+      36,
+      47
+     ],
+     [
+      37,
+      28
+     ],
+     [
+      38,
+      -27
+     ],
+     [
+      39,
+      -14
+     ],
+     [
+      40,
+      -11
+     ],
+     [
+      41,
+      12
+     ],
+     [
+      42,
+      8
+     ],
+     [
+      43,
+      34
+     ],
+     [
+      44,
+      53
+     ],
+     [
+      45,
+      31
+     ],
+     [
+      45.5,
+      10
+     ],
+     [
+      46,
+      2
+     ],
+     [
+      47,
+      14
+     ],
+     [
+      48,
+      42
+     ],
+     [
+      49,
+      25
+     ],
+     [
+      50,
+      25
+     ],
+     [
+      51,
+      69
+     ],
+     [
+      52,
+      42
+     ],
+     [
+      53,
+      5
+     ],
+     [
+      54,
+      35
+     ],
+     [
+      55,
+      27
+     ],
+     [
+      56,
+      -17
+     ],
+     [
+      57,
+      -16
+     ],
+     [
+      58,
+      -9
+     ],
+     [
+      59,
+      -9
+     ],
+     [
+      60,
+      -17
+     ],
+     [
+      61,
+      -51
+     ],
+     [
+      62,
+      -37
+     ],
+     [
+      63,
+      -27
+     ],
+     [
+      64,
+      -96
+     ],
+     [
+      65,
+      -100
+     ],
+     [
+      66,
+      -72
+     ],
+     [
+      67,
+      -39
+     ],
+     [
+      68,
+      -59
+     ],
+     [
+      69,
+      -26
+     ],
+     [
+      70,
+      -31
+     ],
+     [
+      71,
+      -18
+     ],
+     [
+      72,
+      -34
+     ],
+     [
+      73,
+      -13
+     ],
+     [
+      74,
+      13
+     ],
+     [
+      75,
+      8
+     ],
+     [
+      76,
+      23
+     ],
+     [
+      77,
+      29
+     ],
+     [
+      78,
+      43
+     ],
+     [
+      79,
+      22
+     ],
+     [
+      80,
+      8
+     ],
+     [
+      81,
+      -7
+     ],
+     [
+      82,
+      -20
+     ],
+     [
+      83,
+      -69
+     ],
+     [
+      84,
+      -60
+     ],
+     [
+      85,
+      -43
+     ],
+     [
+      86,
+      -41
+     ],
+     [
+      87,
+      -26
+     ],
+     [
+      88,
+      -15
+     ],
+     [
+      89,
+      -5
+     ],
+     [
+      90,
+      -5
+     ],
+     [
+      90.5,
+      -27
+     ]
+    ],
+    "zdarzenia": [
+     {
+      "m": 46,
+      "t": "Zmiana (Nottingham Forest): Neco Williams",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 47,
+      "t": "Gol na 1:0: Youri Tielemans",
+      "r": "gol",
+      "d": true
+     },
+     {
+      "m": 51,
+      "t": "Gol na 2:0: Marcus Rashford",
+      "r": "gol",
+      "d": true
+     },
+     {
+      "m": 65,
+      "t": "Zmiana (Nottingham Forest): Igor Jesus",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 66,
+      "t": "Zmiana (Nottingham Forest): Nikola Milenković i James McAtee",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 69,
+      "t": "Zmiana (Man United): Diogo Dalot",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 78,
+      "t": "Zmiana (Man United): Ayden Heaven",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 79,
+      "t": "Zmiana (Man United): Andrey Santos",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 88,
+      "t": "Zmiana (Man United): Joshua Zirkzee i Shea Lacey",
+      "r": "zmiana",
+      "d": true
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Dlaczego tak się skończyło"
+  },
+  {
+   "rodzaj": "przyczyny",
+   "pozycje": [
+    {
+     "tytul": "Nottingham Forest traci gole ze strzałów do obrony",
+     "fakt": "Strzały celne drużyny Man United były warte 0,15 gola, a wpadło 2. W bramce stał Matz Sels.",
+     "sila": 2.31
+    },
+    {
+     "tytul": "Man United: 2 gole ze stałych fragmentów",
+     "fakt": "Man United: 47. minuta, Youri Tielemans po rzucie rożnym; 51. minuta, Marcus Rashford po rzucie rożnym. Wszystkie stałe fragmenty tej drużyny były warte 0,27 xG.",
+     "sila": 2.12
+    },
+    {
+     "tytul": "Mecz odwraca się po golu na 2:0",
+     "fakt": "15 minut przed 51. minutą: xG Man United 0,20, Nottingham Forest 0,05. 15 minut później: 0,00 i 0,66. Punkt zwrotny nastąpił po golu na 2:0.",
+     "sila": 0.75
+    }
+   ]
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "slupki",
+   "tytul": "Z czego wzięły się gole",
+   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
+   "dane": {
+    "serie": [
+     "Man United",
+     "Nottingham Forest"
+    ],
+    "miejsca": 2,
+    "grupy": [
+     {
+      "n": "Sytuacje (xG)",
+      "w": [
+       0.58,
+       1.04
+      ]
+     },
+     {
+      "n": "Precyzja",
+      "w": [
+       -0.43,
+       -0.46
+      ]
+     },
+     {
+      "n": "Bramkarz rywala",
+      "w": [
+       1.85,
+       -0.58
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak padły gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "akcje",
+   "tytul": "Akcje bramkowe krok po kroku",
+   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
+   "dane": {
+    "dom": "Man United",
+    "gosc": "Nottingham Forest",
+    "akcje": [
+     {
+      "d": true,
+      "t": "51. minuta, Marcus Rashford po rzucie rożnym",
+      "stan": "2:0",
+      "kroki": [
+       {
+        "e": "pass",
+        "x": 99.5,
+        "y": 99.5,
+        "kto": "B. Fernandes",
+        "as": true,
+        "x2": 81.5,
+        "y2": 81.6
+       },
+       {
+        "e": "goal",
+        "x": 80.9,
+        "y": 74.9,
+        "kto": "M. Rashford",
+        "as": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Czego nie wiemy na pewno"
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Przewaga po stronie Nottingham Forest mogła przegrać ze zwykłym pechem. Po jednym meczu nie da się tego odróżnić, dlatego warto sprawdzić te same liczby za pięć kolejek."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Zbieżność w czasie nie dowodzi przyczyny. Odwrócenie gry mogło zacząć się wcześniej, a zmiany albo gol tylko je przyspieszyły."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "kontekst",
+   "tekst": "Nieobecni według źródła danych. Man United: Benjamin Šeško, Carlos Baleba, Leny Yoro, Lisandro Martínez, Manuel Ugarte, Matthijs de Ligt. Nottingham Forest: Chris Wood, James McAtee, Nicolás Domínguez, Nicolò Savona."
+  },
+  {
+   "rodzaj": "linki",
+   "tekst": "Relacje z dni po meczu",
+   "pozycje": [
+    {
+     "tytul": "A rare win - but who rated highest for Man Utd against Nottm Forest?",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cwyvv44ddpyqo",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-27"
+    },
+    {
+     "tytul": "Man Utd transfer stance could open door to Amad exit",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cqzrrl5lxvlgo",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-28"
+    },
+    {
+     "tytul": "Rashford scores stunner as Man Utd beat Forest",
+     "url": "https://www.bbc.co.uk/sport/football/videos/cr3wg3339eeyo",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Skąd taka ocena"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "skladniki",
+   "tytul": "Składniki Anomaly Score",
+   "opis": "Ile punktów dołożył każdy składnik i ile maksymalnie mógł.",
+   "dane": {
+    "wynik": 27.7,
+    "czesci": [
+     {
+      "n": "Wynik mało prawdopodobny przy takich strzałach",
+      "w": 18.4,
+      "max": 35
+     },
+     {
+      "n": "Zaskoczenie względem siły drużyn",
+      "w": 2.2,
+      "max": 25
+     },
+     {
+      "n": "Przewaga bez wygranej",
+      "w": 7.0,
+      "max": 15
+     },
+     {
+      "n": "Zwrot po 70. minucie",
+      "w": 0.0,
+      "max": 15
+     },
+     {
+      "n": "Czerwona kartka",
+      "w": 0.0,
+      "max": 10
+     }
+    ]
+   }
+  }
+ ],
+ "trener": {
+  "wnioski": [
+   {
+    "kat": "bramkarz",
+    "zyskal": "Man United",
+    "stracil": "Nottingham Forest",
+    "sila": 2.31,
+    "tytul": "Nottingham Forest traci gole ze strzałów do obrony",
+    "fakt": "Strzały celne drużyny Man United były warte 0,15 gola, a wpadło 2. W bramce stał Matz Sels.",
+    "zysk": "Strzelaj z każdej czystej pozycji w polu karnym i od razu atakuj odbitą piłkę.",
+    "strata": "Sprawdź na wideo ustawienie bramkarza i to, czy obrońcy go nie zasłaniali. Dane tego nie pokażą.",
+    "trening": "15 minut pracy bramkarza z dwoma obrońcami: strzał zza zasłony, odbicie do boku, asekuracja dobitki.",
+    "cwiczenie": "obrona_pola",
+    "miernik": "Gole stracone minus wartość strzałów celnych. Cel: nie więcej niż +1 na pięć meczów."
+   },
+   {
+    "kat": "sfg",
+    "zyskal": "Man United",
+    "stracil": "Nottingham Forest",
+    "sila": 2.12,
+    "tytul": "Man United: 2 gole ze stałych fragmentów",
+    "fakt": "Man United: 47. minuta, Youri Tielemans po rzucie rożnym; 51. minuta, Marcus Rashford po rzucie rożnym. Wszystkie stałe fragmenty tej drużyny były warte 0,27 xG.",
+    "zysk": "Powtarzaj ten sam start w polu karnym i zmieniaj tylko miejsce dośrodkowania. Rywal broni schematu, który zna z wideo.",
+    "strata": "Przypisz krycie najgroźniejszym głową, a bliższy słupek obstaw strefą. Pierwszy kontakt musi należeć do obrońcy.",
+    "trening": "20 minut na koniec treningu: 10 rzutów rożnych w ataku i 10 w obronie, zawsze z drugą piłką.",
+    "cwiczenie": "rozny",
+    "miernik": "xG stracone po stałych fragmentach. Cel: poniżej 0,3 na mecz."
+   },
+   {
+    "kat": "zwrot",
+    "zyskal": "Nottingham Forest",
+    "stracil": "Man United",
+    "sila": 0.75,
+    "tytul": "Mecz odwraca się po golu na 2:0",
+    "fakt": "15 minut przed 51. minutą: xG Man United 0,20, Nottingham Forest 0,05. 15 minut później: 0,00 i 0,66. Punkt zwrotny nastąpił po golu na 2:0.",
+    "zysk": "Rozpoznaj swój dobry moment i przyspiesz. Kolejne trzy akcje rozegraj z pełnym zaangażowaniem ataku.",
+    "strata": "Przerwij serię rywala: dłuższe posiadanie, faul taktyczny daleko od bramki, zmiana albo rozmowa z ławką w ciągu trzech minut.",
+    "trening": "Gra 8 na 8 z sygnałem trenera: przez 5 minut jedna drużyna ma przewagę zawodnika, druga musi przetrwać i wrócić do gry.",
+    "cwiczenie": "koncowka",
+    "miernik": "xG rywala w 10 minut po stracie lub strzeleniu gola. Cel: poniżej 0,3."
+   }
+  ],
+  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
+  "etykiety": null,
+  "cwiczenie": "obrona_pola"
+ },
+ "inzynier": {
+  "cechy": [
+   {
+    "n": "Rzadkość wyniku",
+    "w": "9%",
+    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
+   },
+   {
+    "n": "Precyzja strzałów",
+    "w": "Man United −0,43, Nottingham Forest −0,46",
+    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
+   },
+   {
+    "n": "Wpływ bramkarza rywala",
+    "w": "Man United +1,85, Nottingham Forest −0,58",
+    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
+   },
+   {
+    "n": "Punkty po 70. minucie",
+    "w": "Man United 0, Nottingham Forest 0",
+    "po": "Mierzy, kto zyskał w końcówce."
+   }
+  ],
+  "pytanie": "Czy dziwne wyniki biorą się z sytuacji, precyzji czy bramkarzy?",
+  "sql": "SELECT h.name || ' ' || home_goals || ':' || away_goals || ' ' || a.name AS mecz,\n       ROUND(an.score, 0) AS ocena,\n       ROUND(home_xg - away_xg, 2) AS roznica_xg,\n       ROUND(fh.value - fa.value, 2) AS roznica_precyzji,\n       ROUND(gh.value - ga.value, 2) AS roznica_bramkarzy\nFROM anomalies an\nJOIN matches m USING (match_id)\nJOIN teams h ON h.team_id = m.home_id\nJOIN teams a ON a.team_id = m.away_id\nJOIN features fh ON fh.match_id = m.match_id AND fh.team_id = m.home_id AND fh.feature = 'precyzja'\nJOIN features fa ON fa.match_id = m.match_id AND fa.team_id = m.away_id AND fa.feature = 'precyzja'\nJOIN features gh ON gh.match_id = m.match_id AND gh.team_id = m.home_id AND gh.feature = 'bramkarz_rywala'\nJOIN features ga ON ga.match_id = m.match_id AND ga.team_id = m.away_id AND ga.feature = 'bramkarz_rywala'\nWHERE an.match_id IN (601052, 601068, 601104, 601095, 210213, 209702, 209698, 601118, 210211, 601053, 209697, 601161, 210210, 601057, 215689, 209700, 601066, 215686, 601075, 601082, 209701, 215685, 215687, 215684, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 210212, 215681, 209695, 209696, 209704, 210214, 210216, 601043, 601164, 209699, 601137, 215683, 601023, 215688, 215682, 210215, 209703)\nORDER BY an.score DESC\nLIMIT 6;",
+  "kolumny": [
+   "mecz",
+   "ocena",
+   "roznica_xg",
+   "roznica_precyzji",
+   "roznica_bramkarzy"
+  ],
+  "wiersze": [
+   [
+    "Liverpool 1:2 Porto",
+    "36,00",
+    "0,69",
+    "0,02",
+    "−1,71"
+   ],
+   [
+    "Bayern 3:5 Slavia Praga",
+    "34,00",
+    "0,72",
+    "−0,77",
+    "−1,95"
+   ],
+   [
+    "AEK Ateny 3:3 Galatasaray",
+    "30,00",
+    "1,34",
+    "−0,79",
+    "−0,55"
+   ],
+   [
+    "PSV 1:1 Atlético Madryt",
+    "29,00",
+    "−1,06",
+    "0,53",
+    "0,53"
+   ],
+   [
+    "Lecce 1:5 Inter",
+    "28,00",
+    "−0,17",
+    "−1,79",
+    "−2,04"
+   ],
+   [
+    "Man United 2:0 Nottingham Forest",
+    "28,00",
+    "−0,45",
+    "0,03",
+    "2,42"
+   ]
+  ],
+  "odczyt": "W 20 z 48 ocenionych meczów drużyna z wyższym xG nie wygrała. Plus w kolumnie oznacza korzyść gospodarza: gdy różnica xG idzie w jedną stronę, a precyzja i bramkarze w drugą, wynik rozmija się z grą.",
+  "pulapki": [
+   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny."
+  ]
+ },
+ "zrodla": [
+  {
+   "nazwa": "Bzzoiro Sports Data (BSD)",
+   "url": "https://sports.bzzoiro.com/"
+  },
+  {
+   "nazwa": "Football-Data.co.uk (kontrola wyników)",
+   "url": "https://www.football-data.co.uk/"
+  }
+ ],
+ "mecz": {
+  "dom": "Man United",
+  "gosc": "Nottingham Forest",
+  "gole": [
+   2,
+   0
+  ],
+  "xg": [
+   0.58,
+   1.04
+  ],
+  "liga": "Premier League",
+  "score": 27.7
+ },
+ "wersja": 2
+}
