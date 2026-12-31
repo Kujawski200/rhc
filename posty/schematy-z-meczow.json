@@ -2,6 +2,560 @@
  {
   "sekcja": "mecze",
   "gracze": {
+   "a2": [
+    5.0,
+    28.3
+   ],
+   "a1": [
+    15.7,
+    50
+   ],
+   "a3": [
+    41.0,
+    21.7
+   ],
+   "a4": [
+    35.8,
+    27
+   ],
+   "b1": [
+    16.9,
+    46.8
+   ],
+   "b2": [
+    40.0,
+    18.6
+   ],
+   "b3": [
+    35.6,
+    23.7
+   ],
+   "b4": [
+    7.4,
+    26.0
+   ],
+   "gk": [
+    31.8,
+    1.4
+   ]
+  },
+  "pilka": "a1",
+  "fazy": [
+   {
+    "opis": "A. Stach prowadzi piłkę 15 m.",
+    "ruchy": {
+     "a1": [
+      16.9,
+      35.5
+     ],
+     "b1": [
+      20.1,
+      34.9
+     ],
+     "gk": [
+      31.9,
+      1.4
+     ]
+    },
+    "pilka": "a1"
+   },
+   {
+    "opis": "A. Stach podaje do: H. Wilson.",
+    "ruchy": {
+     "a2": [
+      5.0,
+      21.3
+     ],
+     "b1": [
+      18.3,
+      32.5
+     ],
+     "b4": [
+      7.7,
+      19.3
+     ],
+     "gk": [
+      30.5,
+      1.4
+     ]
+    },
+    "pilka": "a2"
+   },
+   {
+    "opis": "H. Wilson prowadzi piłkę 15 m.",
+    "ruchy": {
+     "a2": [
+      12.2,
+      8.7
+     ],
+     "a1": [
+      42.7,
+      13.0
+     ],
+     "a3": [
+      40.1,
+      11.0
+     ],
+     "a4": [
+      35.8,
+      21
+     ],
+     "b1": [
+      27.4,
+      24.7
+     ],
+     "b2": [
+      42.5,
+      8.7
+     ],
+     "b3": [
+      37.3,
+      12.0
+     ],
+     "b4": [
+      15.4,
+      9.2
+     ],
+     "gk": [
+      31.4,
+      1.4
+     ]
+    },
+    "pilka": "a2"
+   }
+  ],
+  "rozwiazania": [
+   {
+    "nazwa": "Zagranie z boku w pole karne",
+    "pkt": 3,
+    "sygnal": "Obrońca strzelca patrzy na piłkę i zostawia mu miejsce.",
+    "fazy": [
+     {
+      "opis": "Przed bramką robi się wolne miejsce.",
+      "ruchy": {
+       "b1": [
+        35.5,
+        17.7
+       ],
+       "b2": [
+        39.0,
+        7.8
+       ],
+       "b3": [
+        27.5,
+        7.7
+       ],
+       "b4": [
+        15.4,
+        7.4
+       ]
+      },
+      "pilka": "a2"
+     },
+     {
+      "opis": "H. Wilson zagrywa z boku w pole karne, odległość 28 m. Piłkę dostaje A. Stach.",
+      "ruchy": {
+       "a1": [
+        39.9,
+        8.0
+       ],
+       "a3": [
+        41.0,
+        11.7
+       ],
+       "b2": [
+        37.9,
+        5.3
+       ],
+       "b3": [
+        37.8,
+        10.8
+       ],
+       "b4": [
+        15.3,
+        7.5
+       ],
+       "gk": [
+        34.7,
+        1.4
+       ]
+      },
+      "pilka": "a1"
+     },
+     {
+      "opis": "Strzał z 10 m. Tak padł gol w meczu.",
+      "ruchy": {
+       "gk": [
+        34.8,
+        1.5
+       ]
+      },
+      "pilka": [
+       31.4,
+       -0.9
+      ]
+     }
+    ]
+   },
+   {
+    "nazwa": "Wyprzedzenie na bliższym słupku",
+    "pkt": 3,
+    "sygnal": "Obrońcy czekają na piłkę przy dalszym słupku.",
+    "fazy": [
+     {
+      "opis": "Miejsce przed bliższym słupkiem jest puste.",
+      "ruchy": {
+       "a1": [
+        31,
+        13.0
+       ],
+       "a3": [
+        41.0,
+        11.7
+       ],
+       "b1": [
+        37.5,
+        18.3
+       ],
+       "b2": [
+        42.2,
+        8.6
+       ],
+       "b3": [
+        30.0,
+        7.7
+       ],
+       "b4": [
+        17.9,
+        7.4
+       ]
+      },
+      "pilka": "a2"
+     },
+     {
+      "opis": "Mocna, niska piłka przed bramkę. Napastnik wyprzedza obrońcę.",
+      "ruchy": {
+       "a1": [
+        29.4,
+        5.6
+       ],
+       "b1": [
+        38.0,
+        18.0
+       ],
+       "b3": [
+        34.1,
+        3.0
+       ],
+       "b4": [
+        17.5,
+        7.6
+       ],
+       "gk": [
+        31.4,
+        1.2
+       ]
+      },
+      "pilka": "a1"
+     },
+     {
+      "opis": "Dołożenie nogi w krótki róg.",
+      "ruchy": {
+       "b3": [
+        36.1,
+        3.0
+       ],
+       "gk": [
+        33.6,
+        1.3
+       ]
+      },
+      "pilka": [
+       31.4,
+       -0.9
+      ]
+     }
+    ]
+   },
+   {
+    "nazwa": "Przepuszczenie piłki",
+    "pkt": 4,
+    "sygnal": "Dwóch obrońców idzie za pierwszym napastnikiem.",
+    "fazy": [
+     {
+      "opis": "Pierwszy ściąga na siebie uwagę, drugi zostaje krok z tyłu.",
+      "ruchy": {
+       "a1": [
+        31,
+        15.8
+       ],
+       "a3": [
+        41.0,
+        18
+       ],
+       "b1": [
+        35.5,
+        17.7
+       ],
+       "b2": [
+        31.6,
+        12.6
+       ],
+       "b3": [
+        27.5,
+        7.7
+       ],
+       "b4": [
+        15.4,
+        7.4
+       ]
+      },
+      "pilka": "a2"
+     },
+     {
+      "opis": "Niska piłka. Pierwszy ją przepuszcza, drugi przyjmuje.",
+      "ruchy": {
+       "a1": [
+        31,
+        9.8
+       ],
+       "a3": [
+        36.5,
+        12.5
+       ],
+       "b2": [
+        35.8,
+        9.2
+       ],
+       "b3": [
+        32.0,
+        6.6
+       ],
+       "b4": [
+        15.3,
+        7.5
+       ],
+       "gk": [
+        34.3,
+        1.4
+       ]
+      },
+      "pilka": "a3"
+     },
+     {
+      "opis": "Strzał obok zmylonych obrońców.",
+      "ruchy": {
+       "gk": [
+        34.5,
+        1.5
+       ]
+      },
+      "pilka": [
+       31.4,
+       -0.9
+      ]
+     }
+    ]
+   },
+   {
+    "nazwa": "Piłka na drugą stronę",
+    "pkt": 3,
+    "sygnal": "Cała obrona przesuwa się w stronę piłki.",
+    "fazy": [
+     {
+      "opis": "Po drugiej stronie boiska jeden zawodnik zostaje sam.",
+      "ruchy": {
+       "b1": [
+        32.5,
+        18.0
+       ],
+       "b2": [
+        36.8,
+        10.2
+       ],
+       "b3": [
+        27.0,
+        7.7
+       ],
+       "b4": [
+        12.6,
+        5.4
+       ]
+      },
+      "pilka": "a2"
+     },
+     {
+      "opis": "Podanie nad obroną albo za jej plecami.",
+      "ruchy": {
+       "a1": [
+        39.9,
+        9.7
+       ],
+       "a3": [
+        41.0,
+        6.7
+       ],
+       "b2": [
+        35.3,
+        7.6
+       ],
+       "b3": [
+        35.5,
+        4.3
+       ],
+       "b4": [
+        11.6,
+        5.5
+       ],
+       "gk": [
+        34.8,
+        1.2
+       ]
+      },
+      "pilka": "a3"
+     },
+     {
+      "opis": "Wykończenie z pierwszej piłki.",
+      "ruchy": {
+       "gk": [
+        34.7,
+        1.6
+       ]
+      },
+      "pilka": [
+       31.4,
+       -0.9
+      ]
+     }
+    ]
+   }
+  ],
+  "bramki": [],
+  "klucz": "mecz-209710",
+  "mecz_id": 209710,
+  "data": "2026-12-31",
+  "tytul": "Z meczu Hull – Leeds: zagranie z boku w pole karne",
+  "cel": "Akcja z 87. minuty, po której dla Leeds trafił A. Stach, oraz 3 inne sposoby jej zakończenia.",
+  "uwaga": "Miejsca zawodników przy piłce pochodzą z danych meczu. Obrońców, drugiego nabiegającego i pozostałe rozwiązania dołożył program.",
+  "organizacja": "Połowa boiska, 4 na 4 plus bramkarz. Akcja zaczyna się zawsze z tego samego miejsca, co w meczu.",
+  "kadra": "Dla 16–20 osób: dwie grupy na zmianę, atakująca wraca z piłką bokiem boiska.",
+  "wariant": "Obrońcy umawiają się po cichu, na którą sytuację ustawią zawodnika z piłką.",
+  "wskazowki": [
+   "Decyzja zapada w chwili, gdy H. Wilson podnosi głowę. Patrzy na obrońcę strzelca, nie na piłkę.",
+   "Nabiegający ruszają na krzyż: jeden na bliższy, drugi na dalszy słupek.",
+   "Pierwszy startuje sekundę wcześniej i zmusza stoperów do decyzji."
+  ],
+  "gra": {
+   "zakonczenie": "Gol jednym z rozwiązań",
+   "punkty": [
+    [
+     4,
+     "gol: przepuszczenie piłki"
+    ],
+    [
+     3,
+     "gol: zagranie z boku w pole karne, wyprzedzenie na bliższym słupku, piłka na drugą stronę"
+    ],
+    [
+     1,
+     "dla obrony za odbiór"
+    ]
+   ],
+   "koniec": "Gra do 12 punktów albo 5 minut.",
+   "final": "Od 9 punktów każdy gol musi paść innym sposobem niż poprzedni."
+  },
+  "opisy": {
+   "mala": "Boisko 40 na 40 metrów z jedną bramką. Trener może stanąć jako obrońca i sam wybierać sygnał.",
+   "duza": "Całe boisko. Gol po rozwiązaniu z tego meczu liczy się za 3, każdy inny za 1."
+  },
+  "przyklad": {
+   "mecz": "Hull – Leeds 0:5",
+   "id": 209710,
+   "minuta": 87,
+   "data": "2026-12-29",
+   "liga": "Premier League",
+   "dom": "Hull",
+   "gosc": "Leeds",
+   "druzyna": "Leeds",
+   "akcja": [
+    {
+     "e": "pass",
+     "x": 10.7,
+     "y": 48.3,
+     "kto": "J. Trafford",
+     "as": false,
+     "x2": 15.6,
+     "y2": 81.5
+    },
+    {
+     "e": "pass",
+     "x": 15.6,
+     "y": 82.8,
+     "kto": "T. Muharemović",
+     "as": false,
+     "x2": 26,
+     "y2": 94.1
+    },
+    {
+     "e": "pass",
+     "x": 26,
+     "y": 94.1,
+     "kto": "G. Gudmundsson",
+     "as": false,
+     "x2": 33.4,
+     "y2": 76.9
+    },
+    {
+     "e": "ball-movement",
+     "x": 33.4,
+     "y": 76.9,
+     "kto": "A. Stach",
+     "as": false,
+     "x2": 79.7,
+     "y2": 92.7
+    },
+    {
+     "e": "pass",
+     "x": 66.2,
+     "y": 75.1,
+     "kto": "A. Stach",
+     "as": false,
+     "x2": 79.7,
+     "y2": 92.7
+    },
+    {
+     "e": "ball-movement",
+     "x": 79.7,
+     "y": 92.7,
+     "kto": "H. Wilson",
+     "as": false,
+     "x2": 92.4,
+     "y2": 41.3
+    },
+    {
+     "e": "cross",
+     "x": 91.7,
+     "y": 82,
+     "kto": "H. Wilson",
+     "as": true,
+     "x2": 92.4,
+     "y2": 41.3
+    },
+    {
+     "e": "goal",
+     "x": 92.4,
+     "y": 41.3,
+     "kto": "A. Stach",
+     "as": false
+    }
+   ],
+   "opis": "87. minuta, Anton Stach po akcji złożonej z co najmniej 5 podań."
+  },
+  "dla": "mecz:209710"
+ },
+ {
+  "sekcja": "mecze",
+  "gracze": {
    "a3": [
     36.0,
     19.1

@@ -1,0 +1,1510 @@
+{
+ "redakcja": "Gemini",
+ "id": "2026-12-29-hull-leeds",
+ "typ": "anomalia",
+ "data": "2026-12-31",
+ "tytul": "Hull – Leeds 0:5: gol z ławki rezerwowych",
+ "lead": "Premier League, 18. kolejka, 29 grudnia 2026. Najdziwniejszy mecz tej kolejki, 27 punktów na 100 w Anomaly Score.",
+ "tagi": [
+  "Premier League",
+  "wpływ zmian",
+  "bramkarz",
+  "skuteczność"
+ ],
+ "druzyny": [
+  "Hull",
+  "Leeds"
+ ],
+ "klucz": "mecz:209710",
+ "bloki": [
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Anton Stach (od 61. minuty, zmienił: Ao Tanaka) trafia w 80. minucie. Anton Stach (od 61. minuty, zmienił: Ao Tanaka) trafia w 87. minucie. Zmiany po stronie Hull: 5, bez gola."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Mecz w najważniejszych minutach"
+  },
+  {
+   "rodzaj": "os_czasu",
+   "dom": "Hull",
+   "gosc": "Leeds",
+   "pozycje": [
+    {
+     "m": 5,
+     "stan": "0:1",
+     "d": false,
+     "t": "Dominic Calvert-Lewin. Rzut karny"
+    },
+    {
+     "m": 37,
+     "stan": "0:2",
+     "d": false,
+     "t": "James Justin"
+    },
+    {
+     "m": 40,
+     "stan": "0:3",
+     "d": false,
+     "t": "Nico Elvedi, podanie: S. Longstaff. Rzut rożny"
+    },
+    {
+     "m": 61,
+     "stan": "",
+     "d": false,
+     "t": "Wchodzi Anton Stach, schodzi Ao Tanaka"
+    },
+    {
+     "m": 80,
+     "stan": "0:4",
+     "d": false,
+     "t": "Anton Stach, podanie: S. Longstaff"
+    },
+    {
+     "m": 87,
+     "stan": "0:5",
+     "d": false,
+     "t": "Anton Stach, podanie: H. Wilson"
+    }
+   ]
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Suma xG: Hull 0,16, Leeds 2,05. Strzały: 2 do 15."
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Przy dokładnie takich strzałach Hull wygrywa w 1% symulacji, remis pada w 9%, a Leeds wygrywa w 91%. Wynik równie odległy od oczekiwań trafia się mniej więcej raz na 30 takich meczów."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak narastały sytuacje"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "os_xg",
+   "tytul": "Suma xG minuta po minucie",
+   "opis": "Im wyżej linia, tym więcej i lepszych sytuacji miała drużyna. Kropki to gole.",
+   "dane": {
+    "dom": "Hull",
+    "gosc": "Leeds",
+    "linia_dom": [
+     [
+      0,
+      0
+     ],
+     [
+      13.0,
+      0.048
+     ],
+     [
+      85.0,
+      0.156
+     ],
+     [
+      90,
+      0.156
+     ]
+    ],
+    "linia_gosc": [
+     [
+      0,
+      0
+     ],
+     [
+      5.0,
+      0.788
+     ],
+     [
+      15.0,
+      0.895
+     ],
+     [
+      29.0,
+      0.919
+     ],
+     [
+      30.0,
+      0.935
+     ],
+     [
+      31.0,
+      0.982
+     ],
+     [
+      37.0,
+      1.363
+     ],
+     [
+      37.0,
+      1.438
+     ],
+     [
+      39.0,
+      1.46
+     ],
+     [
+      40.0,
+      1.683
+     ],
+     [
+      43.0,
+      1.697
+     ],
+     [
+      47.0,
+      1.72
+     ],
+     [
+      68.0,
+      1.841
+     ],
+     [
+      75.0,
+      1.89
+     ],
+     [
+      80.0,
+      1.951
+     ],
+     [
+      87.0,
+      2.05
+     ],
+     [
+      90,
+      2.05
+     ]
+    ],
+    "gole": [
+     {
+      "m": 5,
+      "d": false,
+      "kto": "Dominic Calvert-Lewin",
+      "stan": "0:1",
+      "sam": false
+     },
+     {
+      "m": 37,
+      "d": false,
+      "kto": "James Justin",
+      "stan": "0:2",
+      "sam": false
+     },
+     {
+      "m": 40,
+      "d": false,
+      "kto": "Nico Elvedi",
+      "stan": "0:3",
+      "sam": false
+     },
+     {
+      "m": 80,
+      "d": false,
+      "kto": "Anton Stach",
+      "stan": "0:4",
+      "sam": false
+     },
+     {
+      "m": 87,
+      "d": false,
+      "kto": "Anton Stach",
+      "stan": "0:5",
+      "sam": false
+     }
+    ],
+    "czerwone": []
+   }
+  },
+  {
+   "rodzaj": "bohater",
+   "n": "Anton Stach",
+   "nr": 18,
+   "klub": "Leeds",
+   "ocena": 9.1,
+   "min": 33,
+   "za": [
+    "2 gole"
+   ],
+   "opis": "Bohater z ławki"
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Co jeszcze pomogło"
+  },
+  {
+   "rodzaj": "przyczyny",
+   "pozycje": [
+    {
+     "tytul": "Hull traci gole ze strzałów do obrony",
+     "fakt": "Strzały celne drużyny Leeds były warte 3,52 gola, a wpadło 5. W bramce stał Konstantinos Tzolakis.",
+     "sila": 1.85
+    },
+    {
+     "tytul": "Leeds strzela lepiej, niż pozwalały pozycje",
+     "fakt": "Pozycje były warte 2,05 xG, a precyzja strzałów podniosła tę wartość do 3,52.",
+     "sila": 1.47
+    },
+    {
+     "tytul": "Leeds tworzy po prostu lepsze sytuacje",
+     "fakt": "xG: 2,05 do 0,16. Z pola karnego 71% strzałów, średnio 0,09 xG na strzał bez karnych. Hull: 2 strzały w całym meczu.",
+     "sila": 1.29
+    }
+   ]
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Czego nie wiemy na pewno"
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "hipoteza",
+   "tekst": "Zmiennik mógł trafić dzięki świeżości, ale mógł też po prostu wejść w dobrym momencie."
+  },
+  {
+   "rodzaj": "linki",
+   "tekst": "Relacje z dni po meczu",
+   "pozycje": [
+    {
+     "tytul": "Five-star Leeds thrash Hull to move into top four",
+     "url": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo",
+     "zrodlo": "BBC Sport",
+     "data": "2026-12-29"
+    },
+    {
+     "tytul": "Five-star Leeds tame Tigers and honours even in De Zerbi derby | Football Weekly – video",
+     "url": "https://www.theguardian.com/football/video/2026/dec/30/five-star-leeds-tame-tigers-and-honours-even-in-de-zerbi-derby-football-weekly-video",
+     "zrodlo": "The Guardian",
+     "data": "2026-12-30"
+    }
+   ]
+  }
+ ],
+ "trener": {
+  "wnioski": [
+   {
+    "kat": "zmiany",
+    "zyskal": "Leeds",
+    "stracil": "Hull",
+    "sila": 1.75,
+    "tytul": "Gol z ławki zmienia wynik",
+    "fakt": "Anton Stach (od 61. minuty, zmienił: Ao Tanaka) trafia w 80. minucie. Anton Stach (od 61. minuty, zmienił: Ao Tanaka) trafia w 87. minucie. Zmiany po stronie Hull: 5, bez gola.",
+    "zysk": "Zaplanuj zmianę pod zmęczonego obrońcę: wprowadz świeżego i szybkiego zawodnika na stronę, po której rywal ma już kartkę albo dużo biegania.",
+    "strata": "Odpowiedz na zmianę rywala od razu, choćby przesunięciem asekuracji. Dziesięć minut zwłoki to najczęściej jedna sytuacja za dużo.",
+    "trening": "Rozegraj grę 8 na 8 przez ostatnie 12 minut: po 6. minucie wpuść dwóch świeżych zawodników, niech broniący mają 30 sekund na nowe ustawienie.",
+    "cwiczenie": "koncowka",
+    "miernik": "Bilans strzałów w 15 minut po pierwszej zmianie. Cel: co najmniej zero."
+   },
+   {
+    "kat": "bramkarz",
+    "zyskal": "Leeds",
+    "stracil": "Hull",
+    "sila": 1.85,
+    "tytul": "Hull traci gole ze strzałów do obrony",
+    "fakt": "Strzały celne drużyny Leeds były warte 3,52 gola, a wpadło 5. W bramce stał Konstantinos Tzolakis.",
+    "zysk": "Strzelaj z każdej czystej pozycji w polu karnym i od razu atakuj odbitą piłkę.",
+    "strata": "Sprawdź na wideo ustawienie bramkarza i to, czy obrońcy go nie zasłaniali. Dane tego nie pokażą.",
+    "trening": "Przeprowadź 15 minut pracy bramkarza z dwoma obrońcami: zrób strzał zza zasłony, odbicie do boku i asekurację dobitki.",
+    "cwiczenie": "obrona_pola",
+    "miernik": "Gole stracone minus wartość strzałów celnych. Cel: nie więcej niż +1 na pięć meczów."
+   },
+   {
+    "kat": "precyzja",
+    "zyskal": "Leeds",
+    "stracil": "Hull",
+    "sila": 1.47,
+    "tytul": "Leeds strzela lepiej, niż pozwalały pozycje",
+    "fakt": "Pozycje były warte 2,05 xG, a precyzja strzałów podniosła tę wartość do 3,52.",
+    "zysk": "Oceń dobry wynik, ale szukaj lepszych punktów odniesienia. Taka precyzja zwykle wraca do średniej, więc nadal szukaj lepszych pozycji.",
+    "strata": "Nie przebudowuj obrony po takim meczu. Sprawdź najpierw, czy strzelcy mieli czas na przyjęcie i spojrzenie.",
+    "trening": "Wykonaj ćwiczenie w polu karnym 2 na 1: oddaj strzał najpóźniej w drugim kontakcie, zrób 3 serie po 6 na zawodnika.",
+    "cwiczenie": "wykonczenie",
+    "miernik": "Liczba strzałów rywala bez nacisku obrońcy (z wideo). Cel: najwyżej 3 na mecz."
+   }
+  ],
+  "pewnosc": "średnia: fakty są pewne, ale to jeden mecz",
+  "etykiety": null,
+  "cwiczenie": "koncowka"
+ },
+ "inzynier": {
+  "cechy": [
+   {
+    "n": "Rzadkość wyniku",
+    "w": "3%",
+    "po": "Jak często takie strzały dają wynik równie odległy od oczekiwań. Odsiewa mecze dziwne od zwykłych."
+   },
+   {
+    "n": "Precyzja strzałów",
+    "w": "Hull +0,07, Leeds +1,47",
+    "po": "Wartość strzału po oddaniu minus xG. Oddziela jakość pozycji od jakości uderzenia."
+   },
+   {
+    "n": "Wpływ bramkarza rywala",
+    "w": "Hull −0,22, Leeds +1,48",
+    "po": "Gole minus wartość strzałów celnych. Na minusie: bramkarz rywala ratował."
+   },
+   {
+    "n": "Punkty po 70. minucie",
+    "w": "Hull 0, Leeds 0",
+    "po": "Mierzy, kto zyskał w końcówce."
+   }
+  ],
+  "pytanie": "Kto w ostatnich kolejkach zyskał najwięcej po 70. minucie?",
+  "sql": "SELECT t.name AS druzyna, r.name AS rywal, f.value AS punkty_po_70_minucie, ROUND(x.value, 2) AS xg_w_meczu, p.value AS punkty\nFROM features f\nJOIN matches m USING (match_id)\nJOIN teams t ON t.team_id = f.team_id\nJOIN teams r ON r.team_id = CASE WHEN m.home_id = f.team_id THEN m.away_id ELSE m.home_id END\nJOIN features x ON x.match_id = f.match_id AND x.team_id = f.team_id AND x.feature = 'xg'\nJOIN features p ON p.match_id = f.match_id AND p.team_id = f.team_id AND p.feature = 'pkt'\nWHERE f.feature = 'pkt_po_70' AND f.match_id IN (601052, 601068, 601104, 601095, 210213, 209702, 209710, 601118, 210211, 209697, 601053, 209705, 601161, 209711, 210210, 601057, 215689, 209714, 601066, 215686, 601075, 601082, 209708, 215685, 215687, 215684, 209713, 210208, 215680, 210209, 601145, 601121, 601134, 210207, 210212, 215681, 209696, 210214, 209707, 210216, 601043, 601164, 601137, 209706, 215683, 601023, 215688, 209712, 215682, 209709, 210215)\nORDER BY f.value DESC, x.value\nLIMIT 8;",
+  "kolumny": [
+   "druzyna",
+   "rywal",
+   "punkty_po_70_minucie",
+   "xg_w_meczu",
+   "punkty"
+  ],
+  "wiersze": [
+   [
+    "Porto",
+    "Liverpool",
+    "3,00",
+    "1,45",
+    "3,00"
+   ],
+   [
+    "Getafe",
+    "Levante",
+    "2,00",
+    "1,45",
+    "3,00"
+   ],
+   [
+    "Borussia Dortmund",
+    "Inter",
+    "2,00",
+    "1,85",
+    "3,00"
+   ],
+   [
+    "Napoli",
+    "Club Brugge",
+    "2,00",
+    "2,00",
+    "3,00"
+   ],
+   [
+    "Bournemouth",
+    "Crystal Palace",
+    "2,00",
+    "2,68",
+    "3,00"
+   ],
+   [
+    "Sassuolo",
+    "Parma",
+    "2,00",
+    "3,28",
+    "3,00"
+   ],
+   [
+    "Liverpool",
+    "Aston Villa",
+    "2,00",
+    "3,39",
+    "3,00"
+   ],
+   [
+    "Villarreal",
+    "Sabah",
+    "2,00",
+    "4,93",
+    "3,00"
+   ]
+  ],
+  "odczyt": "Plus oznacza punkty zdobyte dopiero w końcówce. Ten sam mecz widziany od strony rywala to taki sam minus.",
+  "pulapki": [
+   "Jeden mecz to mała próbka. Anomaly Score wskazuje mecz do obejrzenia, a nie dowodzi przyczyny.",
+   "Rzut karny to około 0,8 xG z jednego kopnięcia. Jakość strzałów liczymy bez karnych."
+  ]
+ },
+ "zrodla": [
+  {
+   "nazwa": "Bzzoiro Sports Data (BSD)",
+   "url": "https://sports.bzzoiro.com/"
+  },
+  {
+   "nazwa": "Football-Data.co.uk (kontrola wyników)",
+   "url": "https://www.football-data.co.uk/"
+  }
+ ],
+ "mecz": {
+  "dom": "Hull",
+  "gosc": "Leeds",
+  "gole": [
+   0,
+   5
+  ],
+  "xg": [
+   0.16,
+   2.05
+  ],
+  "os_xg": {
+   "dom": "Hull",
+   "gosc": "Leeds",
+   "linia_dom": [
+    [
+     0,
+     0
+    ],
+    [
+     13.0,
+     0.048
+    ],
+    [
+     85.0,
+     0.156
+    ],
+    [
+     90,
+     0.156
+    ]
+   ],
+   "linia_gosc": [
+    [
+     0,
+     0
+    ],
+    [
+     5.0,
+     0.788
+    ],
+    [
+     15.0,
+     0.895
+    ],
+    [
+     29.0,
+     0.919
+    ],
+    [
+     30.0,
+     0.935
+    ],
+    [
+     31.0,
+     0.982
+    ],
+    [
+     37.0,
+     1.363
+    ],
+    [
+     37.0,
+     1.438
+    ],
+    [
+     39.0,
+     1.46
+    ],
+    [
+     40.0,
+     1.683
+    ],
+    [
+     43.0,
+     1.697
+    ],
+    [
+     47.0,
+     1.72
+    ],
+    [
+     68.0,
+     1.841
+    ],
+    [
+     75.0,
+     1.89
+    ],
+    [
+     80.0,
+     1.951
+    ],
+    [
+     87.0,
+     2.05
+    ],
+    [
+     90,
+     2.05
+    ]
+   ],
+   "gole": [
+    {
+     "m": 5,
+     "d": false,
+     "kto": "Dominic Calvert-Lewin",
+     "stan": "0:1",
+     "sam": false
+    },
+    {
+     "m": 37,
+     "d": false,
+     "kto": "James Justin",
+     "stan": "0:2",
+     "sam": false
+    },
+    {
+     "m": 40,
+     "d": false,
+     "kto": "Nico Elvedi",
+     "stan": "0:3",
+     "sam": false
+    },
+    {
+     "m": 80,
+     "d": false,
+     "kto": "Anton Stach",
+     "stan": "0:4",
+     "sam": false
+    },
+    {
+     "m": 87,
+     "d": false,
+     "kto": "Anton Stach",
+     "stan": "0:5",
+     "sam": false
+    }
+   ],
+   "czerwone": []
+  },
+  "liga": "Premier League",
+  "runda": "18. kolejka",
+  "score": 27.2
+ },
+ "watek": "zmiany",
+ "dodatki": [
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Skąd padały strzały"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "mapa_strzalow",
+   "tytul": "Mapa strzałów",
+   "opis": "Wielkość pola to xG, czyli szansa na gola. Wypełnione pole oznacza gola.",
+   "dane": {
+    "dom": "Hull",
+    "gosc": "Leeds",
+    "strzaly": [
+     {
+      "d": false,
+      "x": 88.5,
+      "y": 50.0,
+      "xg": 0.788,
+      "g": true,
+      "m": 5,
+      "kto": "Dominic Calvert-Lewin",
+      "s": "rzut karny"
+     },
+     {
+      "d": true,
+      "x": 85.3,
+      "y": 34.4,
+      "xg": 0.048,
+      "g": false,
+      "m": 13,
+      "kto": "Mohamed Belloumi",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 95.4,
+      "y": 42.6,
+      "xg": 0.107,
+      "g": false,
+      "m": 15,
+      "kto": "Joe Rodon",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 75.9,
+      "y": 63.2,
+      "xg": 0.023,
+      "g": false,
+      "m": 29,
+      "kto": "Tarik Muharemović",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 74.4,
+      "y": 38.7,
+      "xg": 0.016,
+      "g": false,
+      "m": 30,
+      "kto": "Ao Tanaka",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 85.9,
+      "y": 65.1,
+      "xg": 0.048,
+      "g": false,
+      "m": 31,
+      "kto": "Noah Okafor",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 94.8,
+      "y": 46.4,
+      "xg": 0.38,
+      "g": true,
+      "m": 37,
+      "kto": "James Justin",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 89.8,
+      "y": 42.7,
+      "xg": 0.076,
+      "g": false,
+      "m": 37,
+      "kto": "James Justin",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 90.1,
+      "y": 26.8,
+      "xg": 0.022,
+      "g": false,
+      "m": 39,
+      "kto": "Sean Longstaff",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 92.1,
+      "y": 45.3,
+      "xg": 0.223,
+      "g": true,
+      "m": 40,
+      "kto": "Nico Elvedi",
+      "s": "rzut rożny"
+     },
+     {
+      "d": false,
+      "x": 69.4,
+      "y": 54.2,
+      "xg": 0.014,
+      "g": false,
+      "m": 43,
+      "kto": "Ao Tanaka",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 87.8,
+      "y": 76.8,
+      "xg": 0.023,
+      "g": false,
+      "m": 47,
+      "kto": "Noah Okafor",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 86.7,
+      "y": 58.3,
+      "xg": 0.121,
+      "g": false,
+      "m": 68,
+      "kto": "Lukas Nmecha",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 89.4,
+      "y": 52.9,
+      "xg": 0.049,
+      "g": false,
+      "m": 75,
+      "kto": "Nico Elvedi",
+      "s": "akcja po aucie"
+     },
+     {
+      "d": false,
+      "x": 77.1,
+      "y": 43.5,
+      "xg": 0.061,
+      "g": true,
+      "m": 80,
+      "kto": "Anton Stach",
+      "s": "gra otwarta"
+     },
+     {
+      "d": true,
+      "x": 91.0,
+      "y": 55.1,
+      "xg": 0.109,
+      "g": false,
+      "m": 85,
+      "kto": "Mohamed Ali Cho",
+      "s": "gra otwarta"
+     },
+     {
+      "d": false,
+      "x": 92.4,
+      "y": 41.3,
+      "xg": 0.099,
+      "g": true,
+      "m": 87,
+      "kto": "Anton Stach",
+      "s": "gra otwarta"
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "fakt",
+   "tekst": "Średnia jakość strzału bez karnych: Leeds 0,09 xG, Hull 0,08 xG. Z pola karnego: Leeds 71% strzałów, Hull 100%."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Z czego wzięły się gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "slupki",
+   "tytul": "Sytuacje, precyzja i bramkarz",
+   "opis": "Suma słupków jednej drużyny to jej gole. Minus przy bramkarzu rywala oznacza, że ratował wynik.",
+   "dane": {
+    "serie": [
+     "Hull",
+     "Leeds"
+    ],
+    "miejsca": 2,
+    "grupy": [
+     {
+      "n": "Sytuacje (xG)",
+      "w": [
+       0.16,
+       2.05
+      ]
+     },
+     {
+      "n": "Precyzja",
+      "w": [
+       0.07,
+       1.47
+      ]
+     },
+     {
+      "n": "Bramkarz rywala",
+      "w": [
+       -0.22,
+       1.48
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Jak padły gole"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "akcje",
+   "tytul": "Akcje bramkowe krok po kroku",
+   "opis": "Ciągła linia to podanie, przerywana to bieg z piłką. Źródło zapisuje najwyżej kilka ostatnich zagrań.",
+   "dane": {
+    "dom": "Hull",
+    "gosc": "Leeds",
+    "akcje": [
+     {
+      "d": false,
+      "t": "40. minuta, Nico Elvedi po rzucie rożnym",
+      "stan": "0:3",
+      "kroki": [
+       {
+        "e": "cross",
+        "x": 99.5,
+        "y": 0.5,
+        "kto": "S. Longstaff",
+        "as": true,
+        "x2": 92.1,
+        "y2": 45.3
+       },
+       {
+        "e": "goal",
+        "x": 92.1,
+        "y": 45.3,
+        "kto": "N. Elvedi",
+        "as": false
+       }
+      ]
+     },
+     {
+      "d": false,
+      "t": "80. minuta, Anton Stach po 2 podaniach",
+      "stan": "0:4",
+      "kroki": [
+       {
+        "e": "pass",
+        "x": 58.3,
+        "y": 72.4,
+        "kto": "T. Muharemović",
+        "as": false,
+        "x2": 69.7,
+        "y2": 69.5
+       },
+       {
+        "e": "pass",
+        "x": 68.6,
+        "y": 68.8,
+        "kto": "S. Longstaff",
+        "as": true,
+        "x2": 72.7,
+        "y2": 52.7
+       },
+       {
+        "e": "goal",
+        "x": 77.1,
+        "y": 43.5,
+        "kto": "A. Stach",
+        "as": false
+       }
+      ]
+     },
+     {
+      "d": false,
+      "t": "87. minuta, Anton Stach po akcji złożonej z co najmniej 5 podań",
+      "stan": "0:5",
+      "kroki": [
+       {
+        "e": "pass",
+        "x": 10.7,
+        "y": 48.3,
+        "kto": "J. Trafford",
+        "as": false,
+        "x2": 15.6,
+        "y2": 81.5
+       },
+       {
+        "e": "pass",
+        "x": 15.6,
+        "y": 82.8,
+        "kto": "T. Muharemović",
+        "as": false,
+        "x2": 26,
+        "y2": 94.1
+       },
+       {
+        "e": "pass",
+        "x": 26,
+        "y": 94.1,
+        "kto": "G. Gudmundsson",
+        "as": false,
+        "x2": 33.4,
+        "y2": 76.9
+       },
+       {
+        "e": "ball-movement",
+        "x": 33.4,
+        "y": 76.9,
+        "kto": "A. Stach",
+        "as": false,
+        "x2": 79.7,
+        "y2": 92.7
+       },
+       {
+        "e": "pass",
+        "x": 66.2,
+        "y": 75.1,
+        "kto": "A. Stach",
+        "as": false,
+        "x2": 79.7,
+        "y2": 92.7
+       },
+       {
+        "e": "ball-movement",
+        "x": 79.7,
+        "y": 92.7,
+        "kto": "H. Wilson",
+        "as": false,
+        "x2": 92.4,
+        "y2": 41.3
+       },
+       {
+        "e": "cross",
+        "x": 91.7,
+        "y": 82,
+        "kto": "H. Wilson",
+        "as": true,
+        "x2": 92.4,
+        "y2": 41.3
+       },
+       {
+        "e": "goal",
+        "x": 92.4,
+        "y": 41.3,
+        "kto": "A. Stach",
+        "as": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Kto miał przewagę i kiedy"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "momentum",
+   "tytul": "Przewaga minuta po minucie",
+   "opis": "Słupki w górę: Hull. W dół: Leeds. Znaczniki to gole, kartki i zmiany.",
+   "dane": {
+    "dom": "Hull",
+    "gosc": "Leeds",
+    "wartosci": [
+     [
+      1,
+      -7
+     ],
+     [
+      2,
+      -21
+     ],
+     [
+      3,
+      -45
+     ],
+     [
+      4,
+      -50
+     ],
+     [
+      5,
+      -61
+     ],
+     [
+      6,
+      -42
+     ],
+     [
+      7,
+      -30
+     ],
+     [
+      8,
+      -22
+     ],
+     [
+      9,
+      -18
+     ],
+     [
+      10,
+      -15
+     ],
+     [
+      11,
+      -15
+     ],
+     [
+      12,
+      -15
+     ],
+     [
+      13,
+      -26
+     ],
+     [
+      14,
+      21
+     ],
+     [
+      15,
+      -8
+     ],
+     [
+      16,
+      -57
+     ],
+     [
+      17,
+      -42
+     ],
+     [
+      18,
+      -21
+     ],
+     [
+      19,
+      -15
+     ],
+     [
+      20,
+      -18
+     ],
+     [
+      21,
+      -14
+     ],
+     [
+      22,
+      -16
+     ],
+     [
+      23,
+      -17
+     ],
+     [
+      24,
+      -18
+     ],
+     [
+      25,
+      -58
+     ],
+     [
+      26,
+      -52
+     ],
+     [
+      27,
+      -37
+     ],
+     [
+      28,
+      -39
+     ],
+     [
+      29,
+      -48
+     ],
+     [
+      30,
+      -91
+     ],
+     [
+      31,
+      -68
+     ],
+     [
+      32,
+      -95
+     ],
+     [
+      33,
+      -59
+     ],
+     [
+      34,
+      -32
+     ],
+     [
+      35,
+      -27
+     ],
+     [
+      36,
+      -35
+     ],
+     [
+      37,
+      -40
+     ],
+     [
+      38,
+      -9
+     ],
+     [
+      39,
+      -8
+     ],
+     [
+      40,
+      -34
+     ],
+     [
+      41,
+      -22
+     ],
+     [
+      42,
+      -21
+     ],
+     [
+      43,
+      -56
+     ],
+     [
+      44,
+      -33
+     ],
+     [
+      45,
+      -32
+     ],
+     [
+      45.5,
+      -23
+     ],
+     [
+      46,
+      -3
+     ],
+     [
+      47,
+      -27
+     ],
+     [
+      48,
+      -14
+     ],
+     [
+      49,
+      -6
+     ],
+     [
+      50,
+      -27
+     ],
+     [
+      51,
+      -22
+     ],
+     [
+      52,
+      -18
+     ],
+     [
+      53,
+      -18
+     ],
+     [
+      54,
+      -17
+     ],
+     [
+      55,
+      -15
+     ],
+     [
+      56,
+      -15
+     ],
+     [
+      57,
+      -29
+     ],
+     [
+      58,
+      -10
+     ],
+     [
+      59,
+      -2
+     ],
+     [
+      60,
+      -11
+     ],
+     [
+      61,
+      -21
+     ],
+     [
+      62,
+      -13
+     ],
+     [
+      63,
+      -11
+     ],
+     [
+      64,
+      -9
+     ],
+     [
+      65,
+      -11
+     ],
+     [
+      66,
+      8
+     ],
+     [
+      67,
+      14
+     ],
+     [
+      68,
+      5
+     ],
+     [
+      69,
+      -23
+     ],
+     [
+      70,
+      -28
+     ],
+     [
+      71,
+      -26
+     ],
+     [
+      72,
+      -19
+     ],
+     [
+      73,
+      -1
+     ],
+     [
+      74,
+      -22
+     ],
+     [
+      75,
+      -18
+     ],
+     [
+      76,
+      -47
+     ],
+     [
+      77,
+      -31
+     ],
+     [
+      78,
+      -26
+     ],
+     [
+      79,
+      -41
+     ],
+     [
+      80,
+      -53
+     ],
+     [
+      81,
+      -26
+     ],
+     [
+      82,
+      -6
+     ],
+     [
+      83,
+      -7
+     ],
+     [
+      84,
+      13
+     ],
+     [
+      85,
+      14
+     ],
+     [
+      86,
+      1
+     ],
+     [
+      87,
+      18
+     ],
+     [
+      88,
+      -32
+     ],
+     [
+      89,
+      -18
+     ],
+     [
+      90,
+      -23
+     ],
+     [
+      90.5,
+      9
+     ]
+    ],
+    "zdarzenia": [
+     {
+      "m": 5,
+      "t": "Gol na 0:1: Dominic Calvert-Lewin",
+      "r": "gol",
+      "d": false
+     },
+     {
+      "m": 37,
+      "t": "Gol na 0:2: James Justin",
+      "r": "gol",
+      "d": false
+     },
+     {
+      "m": 40,
+      "t": "Gol na 0:3: Nico Elvedi",
+      "r": "gol",
+      "d": false
+     },
+     {
+      "m": 46,
+      "t": "Zmiana (Hull): Mohamed Ali Cho i Charlie Hughes",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 58,
+      "t": "Zmiana (Hull): Jens Hjertø-Dahl",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 61,
+      "t": "Zmiana (Leeds): Anton Stach i Harry Wilson",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 67,
+      "t": "Zmiana (Leeds): Lukas Nmecha i Gabriel Gudmundsson",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 69,
+      "t": "Zmiana (Hull): Lucas Herrington",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 76,
+      "t": "Zmiana (Hull): Christos Mouzakitis",
+      "r": "zmiana",
+      "d": true
+     },
+     {
+      "m": 79,
+      "t": "Zmiana (Leeds): Jaka Bijol",
+      "r": "zmiana",
+      "d": false
+     },
+     {
+      "m": 80,
+      "t": "Gol na 0:4: Anton Stach",
+      "r": "gol",
+      "d": false
+     },
+     {
+      "m": 87,
+      "t": "Gol na 0:5: Anton Stach",
+      "r": "gol",
+      "d": false
+     }
+    ]
+   }
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Obie drużyny obok siebie"
+  },
+  {
+   "rodzaj": "porownanie",
+   "dom": "Hull",
+   "gosc": "Leeds",
+   "wiersze": [
+    {
+     "n": "Strzały",
+     "a": 2,
+     "b": 15,
+     "m": 0
+    },
+    {
+     "n": "Strzały z pola karnego",
+     "a": 2,
+     "b": 11,
+     "m": 0
+    },
+    {
+     "n": "Wielkie okazje",
+     "a": 0,
+     "b": 5,
+     "m": 0
+    },
+    {
+     "n": "Kontakty w polu karnym",
+     "a": 6,
+     "b": 31,
+     "m": 0
+    },
+    {
+     "n": "Posiadanie piłki, %",
+     "a": 29,
+     "b": 71,
+     "m": 0
+    }
+   ]
+  },
+  {
+   "rodzaj": "tekst",
+   "etykieta": "kontekst",
+   "tekst": "Nieobecni według źródła danych. Hull: Brooke Norton-Cuffy, Eliot Matazo, Elliot Stroud, Hidemasa Morita, Lewie Coyle, Lucas Gourna-Douath i inni. Leeds: Brenden Aaronson, Mateo Joseph."
+  },
+  {
+   "rodzaj": "naglowek",
+   "tekst": "Skąd taka ocena"
+  },
+  {
+   "rodzaj": "wykres",
+   "typ": "skladniki",
+   "tytul": "Składniki Anomaly Score",
+   "opis": "Ile punktów dołożył każdy składnik i ile maksymalnie mógł.",
+   "dane": {
+    "wynik": 27.2,
+    "czesci": [
+     {
+      "n": "Wynik mało prawdopodobny przy takich strzałach",
+      "w": 26.1,
+      "max": 35
+     },
+     {
+      "n": "Zaskoczenie względem siły drużyn",
+      "w": 1.1,
+      "max": 25
+     },
+     {
+      "n": "Przewaga bez wygranej",
+      "w": 0.0,
+      "max": 15
+     },
+     {
+      "n": "Zwrot po 70. minucie",
+      "w": 0.0,
+      "max": 15
+     },
+     {
+      "n": "Czerwona kartka",
+      "w": 0.0,
+      "max": 10
+     }
+    ]
+   }
+  }
+ ],
+ "wersja": 2
+}

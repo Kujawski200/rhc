@@ -1,182 +1,187 @@
 {
  "tygodnie": [
   {
-   "id": "2026-12-27",
-   "od": "2026-12-26",
-   "do": "2026-12-27",
-   "mecze": 10,
-   "formacja": "4-4-2",
-   "srednia": 8.24,
+   "id": "2026-12-30",
+   "od": "2026-12-27",
+   "do": "2026-12-30",
+   "mecze": 13,
+   "formacja": "4-3-3",
+   "srednia": 8.6,
    "linie": [
     [
      {
-      "n": "Antonín Kinský",
-      "nr": 31,
-      "klub": "Tottenham",
-      "ocena": 8.3,
+      "n": "Lukáš Horníček",
+      "nr": 21,
+      "klub": "Newcastle",
+      "ocena": 8.4,
       "poz": "G",
       "rola": "BR",
       "nazwa_roli": "bramkarz",
-      "mecz": "Tottenham – Bournemouth 1:0",
+      "mecz": "Newcastle – Nottingham Forest 2:2",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "3 obrony",
-       "0,68 gola uratowane"
+       "8 obron",
+       "1,34 gola uratowane"
       ],
-      "y": 51.4,
-      "id": 734
+      "y": 53.5,
+      "id": 883
      }
     ],
     [
      {
-      "n": "Destiny Udogie",
-      "nr": 13,
-      "klub": "Tottenham",
-      "ocena": 7.6,
-      "poz": "D",
-      "rola": "LO",
-      "nazwa_roli": "lewy obrońca",
-      "mecz": "Tottenham – Bournemouth 1:0",
+      "n": "James Justin",
+      "nr": 24,
+      "klub": "Leeds",
+      "ocena": 7.9,
+      "poz": "M",
+      "rola": "LW",
+      "nazwa_roli": "lewy wahadłowy",
+      "mecz": "Hull – Leeds 0:5",
       "liga": "Premier League",
-      "min": 90,
+      "min": 67,
       "za": [
-       "6 odbiorów i przechwytów",
-       "9 wygranych pojedynków"
+       "1 gol",
+       "2 kluczowe podania"
       ],
-      "y": 83.9,
-      "id": 722
+      "y": 83.4,
+      "id": 376
      },
      {
-      "n": "Jaydee Canvot",
-      "nr": 6,
-      "klub": "Crystal Palace",
-      "ocena": 7.75,
-      "poz": "D",
-      "rola": "SO",
-      "nazwa_roli": "stoper",
-      "mecz": "Crystal Palace – Arsenal 1:1",
-      "liga": "Premier League",
-      "min": 87,
-      "za": [
-       "5 odbiorów i przechwytów"
-      ],
-      "y": 66.5,
-      "id": 436
-     },
-     {
-      "n": "Luka Vušković",
-      "nr": 44,
-      "klub": "Brighton",
-      "ocena": 7.75,
+      "n": "Sepp van den Berg",
+      "nr": 4,
+      "klub": "Brentford",
+      "ocena": 8.25,
       "poz": "D",
       "rola": "SO",
       "nazwa_roli": "stoper",
-      "mecz": "Fulham – Brighton 0:4",
+      "mecz": "Coventry – Brentford 1:3",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "11 wygranych pojedynków",
-       "8 wybić",
-       "4 odbiory i przechwyty"
+       "13 wygranych pojedynków",
+       "11 wybić",
+       "74 podania"
       ],
-      "y": 38.5,
-      "id": 1591
+      "y": 66.6,
+      "id": 466
      },
      {
-      "n": "Abdoul Ouattara",
-      "nr": 42,
-      "klub": "Ipswich",
-      "ocena": 7.85,
+      "n": "Nico Elvedi",
+      "nr": 30,
+      "klub": "Leeds",
+      "ocena": 8.55,
+      "poz": "D",
+      "rola": "SO",
+      "nazwa_roli": "stoper",
+      "mecz": "Hull – Leeds 0:5",
+      "liga": "Premier League",
+      "min": 79,
+      "za": [
+       "1 gol",
+       "93 podania"
+      ],
+      "y": 28.6,
+      "id": 2869
+     },
+     {
+      "n": "Dominik Szoboszlai",
+      "nr": 8,
+      "klub": "Liverpool",
+      "ocena": 8.05,
       "poz": "D",
       "rola": "PO",
       "nazwa_roli": "prawy obrońca",
-      "mecz": "Ipswich – Brentford 0:0",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "7 odbiorów i przechwytów",
-       "7 wygranych pojedynków"
+       "2 asysty",
+       "4 kluczowe podania",
+       "12 odzyskanych piłek"
       ],
-      "y": 17.6,
-      "id": 4004
+      "y": 23.5,
+      "id": 329
      }
     ],
     [
      {
-      "n": "Noah Sadiki",
-      "nr": 27,
-      "klub": "Sunderland",
-      "ocena": 8.65,
+      "n": "Trey Nyoni",
+      "nr": 42,
+      "klub": "Liverpool",
+      "ocena": 9.0,
       "poz": "M",
-      "rola": "LS",
-      "nazwa_roli": "lewy skrzydłowy",
-      "mecz": "Everton – Sunderland 0:2",
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
        "1 gol",
-       "4 odbiory i przechwyty"
+       "116 podań",
+       "8 odzyskanych piłek"
       ],
-      "y": 73.4,
-      "id": 349
+      "y": 60.4,
+      "id": 340
      },
      {
-      "n": "Elliot Anderson",
-      "nr": 5,
-      "klub": "Man City",
-      "ocena": 7.95,
-      "poz": "M",
-      "rola": "SP",
-      "nazwa_roli": "środkowy pomocnik",
-      "mecz": "Newcastle – Man City 1:2",
-      "liga": "Premier League",
-      "min": 90,
-      "za": [
-       "12 wygranych pojedynków",
-       "2 kluczowe podania"
-      ],
-      "y": 51.5,
-      "id": 548
-     },
-     {
-      "n": "Jack Hinshelwood",
-      "nr": 8,
-      "klub": "Brighton",
-      "ocena": 8.35,
+      "n": "Florian Wirtz",
+      "nr": 7,
+      "klub": "Liverpool",
+      "ocena": 8.85,
       "poz": "M",
       "rola": "OP",
       "nazwa_roli": "ofensywny pomocnik",
-      "mecz": "Fulham – Brighton 0:4",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "2 gole"
+       "1 gol",
+       "2 asysty",
+       "4 kluczowe podania"
       ],
-      "y": 38.6,
-      "id": 493
+      "y": 60.1,
+      "id": 330
      },
      {
-      "n": "Rio Ngumoha",
-      "nr": 73,
-      "klub": "Liverpool",
-      "ocena": 8.85,
-      "poz": "F",
-      "rola": "PS",
-      "nazwa_roli": "prawy skrzydłowy",
-      "mecz": "Hull – Liverpool 1:1",
+      "n": "Moisés Caicedo",
+      "nr": 25,
+      "klub": "Chelsea",
+      "ocena": 9.4,
+      "poz": "M",
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Ipswich – Chelsea 0:4",
       "liga": "Premier League",
-      "min": 82,
+      "min": 84,
       "za": [
-       "7 udanych dryblingów",
-       "3 kluczowe podania",
-       "8 wygranych pojedynków"
+       "2 gole",
+       "7 odzyskanych piłek"
       ],
-      "y": 21.1,
-      "id": 341
+      "y": 47.5,
+      "id": 1345
      }
     ],
     [
+     {
+      "n": "Morgan Rogers",
+      "nr": 17,
+      "klub": "Chelsea",
+      "ocena": 8.75,
+      "poz": "M",
+      "rola": "LS",
+      "nazwa_roli": "lewy skrzydłowy",
+      "mecz": "Ipswich – Chelsea 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "8 wygranych pojedynków"
+      ],
+      "y": 75.0,
+      "id": 511
+     },
      {
       "n": "João Pedro",
       "nr": 9,
@@ -195,118 +200,118 @@
       "id": 390
      },
      {
-      "n": "Charalampos Kostoulas",
-      "nr": 19,
-      "klub": "Brighton",
-      "ocena": 8.05,
-      "poz": "F",
-      "rola": "N",
-      "nazwa_roli": "napastnik",
-      "mecz": "Fulham – Brighton 0:4",
+      "n": "Cole Palmer",
+      "nr": 10,
+      "klub": "Chelsea",
+      "ocena": 8.0,
+      "poz": "M",
+      "rola": "PS",
+      "nazwa_roli": "prawy skrzydłowy",
+      "mecz": "Coventry – Chelsea 1:3",
       "liga": "Premier League",
-      "min": 71,
+      "min": 89,
       "za": [
-       "1 gol",
-       "9 odzyskanych piłek"
+       "1 asysta",
+       "61 podań",
+       "2 kluczowe podania"
       ],
-      "y": 46.0,
-      "id": 495
+      "y": 38.8,
+      "id": 395
      }
     ]
    ],
    "lawka": [
     {
-     "n": "Nilson Angulo",
-     "nr": 10,
-     "klub": "Sunderland",
-     "ocena": 8.05,
-     "poz": "F",
-     "rola": "N",
-     "nazwa_roli": "napastnik",
-     "mecz": "Everton – Sunderland 0:2",
+     "n": "Alisson",
+     "nr": 1,
+     "klub": "Liverpool",
+     "ocena": 8.25,
+     "poz": "G",
+     "rola": "BR",
+     "nazwa_roli": "bramkarz",
+     "mecz": "Aston Villa – Liverpool 2:5",
      "liga": "Premier League",
      "min": 90,
      "za": [
-      "1 gol",
-      "7 odbiorów i przechwytów",
-      "8 wygranych pojedynków"
+      "6 obron",
+      "1,30 gola uratowane"
      ],
-     "y": 76.9,
-     "id": 7347
+     "y": 52.8,
+     "id": 322
     },
     {
-     "n": "Cole Palmer",
+     "n": "Morgan Gibbs-White",
      "nr": 10,
-     "klub": "Chelsea",
-     "ocena": 8.0,
-     "poz": "M",
-     "rola": "PS",
-     "nazwa_roli": "prawy skrzydłowy",
-     "mecz": "Coventry – Chelsea 1:3",
-     "liga": "Premier League",
-     "min": 89,
-     "za": [
-      "1 asysta",
-      "61 podań",
-      "2 kluczowe podania"
-     ],
-     "y": 38.8,
-     "id": 395
-    },
-    {
-     "n": "Erling Haaland",
-     "nr": 9,
-     "klub": "Man City",
-     "ocena": 8.0,
+     "klub": "Nottingham Forest",
+     "ocena": 8.15,
      "poz": "F",
-     "rola": "N",
-     "nazwa_roli": "napastnik",
-     "mecz": "Newcastle – Man City 1:2",
-     "liga": "Premier League",
-     "min": 90,
-     "za": [
-      "1 gol",
-      "1 asysta",
-      "2 kluczowe podania"
-     ],
-     "y": 55.2,
-     "id": 852
-    },
-    {
-     "n": "Kiernan Dewsbury-Hall",
-     "nr": 8,
-     "klub": "Everton",
-     "ocena": 7.95,
-     "poz": "M",
      "rola": "OP",
      "nazwa_roli": "ofensywny pomocnik",
-     "mecz": "Everton – Sunderland 0:2",
+     "mecz": "Newcastle – Nottingham Forest 2:2",
      "liga": "Premier League",
      "min": 90,
      "za": [
-      "5 kluczowych podań"
+      "1 gol"
      ],
-     "y": 53.0,
-     "id": 809
+     "y": 60.6,
+     "id": 550
     },
     {
-     "n": "Jérémy Doku",
-     "nr": 11,
-     "klub": "Man City",
-     "ocena": 7.9,
+     "n": "Jaidon Anthony",
+     "nr": 19,
+     "klub": "Brentford",
+     "ocena": 8.15,
      "poz": "M",
      "rola": "LS",
      "nazwa_roli": "lewy skrzydłowy",
-     "mecz": "Newcastle – Man City 1:2",
+     "mecz": "Coventry – Brentford 1:3",
      "liga": "Premier League",
-     "min": 81,
+     "min": 73,
      "za": [
       "1 gol",
-      "4 udane dryblingi",
-      "8 odzyskanych piłek"
+      "3 udane dryblingi",
+      "7 wygranych pojedynków"
      ],
-     "y": 78.7,
-     "id": 853
+     "y": 65.5,
+     "id": 410
+    },
+    {
+     "n": "Marcus Rashford",
+     "nr": 9,
+     "klub": "Man United",
+     "ocena": 8.1,
+     "poz": "F",
+     "rola": "N",
+     "nazwa_roli": "napastnik",
+     "mecz": "Man United – Sunderland 2:0",
+     "liga": "Premier League",
+     "min": 89,
+     "za": [
+      "1 gol",
+      "1 asysta",
+      "2 kluczowe podania"
+     ],
+     "y": 68.2,
+     "id": 750
+    },
+    {
+     "n": "Martin Ødegaard",
+     "nr": 8,
+     "klub": "Arsenal",
+     "ocena": 8.1,
+     "poz": "M",
+     "rola": "OP",
+     "nazwa_roli": "ofensywny pomocnik",
+     "mecz": "Fulham – Arsenal 1:2",
+     "liga": "Premier League",
+     "min": 89,
+     "za": [
+      "4 kluczowe podania",
+      "95 podań",
+      "6 odbiorów i przechwytów"
+     ],
+     "y": 36.3,
+     "id": 447
     }
    ],
    "gwiazda": {
@@ -331,12 +336,12 @@
  "osobne": {
   "krajowe": {
    "nazwa": "Ligi krajowe",
-   "id": "2026-12-27",
+   "id": "2026-12-30",
    "od": "2026-12-18",
-   "do": "2026-12-27",
-   "mecze": 30,
-   "formacja": "4-4-2",
-   "srednia": 8.68,
+   "do": "2026-12-30",
+   "mecze": 33,
+   "formacja": "4-3-3",
+   "srednia": 8.84,
    "linie": [
     [
      {
@@ -360,57 +365,59 @@
     ],
     [
      {
-      "n": "Abde Rebbach",
-      "nr": 21,
-      "klub": "Alavés",
+      "n": "James Justin",
+      "nr": 24,
+      "klub": "Leeds",
       "ocena": 7.9,
       "poz": "M",
       "rola": "LW",
       "nazwa_roli": "lewy wahadłowy",
-      "mecz": "Alavés – Elche 2:0",
-      "liga": "La Liga",
-      "min": 90,
+      "mecz": "Hull – Leeds 0:5",
+      "liga": "Premier League",
+      "min": 67,
       "za": [
-       "1 asysta",
-       "3 kluczowe podania"
+       "1 gol",
+       "2 kluczowe podania"
       ],
-      "y": 87.2,
-      "id": 2352
+      "y": 83.4,
+      "id": 376
      },
      {
-      "n": "Christian Kabasele",
-      "nr": 27,
-      "klub": "Udinese",
-      "ocena": 7.85,
+      "n": "Sepp van den Berg",
+      "nr": 4,
+      "klub": "Brentford",
+      "ocena": 8.25,
       "poz": "D",
       "rola": "SO",
       "nazwa_roli": "stoper",
-      "mecz": "Genoa – Udinese 0:2",
-      "liga": "Serie A",
+      "mecz": "Coventry – Brentford 1:3",
+      "liga": "Premier League",
       "min": 90,
       "za": [
-       "15 wybić",
-       "7 wygranych pojedynków"
+       "13 wygranych pojedynków",
+       "11 wybić",
+       "74 podania"
       ],
-      "y": 47.4,
-      "id": 2564
+      "y": 66.6,
+      "id": 466
      },
      {
-      "n": "Ibrahima Konaté",
-      "nr": 16,
-      "klub": "Real Madryt",
-      "ocena": 7.8,
+      "n": "Nico Elvedi",
+      "nr": 30,
+      "klub": "Leeds",
+      "ocena": 8.55,
       "poz": "D",
       "rola": "SO",
       "nazwa_roli": "stoper",
-      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
-      "liga": "La Liga",
-      "min": 90,
+      "mecz": "Hull – Leeds 0:5",
+      "liga": "Premier League",
+      "min": 79,
       "za": [
-       "10 wybić"
+       "1 gol",
+       "93 podania"
       ],
-      "y": 32.5,
-      "id": 324
+      "y": 28.6,
+      "id": 2869
      },
      {
       "n": "Marcos Llorente",
@@ -433,41 +440,23 @@
     ],
     [
      {
-      "n": "Noah Sadiki",
-      "nr": 27,
-      "klub": "Sunderland",
-      "ocena": 8.65,
+      "n": "Trey Nyoni",
+      "nr": 42,
+      "klub": "Liverpool",
+      "ocena": 9.0,
       "poz": "M",
-      "rola": "LS",
-      "nazwa_roli": "lewy skrzydłowy",
-      "mecz": "Everton – Sunderland 0:2",
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
        "1 gol",
-       "4 odbiory i przechwyty"
+       "116 podań",
+       "8 odzyskanych piłek"
       ],
-      "y": 73.4,
-      "id": 349
-     },
-     {
-      "n": "Nicolò Rovella",
-      "nr": 6,
-      "klub": "Lazio",
-      "ocena": 8.95,
-      "poz": "M",
-      "rola": "SP",
-      "nazwa_roli": "środkowy pomocnik",
-      "mecz": "Frosinone – Lazio 2:6",
-      "liga": "Serie A",
-      "min": 90,
-      "za": [
-       "2 gole",
-       "6 odbiorów i przechwytów",
-       "10 wygranych pojedynków"
-      ],
-      "y": 65.9,
-      "id": 4685
+      "y": 60.4,
+      "id": 340
      },
      {
       "n": "Rodri",
@@ -489,26 +478,44 @@
       "id": 4267
      },
      {
-      "n": "Arda Güler",
-      "nr": 15,
-      "klub": "Real Madryt",
-      "ocena": 9.05,
+      "n": "Moisés Caicedo",
+      "nr": 25,
+      "klub": "Chelsea",
+      "ocena": 9.4,
       "poz": "M",
-      "rola": "PS",
-      "nazwa_roli": "prawy skrzydłowy",
-      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
-      "liga": "La Liga",
-      "min": 81,
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Ipswich – Chelsea 0:4",
+      "liga": "Premier League",
+      "min": 84,
       "za": [
-       "1 asysta",
-       "4 kluczowe podania",
-       "8 odzyskanych piłek"
+       "2 gole",
+       "7 odzyskanych piłek"
       ],
-      "y": 33.0,
-      "id": 597
+      "y": 47.5,
+      "id": 1345
      }
     ],
     [
+     {
+      "n": "Morgan Rogers",
+      "nr": 17,
+      "klub": "Chelsea",
+      "ocena": 8.75,
+      "poz": "M",
+      "rola": "LS",
+      "nazwa_roli": "lewy skrzydłowy",
+      "mecz": "Ipswich – Chelsea 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "8 wygranych pojedynków"
+      ],
+      "y": 75.0,
+      "id": 511
+     },
      {
       "n": "João Pedro",
       "nr": 9,
@@ -527,23 +534,23 @@
       "id": 390
      },
      {
-      "n": "Raphinha",
-      "nr": 11,
-      "klub": "Barcelona",
-      "ocena": 8.95,
-      "poz": "F",
-      "rola": "N",
-      "nazwa_roli": "napastnik",
-      "mecz": "Barcelona – Real Sociedad 3:0",
+      "n": "Arda Güler",
+      "nr": 15,
+      "klub": "Real Madryt",
+      "ocena": 9.05,
+      "poz": "M",
+      "rola": "PS",
+      "nazwa_roli": "prawy skrzydłowy",
+      "mecz": "Deportivo La Coruña – Real Madryt 0:3",
       "liga": "La Liga",
-      "min": 72,
+      "min": 81,
       "za": [
-       "2 gole",
        "1 asysta",
-       "4 kluczowe podania"
+       "4 kluczowe podania",
+       "8 odzyskanych piłek"
       ],
-      "y": 50.2,
-      "id": 747
+      "y": 33.0,
+      "id": 597
      }
     ]
    ],
@@ -568,23 +575,61 @@
      "id": 2014
     },
     {
-     "n": "Rio Ngumoha",
-     "nr": 73,
+     "n": "Raphinha",
+     "nr": 11,
+     "klub": "Barcelona",
+     "ocena": 8.95,
+     "poz": "F",
+     "rola": "N",
+     "nazwa_roli": "napastnik",
+     "mecz": "Barcelona – Real Sociedad 3:0",
+     "liga": "La Liga",
+     "min": 72,
+     "za": [
+      "2 gole",
+      "1 asysta",
+      "4 kluczowe podania"
+     ],
+     "y": 50.2,
+     "id": 747
+    },
+    {
+     "n": "Nicolò Rovella",
+     "nr": 6,
+     "klub": "Lazio",
+     "ocena": 8.95,
+     "poz": "M",
+     "rola": "SP",
+     "nazwa_roli": "środkowy pomocnik",
+     "mecz": "Frosinone – Lazio 2:6",
+     "liga": "Serie A",
+     "min": 90,
+     "za": [
+      "2 gole",
+      "6 odbiorów i przechwytów",
+      "10 wygranych pojedynków"
+     ],
+     "y": 65.9,
+     "id": 4685
+    },
+    {
+     "n": "Florian Wirtz",
+     "nr": 7,
      "klub": "Liverpool",
      "ocena": 8.85,
-     "poz": "F",
-     "rola": "PS",
-     "nazwa_roli": "prawy skrzydłowy",
-     "mecz": "Hull – Liverpool 1:1",
+     "poz": "M",
+     "rola": "OP",
+     "nazwa_roli": "ofensywny pomocnik",
+     "mecz": "Aston Villa – Liverpool 2:5",
      "liga": "Premier League",
-     "min": 82,
+     "min": 90,
      "za": [
-      "7 udanych dryblingów",
-      "3 kluczowe podania",
-      "8 wygranych pojedynków"
+      "1 gol",
+      "2 asysty",
+      "4 kluczowe podania"
      ],
-     "y": 21.1,
-     "id": 341
+     "y": 60.1,
+     "id": 330
     },
     {
      "n": "Adrián Niño",
@@ -603,43 +648,6 @@
      ],
      "y": 55.1,
      "id": 28408
-    },
-    {
-     "n": "Georges Mikautadze",
-     "nr": 9,
-     "klub": "Villarreal",
-     "ocena": 8.65,
-     "poz": "F",
-     "rola": "N",
-     "nazwa_roli": "napastnik",
-     "mecz": "Osasuna – Villarreal 1:3",
-     "liga": "La Liga",
-     "min": 90,
-     "za": [
-      "2 gole",
-      "2 kluczowe podania"
-     ],
-     "y": 61.4,
-     "id": 1776
-    },
-    {
-     "n": "Jude Bellingham",
-     "nr": 5,
-     "klub": "Real Madryt",
-     "ocena": 8.4,
-     "poz": "M",
-     "rola": "OP",
-     "nazwa_roli": "ofensywny pomocnik",
-     "mecz": "Deportivo La Coruña – Real Madryt 0:3",
-     "liga": "La Liga",
-     "min": 88,
-     "za": [
-      "1 gol",
-      "2 kluczowe podania",
-      "3 udane dryblingi"
-     ],
-     "y": 59.6,
-     "id": 592
     }
    ],
    "gwiazda": {
@@ -664,182 +672,187 @@
   },
   "PL": {
    "nazwa": "Premier League",
-   "id": "2026-12-27",
-   "od": "2026-12-26",
-   "do": "2026-12-27",
-   "mecze": 10,
-   "formacja": "4-4-2",
-   "srednia": 8.24,
+   "id": "2026-12-30",
+   "od": "2026-12-27",
+   "do": "2026-12-30",
+   "mecze": 13,
+   "formacja": "4-3-3",
+   "srednia": 8.6,
    "linie": [
     [
      {
-      "n": "Antonín Kinský",
-      "nr": 31,
-      "klub": "Tottenham",
-      "ocena": 8.3,
+      "n": "Lukáš Horníček",
+      "nr": 21,
+      "klub": "Newcastle",
+      "ocena": 8.4,
       "poz": "G",
       "rola": "BR",
       "nazwa_roli": "bramkarz",
-      "mecz": "Tottenham – Bournemouth 1:0",
+      "mecz": "Newcastle – Nottingham Forest 2:2",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "3 obrony",
-       "0,68 gola uratowane"
+       "8 obron",
+       "1,34 gola uratowane"
       ],
-      "y": 51.4,
-      "id": 734
+      "y": 53.5,
+      "id": 883
      }
     ],
     [
      {
-      "n": "Destiny Udogie",
-      "nr": 13,
-      "klub": "Tottenham",
-      "ocena": 7.6,
-      "poz": "D",
-      "rola": "LO",
-      "nazwa_roli": "lewy obrońca",
-      "mecz": "Tottenham – Bournemouth 1:0",
+      "n": "James Justin",
+      "nr": 24,
+      "klub": "Leeds",
+      "ocena": 7.9,
+      "poz": "M",
+      "rola": "LW",
+      "nazwa_roli": "lewy wahadłowy",
+      "mecz": "Hull – Leeds 0:5",
       "liga": "Premier League",
-      "min": 90,
+      "min": 67,
       "za": [
-       "6 odbiorów i przechwytów",
-       "9 wygranych pojedynków"
+       "1 gol",
+       "2 kluczowe podania"
       ],
-      "y": 83.9,
-      "id": 722
+      "y": 83.4,
+      "id": 376
      },
      {
-      "n": "Jaydee Canvot",
-      "nr": 6,
-      "klub": "Crystal Palace",
-      "ocena": 7.75,
-      "poz": "D",
-      "rola": "SO",
-      "nazwa_roli": "stoper",
-      "mecz": "Crystal Palace – Arsenal 1:1",
-      "liga": "Premier League",
-      "min": 87,
-      "za": [
-       "5 odbiorów i przechwytów"
-      ],
-      "y": 66.5,
-      "id": 436
-     },
-     {
-      "n": "Luka Vušković",
-      "nr": 44,
-      "klub": "Brighton",
-      "ocena": 7.75,
+      "n": "Sepp van den Berg",
+      "nr": 4,
+      "klub": "Brentford",
+      "ocena": 8.25,
       "poz": "D",
       "rola": "SO",
       "nazwa_roli": "stoper",
-      "mecz": "Fulham – Brighton 0:4",
+      "mecz": "Coventry – Brentford 1:3",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "11 wygranych pojedynków",
-       "8 wybić",
-       "4 odbiory i przechwyty"
+       "13 wygranych pojedynków",
+       "11 wybić",
+       "74 podania"
       ],
-      "y": 38.5,
-      "id": 1591
+      "y": 66.6,
+      "id": 466
      },
      {
-      "n": "Abdoul Ouattara",
-      "nr": 42,
-      "klub": "Ipswich",
-      "ocena": 7.85,
+      "n": "Nico Elvedi",
+      "nr": 30,
+      "klub": "Leeds",
+      "ocena": 8.55,
+      "poz": "D",
+      "rola": "SO",
+      "nazwa_roli": "stoper",
+      "mecz": "Hull – Leeds 0:5",
+      "liga": "Premier League",
+      "min": 79,
+      "za": [
+       "1 gol",
+       "93 podania"
+      ],
+      "y": 28.6,
+      "id": 2869
+     },
+     {
+      "n": "Dominik Szoboszlai",
+      "nr": 8,
+      "klub": "Liverpool",
+      "ocena": 8.05,
       "poz": "D",
       "rola": "PO",
       "nazwa_roli": "prawy obrońca",
-      "mecz": "Ipswich – Brentford 0:0",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "7 odbiorów i przechwytów",
-       "7 wygranych pojedynków"
+       "2 asysty",
+       "4 kluczowe podania",
+       "12 odzyskanych piłek"
       ],
-      "y": 17.6,
-      "id": 4004
+      "y": 23.5,
+      "id": 329
      }
     ],
     [
      {
-      "n": "Noah Sadiki",
-      "nr": 27,
-      "klub": "Sunderland",
-      "ocena": 8.65,
+      "n": "Trey Nyoni",
+      "nr": 42,
+      "klub": "Liverpool",
+      "ocena": 9.0,
       "poz": "M",
-      "rola": "LS",
-      "nazwa_roli": "lewy skrzydłowy",
-      "mecz": "Everton – Sunderland 0:2",
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
        "1 gol",
-       "4 odbiory i przechwyty"
+       "116 podań",
+       "8 odzyskanych piłek"
       ],
-      "y": 73.4,
-      "id": 349
+      "y": 60.4,
+      "id": 340
      },
      {
-      "n": "Elliot Anderson",
-      "nr": 5,
-      "klub": "Man City",
-      "ocena": 7.95,
-      "poz": "M",
-      "rola": "SP",
-      "nazwa_roli": "środkowy pomocnik",
-      "mecz": "Newcastle – Man City 1:2",
-      "liga": "Premier League",
-      "min": 90,
-      "za": [
-       "12 wygranych pojedynków",
-       "2 kluczowe podania"
-      ],
-      "y": 51.5,
-      "id": 548
-     },
-     {
-      "n": "Jack Hinshelwood",
-      "nr": 8,
-      "klub": "Brighton",
-      "ocena": 8.35,
+      "n": "Florian Wirtz",
+      "nr": 7,
+      "klub": "Liverpool",
+      "ocena": 8.85,
       "poz": "M",
       "rola": "OP",
       "nazwa_roli": "ofensywny pomocnik",
-      "mecz": "Fulham – Brighton 0:4",
+      "mecz": "Aston Villa – Liverpool 2:5",
       "liga": "Premier League",
       "min": 90,
       "za": [
-       "2 gole"
+       "1 gol",
+       "2 asysty",
+       "4 kluczowe podania"
       ],
-      "y": 38.6,
-      "id": 493
+      "y": 60.1,
+      "id": 330
      },
      {
-      "n": "Rio Ngumoha",
-      "nr": 73,
-      "klub": "Liverpool",
-      "ocena": 8.85,
-      "poz": "F",
-      "rola": "PS",
-      "nazwa_roli": "prawy skrzydłowy",
-      "mecz": "Hull – Liverpool 1:1",
+      "n": "Moisés Caicedo",
+      "nr": 25,
+      "klub": "Chelsea",
+      "ocena": 9.4,
+      "poz": "M",
+      "rola": "SP",
+      "nazwa_roli": "środkowy pomocnik",
+      "mecz": "Ipswich – Chelsea 0:4",
       "liga": "Premier League",
-      "min": 82,
+      "min": 84,
       "za": [
-       "7 udanych dryblingów",
-       "3 kluczowe podania",
-       "8 wygranych pojedynków"
+       "2 gole",
+       "7 odzyskanych piłek"
       ],
-      "y": 21.1,
-      "id": 341
+      "y": 47.5,
+      "id": 1345
      }
     ],
     [
+     {
+      "n": "Morgan Rogers",
+      "nr": 17,
+      "klub": "Chelsea",
+      "ocena": 8.75,
+      "poz": "M",
+      "rola": "LS",
+      "nazwa_roli": "lewy skrzydłowy",
+      "mecz": "Ipswich – Chelsea 0:4",
+      "liga": "Premier League",
+      "min": 90,
+      "za": [
+       "1 gol",
+       "1 asysta",
+       "8 wygranych pojedynków"
+      ],
+      "y": 75.0,
+      "id": 511
+     },
      {
       "n": "João Pedro",
       "nr": 9,
@@ -858,118 +871,118 @@
       "id": 390
      },
      {
-      "n": "Charalampos Kostoulas",
-      "nr": 19,
-      "klub": "Brighton",
-      "ocena": 8.05,
-      "poz": "F",
-      "rola": "N",
-      "nazwa_roli": "napastnik",
-      "mecz": "Fulham – Brighton 0:4",
+      "n": "Cole Palmer",
+      "nr": 10,
+      "klub": "Chelsea",
+      "ocena": 8.0,
+      "poz": "M",
+      "rola": "PS",
+      "nazwa_roli": "prawy skrzydłowy",
+      "mecz": "Coventry – Chelsea 1:3",
       "liga": "Premier League",
-      "min": 71,
+      "min": 89,
       "za": [
-       "1 gol",
-       "9 odzyskanych piłek"
+       "1 asysta",
+       "61 podań",
+       "2 kluczowe podania"
       ],
-      "y": 46.0,
-      "id": 495
+      "y": 38.8,
+      "id": 395
      }
     ]
    ],
    "lawka": [
     {
-     "n": "Nilson Angulo",
-     "nr": 10,
-     "klub": "Sunderland",
-     "ocena": 8.05,
-     "poz": "F",
-     "rola": "N",
-     "nazwa_roli": "napastnik",
-     "mecz": "Everton – Sunderland 0:2",
+     "n": "Alisson",
+     "nr": 1,
+     "klub": "Liverpool",
+     "ocena": 8.25,
+     "poz": "G",
+     "rola": "BR",
+     "nazwa_roli": "bramkarz",
+     "mecz": "Aston Villa – Liverpool 2:5",
      "liga": "Premier League",
      "min": 90,
      "za": [
-      "1 gol",
-      "7 odbiorów i przechwytów",
-      "8 wygranych pojedynków"
+      "6 obron",
+      "1,30 gola uratowane"
      ],
-     "y": 76.9,
-     "id": 7347
+     "y": 52.8,
+     "id": 322
     },
     {
-     "n": "Cole Palmer",
+     "n": "Morgan Gibbs-White",
      "nr": 10,
-     "klub": "Chelsea",
-     "ocena": 8.0,
-     "poz": "M",
-     "rola": "PS",
-     "nazwa_roli": "prawy skrzydłowy",
-     "mecz": "Coventry – Chelsea 1:3",
-     "liga": "Premier League",
-     "min": 89,
-     "za": [
-      "1 asysta",
-      "61 podań",
-      "2 kluczowe podania"
-     ],
-     "y": 38.8,
-     "id": 395
-    },
-    {
-     "n": "Erling Haaland",
-     "nr": 9,
-     "klub": "Man City",
-     "ocena": 8.0,
+     "klub": "Nottingham Forest",
+     "ocena": 8.15,
      "poz": "F",
-     "rola": "N",
-     "nazwa_roli": "napastnik",
-     "mecz": "Newcastle – Man City 1:2",
-     "liga": "Premier League",
-     "min": 90,
-     "za": [
-      "1 gol",
-      "1 asysta",
-      "2 kluczowe podania"
-     ],
-     "y": 55.2,
-     "id": 852
-    },
-    {
-     "n": "Kiernan Dewsbury-Hall",
-     "nr": 8,
-     "klub": "Everton",
-     "ocena": 7.95,
-     "poz": "M",
      "rola": "OP",
      "nazwa_roli": "ofensywny pomocnik",
-     "mecz": "Everton – Sunderland 0:2",
+     "mecz": "Newcastle – Nottingham Forest 2:2",
      "liga": "Premier League",
      "min": 90,
      "za": [
-      "5 kluczowych podań"
+      "1 gol"
      ],
-     "y": 53.0,
-     "id": 809
+     "y": 60.6,
+     "id": 550
     },
     {
-     "n": "Jérémy Doku",
-     "nr": 11,
-     "klub": "Man City",
-     "ocena": 7.9,
+     "n": "Jaidon Anthony",
+     "nr": 19,
+     "klub": "Brentford",
+     "ocena": 8.15,
      "poz": "M",
      "rola": "LS",
      "nazwa_roli": "lewy skrzydłowy",
-     "mecz": "Newcastle – Man City 1:2",
+     "mecz": "Coventry – Brentford 1:3",
      "liga": "Premier League",
-     "min": 81,
+     "min": 73,
      "za": [
       "1 gol",
-      "4 udane dryblingi",
-      "8 odzyskanych piłek"
+      "3 udane dryblingi",
+      "7 wygranych pojedynków"
      ],
-     "y": 78.7,
-     "id": 853
+     "y": 65.5,
+     "id": 410
+    },
+    {
+     "n": "Marcus Rashford",
+     "nr": 9,
+     "klub": "Man United",
+     "ocena": 8.1,
+     "poz": "F",
+     "rola": "N",
+     "nazwa_roli": "napastnik",
+     "mecz": "Man United – Sunderland 2:0",
+     "liga": "Premier League",
+     "min": 89,
+     "za": [
+      "1 gol",
+      "1 asysta",
+      "2 kluczowe podania"
+     ],
+     "y": 68.2,
+     "id": 750
+    },
+    {
+     "n": "Martin Ødegaard",
+     "nr": 8,
+     "klub": "Arsenal",
+     "ocena": 8.1,
+     "poz": "M",
+     "rola": "OP",
+     "nazwa_roli": "ofensywny pomocnik",
+     "mecz": "Fulham – Arsenal 1:2",
+     "liga": "Premier League",
+     "min": 89,
+     "za": [
+      "4 kluczowe podania",
+      "95 podań",
+      "6 odbiorów i przechwytów"
+     ],
+     "y": 36.3,
+     "id": 447
     }
    ],
    "gwiazda": {

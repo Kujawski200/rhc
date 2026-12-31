@@ -63,11 +63,36 @@
    "we": 1315,
    "wy": 915,
    "cel": "Man United – Nottingham Forest 2:0: strzały warte 0,15 gola dały 2"
+  },
+  {
+   "dzien": "2026-12-31",
+   "model": "gemini-helium",
+   "status": 503,
+   "we": 0,
+   "wy": 0,
+   "cel": "Hull – Leeds 0:5: gol z ławki rezerwowych"
+  },
+  {
+   "dzien": "2026-12-31",
+   "model": "gemini-helium",
+   "status": 503,
+   "we": 0,
+   "wy": 0,
+   "cel": "Hull – Leeds 0:5: gol z ławki rezerwowych"
+  },
+  {
+   "dzien": "2026-12-31",
+   "model": "gemini-3.5-flash-lite",
+   "status": 200,
+   "we": 1222,
+   "wy": 1111,
+   "cel": "Hull – Leeds 0:5: gol z ławki rezerwowych"
   }
  ],
  "bsd": {
   "2026-12-27": 748,
   "2026-12-28": 27,
-  "2026-12-29": 12
+  "2026-12-29": 12,
+  "2026-12-31": 53
  }
 }
